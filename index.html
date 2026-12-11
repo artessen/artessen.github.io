@@ -294,9 +294,31 @@
             h1, h2, h3, h4, h5, h6, .text-white, .text-info, .text-gray, .timeline-date, .lead, p, small, strong { color: #111 !important; }
             .skill-badge, .badge { border: 1px solid #999 !important; color: #111 !important; background: none !important; }
             .print-only { display: block; color: #111; }
+            .report-cover img { height: 110px; box-shadow: none; }
+            .journal-tile { color: #111 !important; background: none !important; box-shadow: inset 0 0 0 1px #999 !important; }
             * { text-shadow: none !important; }
             [data-aos] { opacity: 1 !important; transform: none !important; }
         }
+
+        /* Report cards with covers */
+        .report-cover { margin: 0; text-align: center; }
+        .report-cover img { width: auto; max-width: 100%; height: 230px; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+        .report-cover figcaption { font-size: 0.68rem; color: var(--text-gray); margin-top: 6px; }
+
+        /* Compact publication cards */
+        .pub-card { display: flex; gap: 14px; align-items: flex-start; padding: 1rem 1.1rem; }
+        .pub-body { min-width: 0; }
+        .pub-title { font-size: 0.9rem; line-height: 1.3; margin-bottom: 0.35rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .pub-authors { font-size: 0.78rem; line-height: 1.35; }
+        .pub-card .badge { font-size: 0.62rem; vertical-align: middle; margin-left: 4px; }
+        .journal-tile { flex: 0 0 58px; height: 76px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; line-height: 1.05; padding: 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
+        .journal-tile span { font-size: 0.82rem; }
+        .journal-tile small { font-size: 0.62rem; font-weight: 500; opacity: 0.85; margin-top: 4px; }
+        .jt-nat { background: linear-gradient(160deg, #0b6e8e, #0a3d55); }
+        .jt-els { background: linear-gradient(160deg, #c2581b, #7a3410); }
+        .jt-egu { background: linear-gradient(160deg, #2f6db5, #1b3f70); }
+        .jt-agu { background: linear-gradient(160deg, #2a8c5b, #175237); }
+        .jt-oup { background: linear-gradient(160deg, #6b4c9a, #3d2a5c); }
 
         /* Mobile Adjustments */
         @media (max-width: 991px) {
@@ -462,22 +484,42 @@
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Policy &amp; Reports</h2></div>
             <div class="row g-4 justify-content-center">
-                <div class="col-lg-6" data-aos="fade-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2026</span>
-                        <span class="badge bg-secondary mb-2 ms-1">Editor</span>
-                        <h3 class="text-white h6">CIS Report on Drought Indicators: A Technical Report on Drought Indices and Indicators</h3>
-                        <p class="small text-gray mb-1">European Commission, Common Implementation Strategy for the Water Framework Directive. Publications Office of the EU. Endorsed by the EU Water Directors.</p>
-                        <p class="small text-gray">Edited by <strong>A. Hrast Essenfelder</strong> (JRC), with A. Toreti and D. Volpi (JRC).</p>
-                        <a href="https://doi.org/10.2779/3099638" target="_blank" rel="noopener" class="stretched-link" aria-label="CIS Report on Drought Indicators (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card report-card h-100 position-relative">
+                        <figure class="report-cover mb-3">
+                            <img src="img/covers/cis-drought-indicators-2026.jpg" alt="Cover of the CIS Report on Drought Indicators" width="360" height="510" loading="lazy">
+                            <figcaption>Cover &copy; European Union, 2026, CC BY 4.0</figcaption>
+                        </figure>
+                        <div><span class="badge bg-info text-dark">2026</span> <span class="badge bg-secondary ms-1">Editor</span></div>
+                        <h3 class="text-white h6 mt-2">CIS Report on Drought Indicators: A Technical Report on Drought Indices and Indicators</h3>
+                        <p class="small text-info mb-1">European Commission, Common Implementation Strategy for the Water Framework Directive. Endorsed by the EU Water Directors.</p>
+                        <p class="small text-gray mb-0">Edited by <strong>A. Hrast Essenfelder</strong> (JRC), with A. Toreti and D. Volpi (JRC).</p>
+                        <a href="https://doi.org/10.2779/3099638" target="_blank" rel="noopener" class="stretched-link" aria-label="CIS Report on Drought Indicators: A Technical Report on Drought Indices and Indicators (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-lg-6" data-aos="fade-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2022</span>
-                        <h3 class="text-white h6">Drought in Europe August 2022</h3>
-                        <p class="small text-gray mb-1">JRC Technical Report, Publications Office of the EU.</p>
-                        <p class="small text-gray">A. Toreti, D. Bavera, J. Acosta Navarro, &hellip;, <strong>A. Hrast Essenfelder</strong>, &hellip; (13 authors)</p>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <article class="glass-card report-card h-100 position-relative">
+                        <figure class="report-cover mb-3">
+                            <img src="img/covers/world-drought-atlas-2024.jpg" alt="Cover of the World Drought Atlas" width="360" height="510" loading="lazy">
+                            <figcaption>Cover &copy; European Union and UNCCD, 2024, CC BY 4.0</figcaption>
+                        </figure>
+                        <div><span class="badge bg-info text-dark">2024</span> <span class="badge bg-secondary ms-1">Lead author</span></div>
+                        <h3 class="text-white h6 mt-2">World Drought Atlas</h3>
+                        <p class="small text-info mb-1">European Commission (JRC) and UNCCD, Publications Office of the EU. EUR 40104.</p>
+                        <p class="small text-gray mb-0">A. Toreti, D. Tsegai and L. Rossi (eds). Lead authors include <strong>A. Hrast Essenfelder</strong>.</p>
+                        <a href="https://doi.org/10.2760/3842670" target="_blank" rel="noopener" class="stretched-link" aria-label="World Drought Atlas (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <article class="glass-card report-card h-100 position-relative">
+                        <figure class="report-cover mb-3">
+                            <img src="img/covers/drought-europe-aug-2022.jpg" alt="Cover of Drought in Europe, August 2022" width="360" height="510" loading="lazy">
+                            <figcaption>Cover &copy; European Union, 2022, CC BY 4.0</figcaption>
+                        </figure>
+                        <div><span class="badge bg-info text-dark">2022</span></div>
+                        <h3 class="text-white h6 mt-2">Drought in Europe August 2022</h3>
+                        <p class="small text-info mb-1">GDO Analytical Report, JRC, Publications Office of the EU. EUR 31192 EN.</p>
+                        <p class="small text-gray mb-0">A. Toreti, D. Bavera, J. Acosta Navarro, &hellip;, <strong>A. Hrast Essenfelder</strong>, &hellip; (13 authors)</p>
                         <a href="https://doi.org/10.2760/264241" target="_blank" rel="noopener" class="stretched-link" aria-label="Drought in Europe August 2022 (DOI)"></a>
                     </article>
                 </div>
@@ -490,103 +532,103 @@
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Selected Publications</h2></div>
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2026</span>
-                        <h3 class="text-white h6">Assessing structural uncertainty in water-human systems: A multi-model ensemble approach for agricultural water management</h3>
-                        <p class="small text-info mb-1">Agricultural Water Management</p>
-                        <p class="small text-gray">H. Gonz&aacute;lez-L&oacute;pez, <strong>A. Hrast Essenfelder</strong>, F. Sapino, D. Rivas-Tabares, et al.</p>
-                        <a href="https://doi.org/10.1016/j.agwat.2026.110582" target="_blank" rel="noopener" class="stretched-link" aria-label="Assessing structural uncertainty in water-human systems: A m (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-els" aria-hidden="true"><span>AgWat</span><small>2026</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Agricultural Water Management</p>
+                            <h3 class="pub-title text-white" title="Assessing structural uncertainty in water-human systems: A multi-model ensemble approach for agricultural water management">Assessing structural uncertainty in water-human systems: A multi-model ensemble approach for agricultural water management</h3>
+                            <p class="pub-authors text-gray mb-0">H. Gonz&aacute;lez-L&oacute;pez, <strong>A. Hrast Essenfelder</strong>, F. Sapino, et al.</p>
+                        </div>
+                        <a href="https://doi.org/10.1016/j.agwat.2026.110582" target="_blank" rel="noopener" class="stretched-link" aria-label="Assessing structural uncertainty in water-human systems: A multi-model ensemble  (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2025</span> <span class="badge bg-secondary mb-2 ms-1">First author</span>
-                        <h3 class="text-white h6">Expert-driven explainable artificial intelligence models can detect multiple climate hazards relevant for agriculture</h3>
-                        <p class="small text-info mb-1">Communications Earth &amp; Environment</p>
-                        <p class="small text-gray"><strong>A. Hrast Essenfelder</strong>, A. Toreti, L. Seguini</p>
-                        <a href="https://doi.org/10.1038/s43247-024-01987-3" target="_blank" rel="noopener" class="stretched-link" aria-label="Expert-driven explainable artificial intelligence models can (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-nat" aria-hidden="true"><span>CEE</span><small>2025</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Communications Earth &amp; Environment <span class="badge bg-secondary">First author</span></p>
+                            <h3 class="pub-title text-white" title="Expert-driven explainable artificial intelligence models can detect multiple climate hazards relevant for agriculture">Expert-driven explainable artificial intelligence models can detect multiple climate hazards relevant for agriculture</h3>
+                            <p class="pub-authors text-gray mb-0"><strong>A. Hrast Essenfelder</strong>, A. Toreti, L. Seguini</p>
+                        </div>
+                        <a href="https://doi.org/10.1038/s43247-024-01987-3" target="_blank" rel="noopener" class="stretched-link" aria-label="Expert-driven explainable artificial intelligence models can detect multiple cli (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2025</span>
-                        <h3 class="text-white h6">Explainability can foster trust in artificial intelligence in geoscience</h3>
-                        <p class="small text-info mb-1">Nature Geoscience</p>
-                        <p class="small text-gray">J. Dramsch, M. Kuglitsch, M. Fern&aacute;ndez-Torres, A. Toreti, &hellip;, <strong>A. Hrast Essenfelder</strong> (14 authors)</p>
-                        <a href="https://doi.org/10.1038/s41561-025-01639-x" target="_blank" rel="noopener" class="stretched-link" aria-label="Explainability can foster trust in artificial intelligence i (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-nat" aria-hidden="true"><span>Nat Geo</span><small>2025</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Nature Geoscience</p>
+                            <h3 class="pub-title text-white" title="Explainability can foster trust in artificial intelligence in geoscience">Explainability can foster trust in artificial intelligence in geoscience</h3>
+                            <p class="pub-authors text-gray mb-0">J. Dramsch, M. Kuglitsch, &hellip;, <strong>A. Hrast Essenfelder</strong> (14 authors)</p>
+                        </div>
+                        <a href="https://doi.org/10.1038/s41561-025-01639-x" target="_blank" rel="noopener" class="stretched-link" aria-label="Explainability can foster trust in artificial intelligence in geoscience (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2025</span>
-                        <h3 class="text-white h6">A dataset for monitoring agricultural drought in Europe</h3>
-                        <p class="small text-info mb-1">Scientific Data</p>
-                        <p class="small text-gray">G. Fioravanti, A. Toreti, C. Cammalleri, &hellip;, <strong>A. Hrast Essenfelder</strong>, &hellip; (13 authors)</p>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-nat" aria-hidden="true"><span>Sci Data</span><small>2025</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Scientific Data</p>
+                            <h3 class="pub-title text-white" title="A dataset for monitoring agricultural drought in Europe">A dataset for monitoring agricultural drought in Europe</h3>
+                            <p class="pub-authors text-gray mb-0">G. Fioravanti, A. Toreti, &hellip;, <strong>A. Hrast Essenfelder</strong>, &hellip; (13 authors)</p>
+                        </div>
                         <a href="https://doi.org/10.1038/s41597-024-04199-8" target="_blank" rel="noopener" class="stretched-link" aria-label="A dataset for monitoring agricultural drought in Europe (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2025</span>
-                        <h3 class="text-white h6">Seamless seasonal to multi-annual predictions of temperature and Standardized Precipitation Index by constraining transient climate model simulations</h3>
-                        <p class="small text-info mb-1">Earth System Dynamics</p>
-                        <p class="small text-gray">J. Acosta Navarro, A. Aranyossy, P. De Luca, M. Donat, <strong>A. Hrast Essenfelder</strong>, &hellip; (8 authors)</p>
-                        <a href="https://doi.org/10.5194/esd-16-1723-2025" target="_blank" rel="noopener" class="stretched-link" aria-label="Seamless seasonal to multi-annual predictions of temperature (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-egu" aria-hidden="true"><span>ESD</span><small>2025</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Earth System Dynamics</p>
+                            <h3 class="pub-title text-white" title="Seamless seasonal to multi-annual predictions of temperature and Standardized Precipitation Index by constraining transient climate model simulations">Seamless seasonal to multi-annual predictions of temperature and Standardized Precipitation Index by constraining transient climate model simulations</h3>
+                            <p class="pub-authors text-gray mb-0">J. Acosta Navarro, &hellip;, <strong>A. Hrast Essenfelder</strong>, &hellip; (8 authors)</p>
+                        </div>
+                        <a href="https://doi.org/10.5194/esd-16-1723-2025" target="_blank" rel="noopener" class="stretched-link" aria-label="Seamless seasonal to multi-annual predictions of temperature and Standardized Pr (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2025</span>
-                        <h3 class="text-white h6">Breaking the economy: How climate tail risk and financial conditions can shape loss persistence and economic recovery</h3>
-                        <p class="small text-info mb-1">Ecological Economics</p>
-                        <p class="small text-gray">A. Mazzocchetti, I. Monasterolo, N. Dunz, <strong>A. Hrast Essenfelder</strong></p>
-                        <a href="https://doi.org/10.1016/j.ecolecon.2025.108685" target="_blank" rel="noopener" class="stretched-link" aria-label="Breaking the economy: How climate tail risk and financial co (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-els" aria-hidden="true"><span>SCS</span><small>2024</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Sustainable Cities and Society</p>
+                            <h3 class="pub-title text-white" title="Connected urban green spaces for pluvial flood risk reduction in the Metropolitan area of Milan">Connected urban green spaces for pluvial flood risk reduction in the Metropolitan area of Milan</h3>
+                            <p class="pub-authors text-gray mb-0">A. Staccione, <strong>A. Hrast Essenfelder</strong>, S. Bagli, J. Mysiak</p>
+                        </div>
+                        <a href="https://doi.org/10.1016/j.scs.2024.105288" target="_blank" rel="noopener" class="stretched-link" aria-label="Connected urban green spaces for pluvial flood risk reduction in the Metropolita (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2024</span>
-                        <h3 class="text-white h6">Connected urban green spaces for pluvial flood risk reduction in the Metropolitan area of Milan</h3>
-                        <p class="small text-info mb-1">Sustainable Cities and Society</p>
-                        <p class="small text-gray">A. Staccione, <strong>A. Hrast Essenfelder</strong>, S. Bagli, J. Mysiak</p>
-                        <a href="https://doi.org/10.1016/j.scs.2024.105288" target="_blank" rel="noopener" class="stretched-link" aria-label="Connected urban green spaces for pluvial flood risk reductio (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-oup" aria-hidden="true"><span>REEP</span><small>2020</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Review of Environmental Economics and Policy</p>
+                            <h3 class="pub-title text-white" title="Irrigation Technology and Water Conservation: A Review of the Theory and Evidence">Irrigation Technology and Water Conservation: A Review of the Theory and Evidence</h3>
+                            <p class="pub-authors text-gray mb-0">C. P&eacute;rez-Blanco, <strong>A. Hrast Essenfelder</strong>, C. Perry</p>
+                        </div>
+                        <a href="https://doi.org/10.1093/reep/reaa004" target="_blank" rel="noopener" class="stretched-link" aria-label="Irrigation Technology and Water Conservation: A Review of the Theory and Evidenc (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2024</span>
-                        <h3 class="text-white h6">Mapping the exposure of tourism to weather extremes: the need for a spatially-explicit gridded dataset for disaster risk reduction</h3>
-                        <p class="small text-info mb-1">Environmental Research Letters</p>
-                        <p class="small text-gray">N. Camatti, <strong>A. Hrast Essenfelder</strong>, S. Giove</p>
-                        <a href="https://doi.org/10.1088/1748-9326/ad3e91" target="_blank" rel="noopener" class="stretched-link" aria-label="Mapping the exposure of tourism to weather extremes: the nee (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-els" aria-hidden="true"><span>EMS</span><small>2020</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Environmental Modelling &amp; Software <span class="badge bg-secondary">First author</span></p>
+                            <h3 class="pub-title text-white" title="A coupled hydrologic-machine learning modelling framework to support hydrologic modelling in river basins under Interbasin Water Transfer regimes">A coupled hydrologic-machine learning modelling framework to support hydrologic modelling in river basins under Interbasin Water Transfer regimes</h3>
+                            <p class="pub-authors text-gray mb-0"><strong>A. Hrast Essenfelder</strong>, C. Giupponi</p>
+                        </div>
+                        <a href="https://doi.org/10.1016/j.envsoft.2020.104779" target="_blank" rel="noopener" class="stretched-link" aria-label="A coupled hydrologic-machine learning modelling framework to support hydrologic  (DOI)"></a>
                     </article>
                 </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2020</span>
-                        <h3 class="text-white h6">Irrigation Technology and Water Conservation: A Review of the Theory and Evidence</h3>
-                        <p class="small text-info mb-1">Review of Environmental Economics and Policy</p>
-                        <p class="small text-gray">C. P&eacute;rez-Blanco, <strong>A. Hrast Essenfelder</strong>, C. Perry</p>
-                        <a href="https://doi.org/10.1093/reep/reaa004" target="_blank" rel="noopener" class="stretched-link" aria-label="Irrigation Technology and Water Conservation: A Review of th (DOI)"></a>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2020</span> <span class="badge bg-secondary mb-2 ms-1">First author</span>
-                        <h3 class="text-white h6">A coupled hydrologic-machine learning modelling framework to support hydrologic modelling in river basins under Interbasin Water Transfer regimes</h3>
-                        <p class="small text-info mb-1">Environmental Modelling &amp; Software</p>
-                        <p class="small text-gray"><strong>A. Hrast Essenfelder</strong>, C. Giupponi</p>
-                        <a href="https://doi.org/10.1016/j.envsoft.2020.104779" target="_blank" rel="noopener" class="stretched-link" aria-label="A coupled hydrologic-machine learning modelling framework to (DOI)"></a>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <article class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2018</span> <span class="badge bg-secondary mb-2 ms-1">First author</span>
-                        <h3 class="text-white h6">Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Complex Human-Water Systems</h3>
-                        <p class="small text-info mb-1">Earth's Future</p>
-                        <p class="small text-gray"><strong>A. Hrast Essenfelder</strong>, C. P&eacute;rez-Blanco, A. Mayer</p>
-                        <a href="https://doi.org/10.1029/2018EF000826" target="_blank" rel="noopener" class="stretched-link" aria-label="Rationalizing Systems Analysis for the Evaluation of Adaptat (DOI)"></a>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card pub-card h-100 position-relative">
+                        <div class="journal-tile jt-agu" aria-hidden="true"><span>EF</span><small>2018</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Earth's Future <span class="badge bg-secondary">First author</span></p>
+                            <h3 class="pub-title text-white" title="Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Complex Human-Water Systems">Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Complex Human-Water Systems</h3>
+                            <p class="pub-authors text-gray mb-0"><strong>A. Hrast Essenfelder</strong>, C. P&eacute;rez-Blanco, A. Mayer</p>
+                        </div>
+                        <a href="https://doi.org/10.1029/2018EF000826" target="_blank" rel="noopener" class="stretched-link" aria-label="Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Co (DOI)"></a>
                     </article>
                 </div>
             </div>
@@ -694,9 +736,8 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Globe.gl: self-contained browser bundle (includes three.js). Versions pinned so a new release cannot break the page. -->
+    <!-- Globe.gl: self-contained browser bundle (includes three.js), version pinned so a new release cannot break the page. -->
     <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
     <!-- AOS Animation Library -->
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
@@ -707,41 +748,24 @@
 
         AOS.init({ once: true, offset: 100, disable: reduceMotion });
 
-        // 3D globe: convert the TopoJSON to GeoJSON features before handing them to Globe.gl.
+        // 3D globe: Earth imagery only. No country borders or labels are drawn,
+        // so the page takes no position on disputed boundaries.
         const IMG = 'https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/';
         const globeEl = document.getElementById('globe-viz');
-        // Skip the globe on narrow screens: it would sit behind the text and costs ~2 MB plus textures on mobile.
+        // Skip the globe on narrow screens: ~2 MB of library plus textures on mobile.
         const wideScreen = window.matchMedia('(min-width: 768px)').matches;
-        if (wideScreen && typeof Globe === 'function' && typeof topojson === 'object') {
-            fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')
-                .then(res => res.json())
-                .then(topo => {
-                    const countries = topojson.feature(topo, topo.objects.countries).features
-                        .filter(d => d.properties.name !== 'Antarctica');
-                    const world = new Globe(globeEl)
-                        .globeImageUrl(IMG + 'earth-blue-marble.jpg')
-                        .bumpImageUrl(IMG + 'earth-topology.png')
-                        .backgroundImageUrl(IMG + 'night-sky.png')
-                        .lineHoverPrecision(0)
-                        .polygonsData(countries)
-                        .polygonAltitude(0.06)
-                        .polygonCapColor(() => 'rgba(200, 200, 200, 0.3)')
-                        .polygonSideColor(() => 'rgba(0, 100, 200, 0.15)')
-                        .polygonStrokeColor(() => '#111')
-                        .polygonLabel(({ properties: d }) =>
-                            `<div style="background:#333;padding:5px;border-radius:4px;color:white;">${d.name}</div>`)
-                        .onPolygonHover(hoverD => world
-                            .polygonAltitude(d => d === hoverD ? 0.12 : 0.06)
-                            .polygonCapColor(d => d === hoverD ? 'rgba(6, 182, 212, 0.5)' : 'rgba(200, 200, 200, 0.3)'))
-                        .polygonsTransitionDuration(300);
-                    world.controls().autoRotate = !reduceMotion;
-                    world.controls().autoRotateSpeed = 0.5;
-                    world.pointOfView({ lat: 15.0, lng: 12.0, altitude: 2.5 });
-                    const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
-                    window.addEventListener('resize', resize);
-                    resize();
-                })
-                .catch(err => console.warn('Globe data could not be loaded:', err));
+        if (wideScreen && typeof Globe === 'function') {
+            const world = new Globe(globeEl)
+                .globeImageUrl(IMG + 'earth-blue-marble.jpg')
+                .bumpImageUrl(IMG + 'earth-topology.png')
+                .backgroundImageUrl(IMG + 'night-sky.png');
+            world.controls().autoRotate = !reduceMotion;
+            world.controls().autoRotateSpeed = 0.5;
+            world.controls().enableZoom = false;
+            world.pointOfView({ lat: 15.0, lng: 12.0, altitude: 2.5 });
+            const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
+            window.addEventListener('resize', resize);
+            resize();
         }
     </script>
 </body>
