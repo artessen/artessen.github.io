@@ -29,41 +29,74 @@
     if (window.AOS) AOS.init({ once: true, offset: 100, disable: reduceMotion });
 
     // ---------- Globe: Earth imagery and points only (no borders, no country labels) ----------
+    // kind: work (cyan), study (violet), project case study (amber). icon: FontAwesome name.
     const PLACES = [
-        { lat: 45.81, lng: 8.61, name: 'Ispra, Italy', what: 'European Commission, Joint Research Centre<br>Scientific Project Officer, 2022 &ndash; present', now: true },
-        { lat: 45.44, lng: 12.33, name: 'Venice, Italy', what: 'CMCC, Lead Researcher, 2017 &ndash; 2022<br>Ca&#39; Foscari University: Ph.D. (2017), lecturer 2018 &ndash; 2023' },
-        { lat: 51.05, lng: 13.74, name: 'Dresden, Germany', what: 'TU Dresden, Institute for Soil Science and Site Ecology<br>Research team member' },
-        { lat: -25.43, lng: -49.27, name: 'Curitiba, Brazil', what: 'Federal University of Paran&aacute;: B.Sc. Environmental Engineering<br>CEHPAR (LACTEC Institutes): research' },
-        { lat: -22.91, lng: -43.17, name: 'Rio de Janeiro, Brazil', what: 'Funda&ccedil;&atilde;o Get&uacute;lio Vargas<br>Postgraduate specialisation' },
-        { lat: 14.60, lng: 120.98, name: 'The Philippines', what: 'World Bank consultancy<br>High-resolution capital stock spatialisation' },
-        { lat: 17.97, lng: -76.79, name: 'Jamaica', what: 'World Bank consultancy<br>High-resolution capital stock spatialisation' },
-        { lat: 34.02, lng: -6.84, name: 'Morocco', what: 'World Bank consultancy<br>High-resolution capital stock spatialisation' },
-        { lat: 36.60, lng: -119.60, name: 'California, USA', what: 'ClimateAI consultancy<br>Deep learning for crop chilling requirements' }
+        { lat: 45.81, lng: 8.61, kind: 'work', icon: 'sun', name: 'Ispra, Italy', group: 'it', what: 'European Commission, Joint Research Centre (2022 &ndash; present)<br>Drought hazard and risk indicators for the European and Global Drought Observatories', now: true },
+        { lat: 45.44, lng: 12.33, kind: 'work', icon: 'building-columns', name: 'Venice, Italy', group: 'it', what: 'CMCC, Lead Researcher (2017 &ndash; 2022)<br>Ca&#39; Foscari University: Ph.D. (2017) and lecturer (2018 &ndash; 2023)<br>FEEM, Ph.D. researcher (2016 &ndash; 2017)' },
+        { lat: 50.98, lng: 13.58, kind: 'study', icon: 'graduation-cap', name: 'Tharandt, Germany', what: 'TU Dresden, visiting Ph.D. researcher (2015)<br>SWAT modelling, retention basins and nutrient balances' },
+        { lat: -25.45, lng: -49.23, kind: 'study', icon: 'graduation-cap', name: 'Curitiba, Brazil', what: 'Federal University of Paran&aacute;: B.Sc. Environmental Engineering<br>LACTEC-CEHPAR: reservoir water-quality research' },
+        { lat: 36.60, lng: -119.60, kind: 'work', icon: 'temperature-high', name: 'California, USA', what: 'ClimateAI (2019 &ndash; 2020)<br>Deep learning for sub-daily temperature and crop chilling requirements' },
+        { lat: 14.60, lng: 120.98, kind: 'work', icon: 'city', name: 'The Philippines', what: 'World Bank (2020 &ndash; 2022)<br>High-resolution capital stock spatialisation for disaster risk' },
+        { lat: 17.97, lng: -76.79, kind: 'work', icon: 'city', name: 'Jamaica', what: 'World Bank (2020 &ndash; 2022)<br>High-resolution capital stock spatialisation for disaster risk' },
+        { lat: 34.02, lng: -6.84, kind: 'work', icon: 'city', name: 'Morocco', what: 'World Bank (2020 &ndash; 2022)<br>High-resolution capital stock spatialisation for disaster risk' },
+        { lat: 44.06, lng: 12.57, kind: 'case', icon: 'house-flood-water', name: 'Rimini, Italy', group: 'it', what: 'SaferPLACES (EIT Climate-KIC)<br>Pluvial, river and coastal flood hazard and damage' },
+        { lat: 44.85, lng: 11.25, kind: 'case', icon: 'house-flood-water', name: 'Burana reclamation district, Italy', group: 'it', what: 'CLARA (H2020), FLOODMAGE service<br>Economic assessment of flood risk' },
+        { lat: 45.46, lng: 9.19, kind: 'case', icon: 'tree-city', name: 'Milan, Italy', group: 'it', what: 'Connected urban green spaces for pluvial flood risk reduction' },
+        { lat: 45.36, lng: 12.42, kind: 'case', icon: 'water', name: 'Venice Lido, Italy', group: 'it', what: 'SAVEMEDCOASTS-2 (DG ECHO) and Venezia 2021<br>Sea-level rise and coastal flood impacts' },
+        { lat: 45.58, lng: 12.05, kind: 'case', icon: 'droplet', name: 'Venice Lagoon Watershed, Italy', group: 'it', what: 'Ph.D. case study<br>Climate change impacts on watershed hydrology (SWAT and neural networks)' },
+        { lat: -26.92, lng: -49.07, kind: 'case', icon: 'house-flood-water', name: 'Itaja&iacute; River Watershed, Brazil', what: 'Ph.D. case study<br>River flood risk under climate change' },
+        { lat: 39.0, lng: 22.5, kind: 'case', icon: 'water', name: 'Greece', what: 'SAVEMEDCOASTS (DG ECHO)<br>Economic impacts of coastal flooding and sea-level rise' }
     ];
+    PLACES.push({ lat: 45.1, lng: 10.6, kind: 'cluster', icon: 'magnifying-glass-plus', name: 'Northern Italy: 7 places', what: 'JRC Ispra, Venice (CMCC, Ca&#39; Foscari, FEEM) and five project case studies.<br>Click to zoom in.', cluster: true });
+    const KIND_COL = { work: '#06b6d4', study: '#a78bfa', case: '#f59e0b', cluster: '#f8fafc' };
+    const decode = s => { const x = document.createElement('textarea'); x.innerHTML = s; return x.value; };
 
     const globeEl = document.getElementById('globe-viz');
     const wideScreen = window.matchMedia('(min-width: 768px)').matches;   // phones skip the ~2 MB globe
     if (globeEl && wideScreen && typeof Globe === 'function') {
         const IMG = 'img/globe/';
+        const tip = document.createElement('div'); tip.className = 'globe-tip globe-tip-float'; tip.hidden = true;
         const world = new Globe(globeEl)
             .globeImageUrl(IMG + 'earth-blue-marble.jpg')
             .bumpImageUrl(IMG + 'earth-topology.png')
             .backgroundImageUrl(IMG + 'night-sky.png')
-            .pointsData(PLACES)
-            .pointLat('lat').pointLng('lng')
-            .pointAltitude(d => d.now ? 0.07 : 0.035)
-            .pointRadius(0.55)
-            .pointColor(d => d.now ? '#06b6d4' : '#fbbf24')
-            .pointsMerge(false)
-            .pointLabel(d => `<div class="globe-tip"><b>${d.name}</b><br>${d.what}</div>`)
-            .ringsData(PLACES.filter(d => d.now))
-            .ringColor(() => t => `rgba(6, 182, 212, ${1 - t})`)
-            .ringMaxRadius(4).ringPropagationSpeed(1.6).ringRepeatPeriod(1400);
+            .htmlElementsData(PLACES)
+            .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01)
+            .htmlElement(d => {
+                const el = document.createElement('button');
+                el.type = 'button'; el.className = 'globe-pin' + (d.now ? ' now' : '');
+                el.style.setProperty('--pin', KIND_COL[d.kind]);
+                el.setAttribute('aria-label', decode(d.name));
+                if (d.group) el.dataset.group = d.group; if (d.cluster) el.classList.add('cluster');
+                el.innerHTML = `<i class="fas fa-${d.icon}" aria-hidden="true"></i>`;
+                const show = (ev) => {
+                    tip.innerHTML = `<b>${d.name}</b><br>${d.what}`; tip.hidden = false;
+                    const e = el.getBoundingClientRect();
+                    tip.style.left = Math.min(window.innerWidth - 290, e.right + 8) + 'px'; tip.style.top = Math.max(60, e.top - 8) + 'px';
+                    world.controls().autoRotate = false;
+                };
+                const hide = () => { tip.hidden = true; world.controls().autoRotate = !reduceMotion; };
+                el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
+                el.addEventListener('mouseleave', hide); el.addEventListener('blur', hide);
+                el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { hide(); world.controls().autoRotate = false; world.pointOfView({ lat: 45.0, lng: 10.9, altitude: 0.16 }, 1500); } else show(); });
+                return el;
+            });
         world.controls().autoRotate = !reduceMotion;
         world.controls().autoRotateSpeed = 0.45;
         world.controls().enableZoom = false;              // the wheel scrolls the page
-        world.pointOfView({ lat: 20, lng: 5, altitude: 2.4 });
-        world.onPointHover(p => { world.controls().autoRotate = !p && !reduceMotion; });
+        world.pointOfView({ lat: 30, lng: 0, altitude: 2.4 });
+        // Show the Italian pins individually only when zoomed in; otherwise one cluster pin
+        const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'globe-reset'; resetBtn.hidden = true;
+        resetBtn.innerHTML = '<i class="fas fa-earth-europe me-1" aria-hidden="true"></i>Back to the world';
+        resetBtn.addEventListener('click', () => { world.pointOfView({ lat: 30, lng: 0, altitude: 2.4 }, 1500); setTimeout(() => { world.controls().autoRotate = !reduceMotion; }, 1600); });
+        globeEl.appendChild(resetBtn);
+        document.body.appendChild(tip);
+        window.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+        const syncZoom = () => {
+            const near = world.pointOfView().altitude < 1.0;
+            globeEl.classList.toggle('zoomed', near); resetBtn.hidden = !near;
+        };
+        world.controls().addEventListener('change', syncZoom); syncZoom();
         const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
         window.addEventListener('resize', resize);
         resize();
@@ -71,6 +104,39 @@
         const hint = document.querySelector('.globe-hint');
         if (hint) hint.remove();
     }
+
+    // ---------- News carousel (data/news.json) and click-to-load LinkedIn post ----------
+    const car = document.getElementById('news-carousel');
+    if (car) fetch('data/news.json').then(r => r.json()).then(N => {
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const items = N.items || [], slide = car.querySelector('.news-slide'), dots = document.getElementById('news-dots');
+        let k = 0, paused = reduceMotion, timer = null;
+        dots.innerHTML = items.map((_, i) => `<button type="button" class="news-dot" aria-label="News item ${i + 1}"></button>`).join('');
+        const render = () => {
+            const it = items[k], ext = /^https?:/.test(it.url || '');
+            const thumb = it.thumb ? `<img src="${esc(it.thumb)}" alt="" width="64" height="88">` : `<span class="news-tile">${esc(it.tile || '')}</span>`;
+            slide.innerHTML = `<div class="news-thumb">${thumb}</div><div><span class="news-date">${esc(it.date)}</span><h3 class="h6 text-white mb-1"><a href="${esc(it.url || '#')}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(it.title)}</a></h3><p class="small text-gray mb-0">${esc(it.text)}</p></div>`;
+            dots.querySelectorAll('.news-dot').forEach((d, i) => d.classList.toggle('active', i === k));
+        };
+        const go = (i) => { k = (i + items.length) % items.length; render(); };
+        const arm = () => { clearInterval(timer); if (!paused) timer = setInterval(() => go(k + 1), 1000 * (N.interval_seconds || 7)); };
+        const pauseBtn = document.getElementById('news-pause');
+        const setPaused = (p) => { paused = p; pauseBtn.innerHTML = `<i class="fas fa-${p ? 'play' : 'pause'}" aria-hidden="true"></i>`; pauseBtn.setAttribute('aria-label', p ? 'Resume rotation' : 'Pause rotation'); arm(); };
+        document.getElementById('news-prev').addEventListener('click', () => { go(k - 1); arm(); });
+        document.getElementById('news-next').addEventListener('click', () => { go(k + 1); arm(); });
+        pauseBtn.addEventListener('click', () => setPaused(!paused));
+        dots.querySelectorAll('.news-dot').forEach((d, i) => d.addEventListener('click', () => { go(i); arm(); }));
+        car.addEventListener('mouseenter', () => clearInterval(timer)); car.addEventListener('mouseleave', arm);
+        render(); setPaused(paused);
+        // LinkedIn: nothing is requested from LinkedIn until the visitor clicks
+        const li = N.linkedin || {}, slot = document.getElementById('linkedin-slot');
+        if (li.embed && /^https:\/\/www\.linkedin\.com\/embed\//.test(li.embed)) {
+            slot.innerHTML = '<p class="small text-gray mb-2">Loading the post contacts LinkedIn, which may set cookies.</p><button type="button" class="btn btn-outline-glow btn-sm" id="li-load">Show latest post</button>';
+            document.getElementById('li-load').addEventListener('click', () => {
+                slot.innerHTML = `<iframe src="${esc(li.embed)}" title="Latest LinkedIn post" height="420" width="100%" frameborder="0" allowfullscreen loading="lazy" style="border-radius:10px;background:#fff"></iframe>`;
+            });
+        }
+    }).catch(() => { /* static fallback stays */ });
 
     // ---------- All publications, from data/publications.json (refreshed weekly from ORCID) ----------
     const list = document.getElementById('orcid-list');

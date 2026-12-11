@@ -1,0 +1,11 @@
+{
+  "_how_to_update": "Add items at the top of 'items'. 'thumb' is an image path or a short tile text. To show a LinkedIn post, set linkedin.embed to the post's embed URL (LinkedIn: ... on the post > Embed this post > copy the src address).",
+  "interval_seconds": 7,
+  "items": [
+    {"date": "Dec 2026", "title": "CIS Report on Drought Indicators published", "text": "Technical report on drought indices and indicators for the EU Common Implementation Strategy, endorsed by the EU Water Directors. I edited it.", "thumb": "img/covers/cis-drought-indicators-2026.jpg", "url": "#reports"},
+    {"date": "2026", "title": "EGU General Assembly: Drought as a Continuum", "text": "First-author contribution on quantifying the global spatiotemporal connectivity of drought events.", "tile": "EGU", "url": "#research"},
+    {"date": "2026", "title": "New article in Agricultural Water Management", "text": "Structural uncertainty in water-human systems, with a multi-model ensemble for agricultural water management.", "tile": "AgWat", "url": "https://doi.org/10.1016/j.agwat.2026.110582"},
+    {"date": "2025", "title": "Explainable AI detects multiple climate hazards", "text": "First-author article in Communications Earth & Environment. Try the model's explanations in the Tools section.", "tile": "CEE", "url": "#tools"}
+  ],
+  "linkedin": {"profile": "https://www.linkedin.com/in/arthur-hrast-essenfelder-157785178", "embed": ""}
+}

@@ -159,154 +159,183 @@
     }
 
     // =====================================================================
-    // 2. Drought as a continuum: tracking dry patches through time
+    // 2. Europe 2022: drought as a continuum (GDO SPI-3, real data)
     // =====================================================================
-    function initContinuum() {
-        const cv = document.getElementById('cont-canvas');
+    const IMPACTS_2022 = [
+        { t: 8, lon: 10.5, lat: 45.0, place: 'Po river, Italy', text: 'Sections of the Po already in extreme hydrological drought after a dry winter.', src: 'https://publications.jrc.ec.europa.eu/repository/handle/JRC128974', srcName: 'GDO report, March 2022' },
+        { t: 17, lon: 8.6, lat: 45.3, place: 'Po valley rice district, Italy', text: 'Rice paddies drying up as irrigation water runs short.', src: 'https://www.bloomberg.com/news/articles/2022-06-29/rice-fields-dry-up-as-italy-s-drought-lingers-on', srcName: 'Bloomberg, 29 June 2022' },
+        { t: 21, lon: 7.76, lat: 50.08, place: 'Rhine, Germany and the Netherlands', text: 'Very rare low flows. Ships carry reduced loads, hitting coal and oil transport, and the Netherlands report dike-stability and salt-intrusion concerns.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
+        { t: 21, lon: 0.85, lat: 44.1, place: 'Garonne, France', text: 'High river temperatures force the nuclear operator to cut output at a plant in south-western France.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
+        { t: 21, lon: 2.5, lat: 46.6, place: 'France', text: 'More than 100 municipalities have drinking water delivered by truck, and 66 departments reach the highest "crisis" warning level.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
+        { t: 22, lon: -5.6, lat: 38.6, place: 'Southern Spain', text: 'Reservoirs in Andalucía and Extremadura near 30% of their 10-year mean (58% nationally).', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
+        { t: 22, lon: -8.0, lat: 39.6, place: 'Portugal', text: 'Hydroelectric energy stored in reservoirs below half the average of the previous five years.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
+        { t: 22, lon: null, lat: null, place: 'EU crops', text: 'Yield forecasts cut by 16% for grain maize, 15% for soybean and 12% for sunflower, against the 5-year average.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022 (citing the MARS Bulletin)' }
+    ];
+    const DEK = ['early', 'mid', 'late'];
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const spiCol = (v) => spiClass(v).col;
+    function accCol(a) {                                // 0 = none, then yellow -> dark red
+        if (a < 1) return null;
+        const s = [[1, [253, 224, 71]], [4, [245, 158, 11]], [10, [220, 38, 38]], [20, [127, 29, 29]]];
+        let i = 0; while (i < s.length - 2 && a > s[i + 1][0]) i++;
+        const [a0, c0] = s[i], [a1, c1] = s[i + 1], f = Math.min(1, (a - a0) / (a1 - a0));
+        return `rgb(${c0.map((c, k) => Math.round(c + f * (c1[k] - c))).join(',')})`;
+    }
+    function initD22() {
+        const cv = document.getElementById('d22-canvas');
         if (!cv) return;
-        const GW = 96, GH = 54, thr = document.getElementById('cont-thr'), trackBox = document.getElementById('cont-track');
-        const playBtn = document.getElementById('cont-play');
-        const stat = { active: document.getElementById('cont-active'), total: document.getElementById('cont-total'), merges: document.getElementById('cont-merges'), splits: document.getElementById('cont-splits') };
-        let rnd = mulberry32(7), blobs = [], t = 0, prevLab = null, nextId = 1, total = 0, merges = 0, splits = 0, running = !reduceMotion, visible = false, raf = null, frame = 0;
-        const spawn = () => ({ x: rnd() * GW, y: rnd() * GH, vx: (rnd() - 0.5) * 0.35, vy: (rnd() - 0.5) * 0.22, r: 3 + rnd() * 4.5, life: 0, max: 160 + rnd() * 260, amp: 0.8 + rnd() * 0.6 });
-        const reset = () => { rnd = mulberry32(7); blobs = Array.from({ length: 9 }, spawn); blobs.forEach(b => b.life = rnd() * b.max); t = 0; prevLab = null; nextId = 1; total = 0; merges = 0; splits = 0; };
-        reset();
-        const hue = id => (id * 47) % 360;
-
-        function step() {
-            t++;
-            blobs.forEach(b => { b.x += b.vx; b.y += b.vy; b.life++; b.r += Math.sin(b.life / 40) * 0.03; });
-            blobs = blobs.filter(b => b.life < b.max && b.x > -10 && b.x < GW + 10 && b.y > -10 && b.y < GH + 10);
-            while (blobs.length < 9) blobs.push(spawn());
-            // dryness field: growing then fading blobs plus a slow background ripple
-            const field = new Float32Array(GW * GH);
-            for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
-                let v = 0.12 * Math.sin(i / 9 + t / 60) * Math.cos(j / 7 - t / 80);
-                for (const b of blobs) { const env = Math.sin(Math.PI * b.life / b.max); const dx = i - b.x, dy = j - b.y; v += b.amp * env * Math.exp(-(dx * dx + dy * dy) / (2 * b.r * b.r)); }
-                field[j * GW + i] = v;
-            }
-            // connected components of dry cells (4-neighbour)
-            const T = parseFloat(thr.value), lab = new Int32Array(GW * GH).fill(0), comps = [];
-            for (let s = 0; s < GW * GH; s++) {
-                if (lab[s] || field[s] < T) continue;
-                const cells = [s]; lab[s] = -1;
-                for (let q = 0; q < cells.length; q++) {
-                    const c = cells[q], ci = c % GW, cj = (c / GW) | 0;
-                    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([di, dj]) => {
-                        const ni = ci + di, nj = cj + dj; if (ni < 0 || nj < 0 || ni >= GW || nj >= GH) return;
-                        const nn = nj * GW + ni; if (!lab[nn] && field[nn] >= T) { lab[nn] = -1; cells.push(nn); }
-                    });
+        let D = null, acc = null, t = 0, layer = 'spi', running = false, timer = null, area = [];
+        const slider = document.getElementById('d22-t'), playBtn = document.getElementById('d22-play');
+        const legend = document.getElementById('d22-legend');
+        const setLegend = () => {
+            legend.innerHTML = layer === 'spi' ? SPI_CLASSES.map(c => `<span class="legend-swatch" style="background:${c.col}"></span>${c.name}`).join(' ')
+                : ['light', 'moderate', 'severe', 'extreme'].map((n, i) => `<span class="legend-swatch" style="background:${accCol([1.5, 6, 13, 22][i])}"></span>${n} accumulation`).join(' ') + ' <span class="legend-swatch" style="background:#d97706;border-radius:50%"></span>reported impact';
+        };
+        fetch('data/drought2022.json').then(r => r.json()).then(d => {
+            D = d;
+            const raw = atob(d.spi10), n = d.nx * d.ny;
+            D.q = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) D.q[i] = (raw.charCodeAt(i) << 24) >> 24;
+            acc = []; let a = new Float32Array(n);
+            for (let k = 0; k < 36; k++) {
+                a = Float32Array.from(a); let dry = 0, land = 0;
+                for (let i = 0; i < n; i++) {
+                    const v = D.q[k * n + i]; if (v === -128) continue; land++;
+                    const s = v / 10; if (s < -1) { a[i] += -(s + 1); dry++; }
                 }
-                if (cells.length >= 6) comps.push(cells); else cells.forEach(c => lab[c] = 0);
+                acc.push(a); area.push(100 * dry / land);
             }
-            // match to the previous frame by overlap: largest overlap keeps the identity
-            const ids = new Array(comps.length);
-            if (trackBox.checked && prevLab) {
-                const claims = new Map();
-                comps.forEach((cells, k) => {
-                    const ov = new Map(); cells.forEach(c => { const p = prevLab[c]; if (p > 0) ov.set(p, (ov.get(p) || 0) + 1); });
-                    if (ov.size > 1) merges++;
-                    let best = 0, bestN = 0; ov.forEach((n, p) => { if (n > bestN) { best = p; bestN = n; } });
-                    ids[k] = { best, bestN, ov };
-                });
-                comps.forEach((_, k) => { const o = ids[k]; if (o.best && (!claims.has(o.best) || claims.get(o.best).n < o.bestN)) claims.set(o.best, { k, n: o.bestN }); });
-                const prevCounts = new Map(); comps.forEach((_, k) => ids[k].ov.forEach((n, p) => prevCounts.set(p, (prevCounts.get(p) || 0) + 1)));
-                prevCounts.forEach(c => { if (c > 1) splits++; });
-                comps.forEach((_, k) => {
-                    const o = ids[k];
-                    if (o.best && claims.get(o.best) && claims.get(o.best).k === k) ids[k] = o.best;
-                    else { ids[k] = nextId++; total++; }
-                });
-            } else {
-                comps.forEach((_, k) => { ids[k] = trackBox.checked ? (total++, nextId++) : k + 1 + (frame % 7) * 13; });
-            }
-            const cur = new Int32Array(GW * GH);
-            comps.forEach((cells, k) => cells.forEach(c => cur[c] = ids[k]));
-            prevLab = trackBox.checked ? cur : null;
-            frame++;
-            render(field, cur, comps.length);
-        }
-        let lastFrame = null;
-        function render(field, cur, nActive) {
-            lastFrame = [field, cur, nActive];
-            const { ctx, w, h } = prepCanvas(cv, Math.min(360, Math.round((cv.clientWidth || 600) * GH / GW)));
-            const cw = w / GW, ch = h / GH;
+            setLegend(); draw();
+        }).catch(() => { cv.replaceWith(Object.assign(document.createElement('p'), { className: 'tool-note', textContent: 'The 2022 data could not be loaded.' })); });
+
+        function draw() {
+            if (!D) return;
+            const w0 = cv.clientWidth || 600, h0 = Math.min(640, Math.round(w0 * 1.0));
+            const { ctx, w, h } = prepCanvas(cv, h0);
+            const lon2x = lon => (lon - D.lon0) / (D.nx * D.step) * w, lat2y = lat => h - (lat - D.lat0) / (D.ny * D.step) * h;
+            const cw = w / D.nx, ch = h / D.ny, n = D.nx * D.ny;
             ctx.fillStyle = '#0b1324'; ctx.fillRect(0, 0, w, h);
-            for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
-                const s = j * GW + i, id = cur[s];
-                if (id) { const a = Math.min(1, 0.45 + field[s] * 0.5); ctx.fillStyle = `hsla(${hue(id)}, 85%, 55%, ${a})`; }
-                else { const v = Math.max(0, field[s]); ctx.fillStyle = `rgba(56, 189, 248, ${0.06 + v * 0.15})`; }
-                ctx.fillRect(i * cw, j * ch, cw + 0.5, ch + 0.5);
+            for (let j = 0; j < D.ny; j++) for (let i = 0; i < D.nx; i++) {
+                const k = j * D.nx + i, v = D.q[t * n + k]; if (v === -128) continue;
+                let col = layer === 'spi' ? spiCol(v / 10) : (accCol(acc[t][k]) || '#334155');
+                ctx.fillStyle = col; ctx.fillRect(i * cw, h - (j + 1) * ch, cw + 0.6, ch + 0.6);
             }
-            stat.active.textContent = nActive;
-            stat.total.textContent = trackBox.checked ? total : '–';
-            stat.merges.textContent = trackBox.checked ? merges : '–';
-            stat.splits.textContent = trackBox.checked ? splits : '–';
+            const path = (arr, col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; arr.forEach(l => { ctx.beginPath(); for (let p = 0; p < l.length; p += 2) { const x = lon2x(l[p]), y = lat2y(l[p + 1]); p ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }); };
+            path(D.coast, 'rgba(226,232,240,0.55)', 0.8);
+            path(D.rivers, '#22d3ee', 1.8);
+            IMPACTS_2022.forEach((m, idx) => {
+                if (m.t > t || m.lon === null) return;
+                const x = lon2x(m.lon), y = lat2y(m.lat), fresh = t - m.t < 2;
+                ctx.beginPath(); ctx.arc(x, y, fresh ? 9 : 7, 0, 2 * Math.PI); ctx.fillStyle = '#d97706'; ctx.fill();
+                ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(idx + 1, x, y + 3.5);
+            });
+            const date = D.dates[t], m = parseInt(date.slice(4, 6), 10) - 1, dd = parseInt(date.slice(6), 10);
+            document.getElementById('d22-date').textContent = `${DEK[dd === 1 ? 0 : dd === 11 ? 1 : 2]} ${MON[m]} 2022`;
+            document.getElementById('d22-area').textContent = area[t].toFixed(0);
+            const shown = IMPACTS_2022.map((x, i) => [x, i]).filter(([x]) => x.t <= t);
+            document.getElementById('d22-imp').textContent = shown.length;
+            document.getElementById('d22-impacts').innerHTML = shown.reverse().map(([x, i]) =>
+                `<li class="${t - x.t < 2 ? 'fresh' : ''}"><b>${i + 1}. ${x.place}</b> ${x.text} <a href="${x.src}" target="_blank" rel="noopener">${x.srcName}</a></li>`).join('') || '<li class="text-gray">No impacts reported yet.</li>';
+            spark();
         }
-        let last = 0;
-        function loop(ts) { if (running && visible && ts - last > 70) { step(); last = ts; } raf = requestAnimationFrame(loop); }
-        const setPlay = (on) => { running = on; playBtn.innerHTML = on ? '<i class="fas fa-pause me-1"></i>Pause' : '<i class="fas fa-play me-1"></i>Play'; };
-        playBtn.addEventListener('click', () => setPlay(!running));
-        document.getElementById('cont-step').addEventListener('click', () => { setPlay(false); step(); });
-        document.getElementById('cont-reset').addEventListener('click', () => { reset(); step(); });
-        trackBox.addEventListener('change', () => { prevLab = null; total = 0; merges = 0; splits = 0; step(); });
-        new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(cv);   // pause when off-screen
-        window.addEventListener('resize', () => { if (lastFrame) render(...lastFrame); });
-        setPlay(running); step(); raf = requestAnimationFrame(loop);
+        function spark() {
+            const sc = document.getElementById('d22-spark'); const { ctx, w, h } = prepCanvas(sc, 70);
+            ctx.clearRect(0, 0, w, h); const mx = Math.max(...area, 1);
+            ctx.strokeStyle = 'rgba(148,163,184,0.4)'; ctx.beginPath(); ctx.moveTo(0, h - 12); ctx.lineTo(w, h - 12); ctx.stroke();
+            ctx.fillStyle = '#f59e0b';
+            area.forEach((a, k) => { const bw = w / 36, bh = (h - 16) * a / mx; ctx.globalAlpha = k <= t ? 1 : 0.25; ctx.fillRect(k * bw + 0.5, h - 12 - bh, bw - 1, bh); });
+            ctx.globalAlpha = 1; ctx.fillStyle = '#94a3b8'; ctx.font = '9px Outfit, sans-serif'; ctx.textAlign = 'center';
+            ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'].forEach((l, i) => ctx.fillText(l, (i * 3 + 1.5) * w / 36, h - 2));
+        }
+        const go = (k) => { t = Math.max(0, Math.min(35, k)); slider.value = t; draw(); };
+        const setPlay = (on) => { running = on; playBtn.textContent = on ? 'Pause' : 'Play'; clearInterval(timer); if (on) timer = setInterval(() => { if (t >= 35) setPlay(false); else go(t + 1); }, 650); };
+        playBtn.addEventListener('click', () => { if (!running && t >= 35) go(0); setPlay(!running); });
+        document.getElementById('d22-reset').addEventListener('click', () => { setPlay(false); go(0); });
+        slider.addEventListener('input', () => { setPlay(false); go(parseInt(slider.value, 10)); });
+        document.querySelectorAll('[data-d22-layer]').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('[data-d22-layer]').forEach(x => x.classList.toggle('active', x === b)); layer = b.dataset.d22Layer; setLegend(); draw();
+        }));
+        window.addEventListener('resize', draw);
     }
 
     // =====================================================================
-    // 3. Explainable AI: exact Shapley values for a three-feature toy model
+    // 3. Explainable AI: real SHAP values from the AOC XGBoost ensembles
     // =====================================================================
     function initXAI() {
-        const box = document.getElementById('xai-bars');
-        if (!box) return;
-        const FEATS = [
-            { id: 'xai-spi', name: 'Rainfall anomaly (SPI-3)', unit: '' },
-            { id: 'xai-tmp', name: 'Temperature anomaly', unit: ' °C' },
-            { id: 'xai-sma', name: 'Soil moisture anomaly', unit: ' σ' }
-        ];
-        const BASE = [0, 0, 0];                                            // reference point: average conditions
-        const sig = z => 1 / (1 + Math.exp(-z));
-        // Toy model with invented coefficients: drier, hotter and drier soils raise risk; heat compounds dryness.
-        const f = ([spi, tmp, sma]) => sig(-1.4 + 0.6 * -spi + 0.3 * tmp + 0.6 * -sma + 0.25 * Math.max(0, -spi) * Math.max(0, tmp));
-        const fact = n => n <= 1 ? 1 : n * fact(n - 1);
-        function shapley(x) {                                              // exact: all 2^3 coalitions
-            const n = x.length, phi = new Array(n).fill(0);
-            for (let i = 0; i < n; i++) for (let mask = 0; mask < (1 << n); mask++) {
-                if (mask & (1 << i)) continue;
-                const s = [...Array(n).keys()].filter(j => mask & (1 << j)).length;
-                const wgt = fact(s) * fact(n - s - 1) / fact(n);
-                const withI = x.map((v, j) => (mask & (1 << j)) || j === i ? v : BASE[j]);
-                const without = x.map((v, j) => (mask & (1 << j)) ? v : BASE[j]);
-                phi[i] += wgt * (f(withI) - f(without));
-            }
-            return phi;
+        const wf = document.getElementById('xai-waterfall');
+        if (!wf) return;
+        let X = null, model = 'Drought', caseIdx = 0;
+        const sel = document.getElementById('xai-case'), sig = z => 1 / (1 + Math.exp(-z));
+        const pct = v => (v * 100).toFixed(v > 0.995 || v < 0.005 ? 1 : 0) + '%';
+        fetch('data/xai_aoc.json').then(r => r.json()).then(d => { X = d; fillCases(); draw(); })
+            .catch(() => { wf.replaceWith(Object.assign(document.createElement('p'), { className: 'tool-note', textContent: 'The model explanations could not be loaded.' })); });
+        function fillCases() {
+            const M = X.models[model];
+            sel.innerHTML = M.cases.map((c, i) => `<option value="${i}">${c.label}, ${MON[parseInt(c.month.slice(5), 10) - 1]} ${c.month.slice(0, 4)}</option>`).join('');
+            caseIdx = 0;
         }
-        function update() {
-            const x = FEATS.map(ft => parseFloat(document.getElementById(ft.id).value));
-            FEATS.forEach((ft, i) => document.getElementById(ft.id + '-v').textContent = (x[i] > 0 ? '+' : '') + x[i].toFixed(1) + ft.unit);
-            const phi = shapley(x), base = f(BASE), pred = f(x);
-            const maxAbs = Math.max(0.15, ...phi.map(Math.abs));
-            box.innerHTML = phi.map((v, i) => {
-                const pct = Math.abs(v) / maxAbs * 50, col = v >= 0 ? '#f97316' : '#38bdf8';
-                const side = v >= 0 ? `left:50%;width:${pct}%` : `left:${50 - pct}%;width:${pct}%`;
-                return `<div class="mb-2"><div class="d-flex justify-content-between small"><span class="text-gray">${FEATS[i].name}</span><b style="color:${col}">${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)} pts</b></div>
-                    <div style="position:relative;height:14px;background:rgba(148,163,184,0.12);border-radius:7px"><div style="position:absolute;top:0;bottom:0;${side};background:${col};border-radius:7px"></div><div style="position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#94a3b8"></div></div></div>`;
-            }).join('');
-            document.getElementById('xai-base').textContent = (base * 100).toFixed(1) + '%';
-            document.getElementById('xai-pred').textContent = (pred * 100).toFixed(1) + '%';
-            document.getElementById('xai-sum').textContent = `${(base * 100).toFixed(1)}% + (${phi.map(v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1)).join(') + (')}) = ${(pred * 100).toFixed(1)}%`;
+        function draw() {
+            if (!X) return;
+            const M = X.models[model], c = M.cases[caseIdx], F = M.features;
+            const total = c.base + c.shap.reduce((s, v) => s + v, 0);
+            document.getElementById('xai-base').textContent = pct(sig(c.base));
+            document.getElementById('xai-pred').textContent = pct(sig(total));
+            document.getElementById('xai-obs').textContent = c.observed ? 'flagged' : 'not flagged';
+            // Waterfall: 8 largest contributions plus the rest, on the log-odds scale with probability ticks
+            const ord = c.shap.map((v, i) => [v, i]).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]));
+            const top = ord.slice(0, 8), rest = ord.slice(8).reduce((s, [v]) => s + v, 0);
+            const rows = top.map(([v, i]) => ({ v, label: F[i].label, val: `${c.values[i]}${F[i].unit ? ' ' + F[i].unit : ''}` }));
+            rows.push({ v: rest, label: `${ord.length - 8} other predictors`, val: '' });
+            const rowH = 30, padT = 24, padB = 26, labW = Math.min(250, (wf.clientWidth || 500) * 0.48);
+            const { ctx, w, h } = prepCanvas(wf, padT + rows.length * rowH + padB);
+            let cum = c.base; const xs = [c.base]; rows.forEach(r => { cum += r.v; xs.push(cum); });
+            const lo = Math.min(...xs) - 0.5, hi = Math.max(...xs) + 0.5;
+            const X0 = labW + 8, W = w - X0 - 10, x = z => X0 + (z - lo) / (hi - lo) * W;
+            ctx.clearRect(0, 0, w, h); ctx.font = '11px Outfit, sans-serif';
+            [0.01, 0.1, 0.5, 0.9, 0.99].forEach(p => { const z = Math.log(p / (1 - p)); if (z < lo || z > hi) return; ctx.strokeStyle = 'rgba(148,163,184,0.2)'; ctx.beginPath(); ctx.moveTo(x(z), padT - 6); ctx.lineTo(x(z), h - padB + 4); ctx.stroke(); ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.fillText(p * 100 + '%', x(z), h - 8); });
+            let z0 = c.base;
+            rows.forEach((r, k) => {
+                const y = padT + k * rowH, z1 = z0 + r.v, col = r.v >= 0 ? '#f43f5e' : '#38bdf8';
+                ctx.fillStyle = col; ctx.fillRect(Math.min(x(z0), x(z1)), y + 5, Math.max(2, Math.abs(x(z1) - x(z0))), rowH - 10);
+                ctx.textAlign = 'right'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(r.label, labW, y + rowH / 2 - 1);
+                ctx.fillStyle = '#94a3b8'; ctx.font = '10px Outfit, sans-serif'; ctx.fillText(r.val, labW, y + rowH / 2 + 10); ctx.font = '11px Outfit, sans-serif';
+                ctx.textAlign = r.v >= 0 ? 'left' : 'right'; ctx.fillStyle = col;
+                ctx.fillText((r.v >= 0 ? '+' : '') + r.v.toFixed(2), r.v >= 0 ? x(z1) + 4 : x(z1) - 4, y + rowH / 2 + 4);
+                if (k < rows.length - 1) { ctx.strokeStyle = 'rgba(148,163,184,0.5)'; ctx.beginPath(); ctx.moveTo(x(z1), y + rowH - 5); ctx.lineTo(x(z1), y + rowH + 5); ctx.stroke(); }
+                z0 = z1;
+            });
+            ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left'; ctx.fillText('average score', x(c.base) + 3, padT - 9);
+            ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x(c.base), padT - 4); ctx.lineTo(x(c.base), padT + 4); ctx.stroke(); ctx.setLineDash([]);
+            swarm();
         }
-        FEATS.forEach(ft => document.getElementById(ft.id).addEventListener('input', update));
-        const PRESETS = { normal: [0, 0, 0], hotdry: [-1.5, 2.5, -1.2], drywet: [-1.5, -0.5, 0.8], heat: [0.3, 4, 0.2] };
-        document.querySelectorAll('[data-xai-preset]').forEach(b => b.addEventListener('click', () => {
-            PRESETS[b.dataset.xaiPreset].forEach((v, i) => document.getElementById(FEATS[i].id).value = v); update();
+        function swarm() {
+            const sc = document.getElementById('xai-swarm'), M = X.models[model], S = M.swarm, F = M.features;
+            const rowH = 30, padT = 10, padB = 26, labW = Math.min(170, (sc.clientWidth || 500) * 0.36);
+            const { ctx, w, h } = prepCanvas(sc, padT + S.features.length * rowH + padB);
+            const all = S.shap.flat(), lo = Math.min(...all), hi = Math.max(...all);
+            const X0 = labW + 8, W = w - X0 - 10, x = z => X0 + (z - lo) / (hi - lo) * W;
+            ctx.clearRect(0, 0, w, h); ctx.font = '11px Outfit, sans-serif';
+            ctx.strokeStyle = 'rgba(148,163,184,0.6)'; ctx.beginPath(); ctx.moveTo(x(0), padT); ctx.lineTo(x(0), h - padB); ctx.stroke();
+            const rnd = mulberry32(3);
+            S.features.forEach((fi, k) => {
+                const y = padT + k * rowH + rowH / 2;
+                ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'right'; ctx.fillText(F[fi].label, labW, y + 4);
+                S.shap[k].forEach((v, j) => {
+                    const r = S.rank[k][j]; ctx.fillStyle = `rgb(${Math.round(56 + r * (244 - 56))},${Math.round(189 - r * (189 - 63))},${Math.round(248 - r * (248 - 94))})`;
+                    ctx.globalAlpha = 0.75; ctx.fillRect(x(v) - 1.5, y - 1.5 + (rnd() - 0.5) * (rowH - 12), 3, 3);
+                });
+                ctx.globalAlpha = 1;
+            });
+            ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.fillText('SHAP value (log-odds): left lowers, right raises the score', X0 + W / 2, h - 8);
+        }
+        sel.addEventListener('change', () => { caseIdx = parseInt(sel.value, 10); draw(); });
+        document.querySelectorAll('[data-xai-model]').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('[data-xai-model]').forEach(x2 => x2.classList.toggle('active', x2 === b)); model = b.dataset.xaiModel; fillCases(); draw();
         }));
-        update();
+        window.addEventListener('resize', draw);
     }
 
-    const start = () => { initSPI(); initContinuum(); initXAI(); };
+    const start = () => { initSPI(); initD22(); initXAI(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
     // Bootstrap tabs: redraw canvases once their tab becomes visible (they have no width while hidden).
     document.addEventListener('shown.bs.tab', () => window.dispatchEvent(new Event('resize')));

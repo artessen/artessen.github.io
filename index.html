@@ -74,23 +74,52 @@
             </div>
         </div>
 
-        <p class="globe-hint d-none d-md-block"><i class="fas fa-location-dot me-1" aria-hidden="true"></i>Hover the markers: places I have worked and studied</p>
+        <p class="globe-hint d-none d-md-block"><span class="pin-key" style="--pin:#06b6d4"></span>work <span class="pin-key" style="--pin:#a78bfa"></span>study <span class="pin-key" style="--pin:#f59e0b"></span>project case studies. Hover or click a marker</p>
 
         <div class="scroll-indicator">
             <a href="#about" aria-label="Scroll down"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
         </div>
     </section>
 
-    <!-- News -->
-    <aside class="news-strip py-3" aria-label="Latest news">
+    <!-- News (rotates; content from data/news.json) -->
+    <section id="news" class="news-section py-4" aria-label="Latest news" aria-roledescription="carousel">
         <div class="container">
-            <ul>
-                <li><b>Dec 2026</b><a href="#reports">CIS Report on Drought Indicators</a> published, endorsed by the EU Water Directors</li>
-                <li><b>2026</b>EGU General Assembly: <em>Drought as a Continuum</em>, global spatiotemporal connectivity of drought events</li>
-                <li><b>2026</b>New article in <a href="https://doi.org/10.1016/j.agwat.2026.110582" target="_blank" rel="noopener">Agricultural Water Management</a></li>
-            </ul>
+            <div class="row g-3 align-items-stretch">
+                <div class="col-lg-8">
+                    <div class="news-carousel glass-card p-3 h-100" id="news-carousel">
+                        <div class="news-slide d-flex gap-3 align-items-center" aria-live="polite">
+                            <div class="news-thumb"><img src="img/covers/cis-drought-indicators-2026.jpg" alt="" width="64" height="88"></div>
+                            <div><span class="news-date">Dec 2026</span><h3 class="h6 text-white mb-1">CIS Report on Drought Indicators published</h3><p class="small text-gray mb-0">Technical report on drought indices and indicators, endorsed by the EU Water Directors.</p></div>
+                        </div>
+                        <div class="news-controls d-flex align-items-center gap-2 mt-2">
+                            <button type="button" class="news-btn" id="news-prev" aria-label="Previous news item"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                            <div class="news-dots" id="news-dots"></div>
+                            <button type="button" class="news-btn" id="news-next" aria-label="Next news item"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                            <button type="button" class="news-btn ms-auto" id="news-pause" aria-label="Pause rotation"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="glass-card p-3 h-100 linkedin-card" id="linkedin-card">
+                        <h3 class="h6 text-white"><i class="fab fa-linkedin me-2 text-info" aria-hidden="true"></i>Latest on LinkedIn</h3>
+                        <div id="linkedin-slot"><p class="small text-gray mb-2">Follow my updates on LinkedIn.</p><a class="btn btn-outline-glow btn-sm" href="https://www.linkedin.com/in/arthur-hrast-essenfelder-157785178" target="_blank" rel="noopener">Open LinkedIn</a></div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </aside>
+    </section>
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
 
     <section id="about" class="py-5">
         <div class="container">
@@ -131,7 +160,7 @@
         </div>
     </section>
 
-    <!-- Research themes -->
+        <!-- Research themes -->
     <section id="research" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Research Themes</h2></div>
@@ -185,6 +214,7 @@
 
                     <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
+                            <span class="org-logo org-badge" aria-hidden="true">EC&nbsp;JRC</span>
                             <span class="timeline-date">Jun 2022 &ndash; Present</span>
                             <h3 class="h4 text-white mt-2">Scientific Project Officer</h3>
                             <p class="h5 text-info">European Commission &ndash; Joint Research Centre (JRC)</p>
@@ -195,6 +225,7 @@
 
                     <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
+                            <span class="org-logo"><img src="img/logos/cmcc.png" alt="CMCC logo" loading="eager" height="40"></span>
                             <span class="timeline-date">Apr 2017 &ndash; May 2022</span>
                             <h3 class="h4 text-white mt-2">Lead Researcher, Performance Assessment of DRR Strategies</h3>
                             <p class="h5 text-info">Euro-Mediterranean Centre on Climate Change (CMCC)</p>
@@ -205,6 +236,7 @@
 
                     <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
+                            <span class="org-logo"><img src="img/logos/unive.png" alt="Ca' Foscari University of Venice logo" loading="eager" height="40"></span>
                             <span class="timeline-date">Sep 2018 &ndash; Dec 2023</span>
                             <h3 class="h4 text-white mt-2">Lecturer</h3>
                             <p class="h5 text-info">Ca' Foscari University of Venice</p>
@@ -215,6 +247,7 @@
 
                     <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
+                            <span class="org-logo org-badge" aria-hidden="true">World<br>Bank</span>
                             <span class="timeline-date">May 2020 &ndash; May 2022</span>
                             <h3 class="h4 text-white mt-2">Disaster Risk Reduction Consultant</h3>
                             <p class="h5 text-info">The World Bank</p>
@@ -224,6 +257,7 @@
 
                     <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
+                            <span class="org-logo org-badge" aria-hidden="true">Climate<br>AI</span>
                             <span class="timeline-date">Feb 2019 &ndash; Feb 2020</span>
                             <h3 class="h4 text-white mt-2">Data Scientist Consultant</h3>
                             <p class="h5 text-info">ClimateAI (Silicon Valley)</p>
@@ -231,6 +265,72 @@
                         </div>
                     </div>
 
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="glass-card p-4">
+                            <span class="org-logo"><img src="img/logos/feem.png" alt="Fondazione Eni Enrico Mattei logo" loading="eager" height="40"></span>
+                            <span class="timeline-date">Dec 2016 &ndash; Mar 2017</span>
+                            <h3 class="h4 text-white mt-2">Ph.D. Researcher</h3>
+                            <p class="h5 text-info">Fondazione Eni Enrico Mattei (FEEM)</p>
+                            <p class="small text-gray fst-italic">Venice, Italy | FP7 SWITCH-ON and ECHO GREEN projects</p>
+                            <p class="text-gray mt-3">Linked an eco-hydrological model (SWAT) with a microeconomic model of farmers' decisions, and managed hydrological and economic data for evaluating adaptation measures and nature-based solutions in river basins.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="glass-card p-4">
+                            <span class="org-logo"><img src="img/logos/tud.png" alt="TU Dresden logo" loading="eager" height="40"></span>
+                            <span class="timeline-date">Mar 2015 &ndash; Nov 2015</span>
+                            <h3 class="h4 text-white mt-2">Visiting Ph.D. Researcher</h3>
+                            <p class="h5 text-info">Technische Universit&auml;t Dresden</p>
+                            <p class="small text-gray fst-italic">Tharandt, Germany | Institute for Soil Science and Site Ecology</p>
+                            <p class="text-gray mt-3">Set up and calibrated SWAT for water and nutrient balances, and studied flood protection through retention and detention basins with managed soils.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="glass-card p-4">
+                            <span class="timeline-date">2008 &ndash; 2013</span>
+                            <h3 class="h4 text-white mt-2">Earlier experience</h3>
+                            <ul class="early-list text-gray mt-3 mb-0">
+                                <li><b>IDP (Inversiones, Desarrollos y Proyectos)</b>, Seville, Spain (2013): environmental engineer trainee, energy audits and efficiency studies for municipal buildings and street lighting.</li>
+                                <li><b>Votorantim Cimentos</b>, Curitiba, Brazil (2011 &ndash; 2012): junior environmental analyst, management of environmental liabilities and corporate inventory guides.</li>
+                                <li><b>Esso Brasileira de Petr&oacute;leo</b>, Arauc&aacute;ria, Brazil (2009 &ndash; 2011): process analyst, solid waste management plan and environmental management system.</li>
+                                <li><b>LACTEC, CEHPAR</b>, Curitiba, Brazil (2008 &ndash; 2009): undergraduate researcher, reservoir water-quality monitoring and GIS mapping.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-5">
+        <div class="container">
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Education</h2></div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="glass-card" data-aos="fade-up">
+                        <ul class="list-unstyled mb-0">
+                            <li class="edu-item mb-4 border-bottom border-secondary pb-3">
+                                <img src="img/logos/unive.png" alt="Ca' Foscari logo" class="edu-logo" loading="eager" height="44">
+                                <h3 class="h5 text-white mb-1">Ph.D. in Science and Management of Climate Change (2014 &ndash; 2017)</h3>
+                                <p class="text-info mb-1">Ca' Foscari University of Venice, Italy</p>
+                                <small class="text-gray">Thesis: &ldquo;Climate Change &amp; Watershed Planning: Understanding Related Impacts &amp; Risks&rdquo;.</small>
+                            </li>
+                            <li class="edu-item mb-4 border-bottom border-secondary pb-3">
+                                <img src="img/logos/fgv.png" alt="FGV logo" class="edu-logo" loading="eager" height="44">
+                                <h3 class="h5 text-white mb-1">Postgraduate Specialisation in Environmental Science and Sustainable Development (2010)</h3>
+                                <p class="text-info mb-0">Funda&ccedil;&atilde;o Get&uacute;lio Vargas (FGV), Brazil</p>
+                            </li>
+                            <li class="edu-item">
+                                <img src="img/logos/ufpr.png" alt="UFPR logo" class="edu-logo" loading="eager" height="44">
+                                <h3 class="h5 text-white mb-1">B.Sc. in Environmental Engineering (2005 &ndash; 2010)</h3>
+                                <p class="text-info mb-1">Federal University of Paran&aacute; (UFPR), Brazil</p>
+                                <small class="text-gray">Thesis: &ldquo;Short-term Forecast of a River Flow using Artificial Neural Networks&rdquo;.</small>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -243,7 +343,7 @@
                 <div class="col-md-6 col-lg-4" data-aos="fade-up">
                     <article class="glass-card report-card h-100 position-relative">
                         <figure class="report-cover mb-3">
-                            <img src="img/covers/cis-drought-indicators-2026.jpg" alt="Cover of the CIS Report on Drought Indicators" width="360" height="510" loading="lazy">
+                            <img src="img/covers/cis-drought-indicators-2026.jpg" alt="Cover of the CIS Report on Drought Indicators" width="360" height="510">
                             <figcaption>Cover &copy; European Union, 2026, CC BY 4.0</figcaption>
                         </figure>
                         <div><span class="badge bg-info text-dark">2026</span> <span class="badge bg-secondary ms-1">Editor</span></div>
@@ -256,7 +356,7 @@
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
                     <article class="glass-card report-card h-100 position-relative">
                         <figure class="report-cover mb-3">
-                            <img src="img/covers/world-drought-atlas-2024.jpg" alt="Cover of the World Drought Atlas" width="360" height="510" loading="lazy">
+                            <img src="img/covers/world-drought-atlas-2024.jpg" alt="Cover of the World Drought Atlas" width="360" height="510">
                             <figcaption>Cover &copy; European Union and UNCCD, 2024, CC BY 4.0</figcaption>
                         </figure>
                         <div><span class="badge bg-info text-dark">2024</span> <span class="badge bg-secondary ms-1">Lead author</span></div>
@@ -269,7 +369,7 @@
                 <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
                     <article class="glass-card report-card h-100 position-relative">
                         <figure class="report-cover mb-3">
-                            <img src="img/covers/drought-europe-aug-2022.jpg" alt="Cover of Drought in Europe, August 2022" width="360" height="510" loading="lazy">
+                            <img src="img/covers/drought-europe-aug-2022.jpg" alt="Cover of Drought in Europe, August 2022" width="360" height="510">
                             <figcaption>Cover &copy; European Union, 2022, CC BY 4.0</figcaption>
                         </figure>
                         <div><span class="badge bg-info text-dark">2022</span></div>
@@ -407,27 +507,97 @@
         </div>
     </section>
 
-    <!-- Software & data -->
+        <!-- Software & data -->
     <section id="software" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Software &amp; Data</h2></div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8" data-aos="fade-up">
-                    <article class="glass-card pub-card position-relative">
-                        <div class="journal-tile jt-egu" aria-hidden="true"><span>Zenodo</span><small>Model</small></div>
-                        <div class="pub-body">
-                            <p class="small text-info mb-1">Replication package, Zenodo, CC BY 4.0</p>
-                            <h3 class="pub-title text-white" style="-webkit-line-clamp:4">Model to simulate the future cost of climate change for humanitarian aid</h3>
-                            <p class="pub-authors text-gray mb-0">J.-P. J&auml;p&ouml;l&auml;, A. Berlin, C. Fabri, <strong>A. Hrast Essenfelder</strong>, S. Marzi</p>
-                        </div>
-                        <a href="https://doi.org/10.5281/zenodo.15336209" target="_blank" rel="noopener" class="stretched-link" aria-label="Humanitarian cost model replication package (Zenodo)"></a>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>xnc-tools</h3>
+                        <p class="small text-gray mb-2">Analysis-ready NetCDF for xarray: read, harmonise, aggregate (including dekads), write, grid utilities, station extraction, zonal statistics and maps.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                        <a href="https://github.com/artessen/xnc-tools" target="_blank" rel="noopener" class="stretched-link" aria-label="xnc-tools on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>xnc-drought</h3>
+                        <p class="small text-gray mb-2">Fast, multi-core standardised drought indices (SPI, SPEI, SSMI, SQI) and potential evapotranspiration for xarray and NetCDF.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                        <a href="https://github.com/artessen/xnc-drought" target="_blank" rel="noopener" class="stretched-link" aria-label="xnc-drought on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>rgeoproc</h3>
+                        <p class="small text-gray mb-2">Geoprocessing utilities for large raster, vector and NetCDF files in R, built on GDAL, terra, sf and GRASS GIS.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#198CE7"></span>R</span>
+                        <a href="https://github.com/artessen/rgeoproc" target="_blank" rel="noopener" class="stretched-link" aria-label="rgeoproc on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>AOC_detection</h3>
+                        <p class="small text-gray mb-2">The expert-driven, explainable XGBoost ensemble that detects multiple agriculture-related climate hazards in Europe, with pre-trained models.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#198CE7"></span>R</span>
+                        <a href="https://github.com/artessen/AOC_detection" target="_blank" rel="noopener" class="stretched-link" aria-label="AOC_detection on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>drought_tracking_jspeS</h3>
+                        <p class="small text-gray mb-2">Drought event tracking through spatiotemporal connectivity.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                        <a href="https://github.com/artessen/drought_tracking_jspeS" target="_blank" rel="noopener" class="stretched-link" aria-label="drought_tracking_jspeS on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>anuga-prep</h3>
+                        <p class="small text-gray mb-2">Pre- and post-processing for ANUGA 4 flood models: GIS polygons and boundary tags to meshes, rasters to elevation and friction, results to GeoTIFF.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                        <a href="https://github.com/artessen/anuga-prep" target="_blank" rel="noopener" class="stretched-link" aria-label="anuga-prep on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>ANnet</h3>
+                        <p class="small text-gray mb-2">Multilayer perceptron neural networks in base R (NAR and NARX models) for hydrological and environmental modelling.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#198CE7"></span>R</span>
+                        <a href="https://github.com/artessen/ANnet" target="_blank" rel="noopener" class="stretched-link" aria-label="ANnet on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>swat2012-irrigation</h3>
+                        <p class="small text-gray mb-2">SWAT2012 rev 664 with a revised, mass-conserving irrigation process.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#4d41b1"></span>Fortran</span>
+                        <a href="https://github.com/artessen/swat2012-irrigation" target="_blank" rel="noopener" class="stretched-link" aria-label="swat2012-irrigation on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>ML_for_Drought_and_Vulnerability</h3>
+                        <p class="small text-gray mb-2">Tree-based models for assessing the drought vulnerability of households.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#198CE7"></span>R</span>
+                        <a href="https://github.com/artessen/ML_for_Drought_and_Vulnerability" target="_blank" rel="noopener" class="stretched-link" aria-label="ML_for_Drought_and_Vulnerability on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card h-100 position-relative">
+                        <h3 class="h6 text-white mb-2"><i class="fas fa-database me-2" aria-hidden="true"></i>Humanitarian cost model (Zenodo)</h3>
+                        <p class="small text-gray mb-2">Replication package of the model simulating the future cost of climate change for humanitarian aid. J.-P. J&auml;p&ouml;l&auml;, A. Berlin, C. Fabri, <strong>A. Hrast Essenfelder</strong>, S. Marzi.</p>
+                        <span class="repo-lang">CC BY 4.0</span>
+                        <a href="https://doi.org/10.5281/zenodo.15336209" target="_blank" rel="noopener" class="stretched-link" aria-label="Humanitarian cost model replication package on Zenodo"></a>
                     </article>
                 </div>
             </div>
+            <div class="text-center mt-4"><a href="https://github.com/artessen" target="_blank" rel="noopener" class="btn btn-outline-glow">All repositories on GitHub</a></div>
         </div>
     </section>
 
-    <!-- Educational tools -->
+        <!-- Educational tools -->
     <section id="tools" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Educational Tools</h2></div>
@@ -436,8 +606,8 @@
                     <p class="text-gray text-center mb-4">I am a member of the Working Group on Educational Materials of the UN <a href="https://www.itu.int/en/ITU-T/extcoop/ai4resilience/Pages/Working-Groups.aspx" target="_blank" rel="noopener">Global Initiative on Resilience to Natural Hazards through AI Solutions</a>. In that spirit, the three small tools below let you explore, in your browser, ideas behind my work. They run entirely on this page and send no data anywhere.</p>
                     <ul class="nav nav-pills justify-content-center tool-tabs" role="tablist">
                         <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tool-spi" type="button" role="tab" aria-controls="tool-spi" aria-selected="true">SPI calculator</button></li>
-                        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tool-cont" type="button" role="tab" aria-controls="tool-cont" aria-selected="false">Drought as a continuum</button></li>
-                        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tool-xai" type="button" role="tab" aria-controls="tool-xai" aria-selected="false">Explainable AI</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tool-cont" type="button" role="tab" aria-controls="tool-cont" aria-selected="false">Europe 2022 drought</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tool-xai" type="button" role="tab" aria-controls="tool-xai" aria-selected="false">Explainable AI (SHAP)</button></li>
                     </ul>
                     <div class="tab-content glass-card mt-2">
 
@@ -457,48 +627,60 @@
                         </div>
 
                         <div class="tab-pane" id="tool-cont" role="tabpanel">
-                            <h3 class="h5 text-white">Drought as a continuum</h3>
-                            <p class="text-gray small">Dry patches appear, grow, drift, merge, split and fade. Seen frame by frame they look like many unrelated events. Tracked through time, each colour keeps its identity, and the same drought can be followed as it evolves. Untick <em>Track through time</em> to see the difference.</p>
-                            <canvas id="cont-canvas" class="tool-canvas mb-3" role="img" aria-label="Animated map of dry patches"></canvas>
-                            <div class="row g-3 align-items-center">
-                                <div class="col-md-5 d-flex gap-2 flex-wrap"><button id="cont-play" type="button" class="btn btn-glow btn-sm">Pause</button><button id="cont-step" type="button" class="btn btn-outline-glow btn-sm">Step</button><button id="cont-reset" type="button" class="btn btn-outline-glow btn-sm">Reset</button></div>
-                                <div class="col-md-4"><label for="cont-thr" class="form-label small text-gray mb-0">Dryness threshold</label><input id="cont-thr" type="range" class="form-range" min="0.3" max="0.9" step="0.01" value="0.55"></div>
-                                <div class="col-md-3"><div class="form-check"><input id="cont-track" class="form-check-input" type="checkbox" checked><label for="cont-track" class="form-check-label small text-gray">Track through time</label></div></div>
+                            <h3 class="h5 text-white">Europe 2022: a drought as a continuum</h3>
+                            <p class="text-gray small">The 2022 drought built up over months. Each frame is one ten-day period (dekad) of the Global Drought Observatory's SPI-3. Switch to <em>Accumulated deficit</em> to see how intensity piles up wherever dryness persists, even when single dekads look only moderately dry. Reported impacts appear on the map as they occurred.</p>
+                            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Map layer">
+                                    <button type="button" class="btn btn-outline-glow active" data-d22-layer="spi">SPI-3 this dekad</button>
+                                    <button type="button" class="btn btn-outline-glow" data-d22-layer="acc">Accumulated deficit</button>
+                                </div>
+                                <span class="ms-auto stat-box text-end"><b id="d22-date" style="font-size:1.1rem">&nbsp;</b></span>
                             </div>
-                            <div class="row text-center mt-3 g-2">
-                                <div class="col-3 stat-box"><b id="cont-active">0</b><span>active</span></div>
-                                <div class="col-3 stat-box"><b id="cont-total">0</b><span>events tracked</span></div>
-                                <div class="col-3 stat-box"><b id="cont-merges">0</b><span>merges</span></div>
-                                <div class="col-3 stat-box"><b id="cont-splits">0</b><span>splits</span></div>
+                            <div class="row g-3">
+                                <div class="col-lg-8"><canvas id="d22-canvas" class="tool-canvas" role="img" aria-label="Map of drought conditions in Europe in 2022"></canvas></div>
+                                <div class="col-lg-4">
+                                    <div class="row g-2 text-center mb-2">
+                                        <div class="col-6 stat-box"><b id="d22-area">0</b><span>% of land with SPI-3 below -1</span></div>
+                                        <div class="col-6 stat-box"><b id="d22-imp">0</b><span>impacts reported so far</span></div>
+                                    </div>
+                                    <canvas id="d22-spark" class="tool-canvas mb-2" role="img" aria-label="Share of land in drought through 2022"></canvas>
+                                    <ul id="d22-impacts" class="impact-list list-unstyled small mb-0"></ul>
+                                </div>
                             </div>
-                            <p class="tool-note mt-3 mb-0">Illustrative only: a synthetic dryness field, with patches linked from one frame to the next by their overlap. Operational drought tracking uses standardised indices and spatiotemporal clustering instead.</p>
+                            <div class="row g-3 align-items-center mt-1">
+                                <div class="col-md-4 d-flex gap-2"><button id="d22-play" type="button" class="btn btn-glow btn-sm">Play</button><button id="d22-reset" type="button" class="btn btn-outline-glow btn-sm">Restart</button></div>
+                                <div class="col-md-8"><label for="d22-t" class="visually-hidden">Dekad</label><input id="d22-t" type="range" class="form-range" min="0" max="35" step="1" value="0"></div>
+                            </div>
+                            <p id="d22-legend" class="tool-note mt-1 mb-1"></p>
+                            <p class="tool-note mb-0">Data: GDO SPI-3 from ERA5 (version 2.0.0, dekadal, 1991&ndash;2020 baseline), Copernicus Emergency Management Service, CC BY 4.0, regridded to 0.5&deg;. Accumulated deficit is the running sum of &minus;(SPI-3 + 1) over dekads with SPI-3 below &minus;1, a simple illustration of persistence, not an operational indicator. Impacts are from the GDO analytical reports of March and August 2022 and from press reports, linked in each item. Coastline and rivers: Natural Earth.</p>
                         </div>
 
                         <div class="tab-pane" id="tool-xai" role="tabpanel">
-                            <h3 class="h5 text-white">Explaining a model's prediction</h3>
-                            <p class="text-gray small">A toy model estimates the risk of drought impacts from three conditions. Move the sliders: the bars show how much each condition pushes the estimate up or down from average conditions, using Shapley values, the idea behind SHAP. The contributions always add up exactly to the prediction.</p>
-                            <div class="row g-4">
-                                <div class="col-md-6">
-                                    <label for="xai-spi" class="form-label small text-gray mb-0 d-flex justify-content-between">Rainfall anomaly (SPI-3)<b id="xai-spi-v"></b></label><input id="xai-spi" type="range" class="form-range" min="-3" max="3" step="0.1" value="0">
-                                    <label for="xai-tmp" class="form-label small text-gray mb-0 d-flex justify-content-between">Temperature anomaly<b id="xai-tmp-v"></b></label><input id="xai-tmp" type="range" class="form-range" min="-2" max="5" step="0.1" value="0">
-                                    <label for="xai-sma" class="form-label small text-gray mb-0 d-flex justify-content-between">Soil moisture anomaly<b id="xai-sma-v"></b></label><input id="xai-sma" type="range" class="form-range" min="-3" max="3" step="0.1" value="0">
-                                    <div class="d-flex flex-wrap gap-2 mt-2">
-                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="normal">Average</button>
-                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="hotdry">Hot and dry</button>
-                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="drywet">Dry spell, moist soil</button>
-                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="heat">Heat only</button>
-                                    </div>
+                            <h3 class="h5 text-white">Why did the model flag a drought? Real SHAP explanations</h3>
+                            <p class="text-gray small">These are the actual XGBoost ensembles from my article in <a href="https://doi.org/10.1038/s43247-024-01987-3" target="_blank" rel="noopener">Communications Earth &amp; Environment (2025)</a>, which learned from experts' assessments of areas of concern for agriculture in Europe, run here on real monthly ERA5 and CEMS data. Pick a hazard and a case: the waterfall shows how each predictor moved the model's score away from its average, and the swarm shows how the same predictors act across 500 cases.</p>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Hazard">
+                                    <button type="button" class="btn btn-outline-glow active" data-xai-model="Drought">Drought</button>
+                                    <button type="button" class="btn btn-outline-glow" data-xai-model="HotDry">Hot and dry</button>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="row text-center g-2 mb-3">
-                                        <div class="col-6 stat-box"><b id="xai-base"></b><span>average conditions</span></div>
-                                        <div class="col-6 stat-box"><b id="xai-pred"></b><span>this situation</span></div>
+                                <label for="xai-case" class="visually-hidden">Case</label>
+                                <select id="xai-case" class="form-select form-select-sm tool-select" style="max-width:340px"></select>
+                            </div>
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="row text-center g-2 mb-2">
+                                        <div class="col-4 stat-box"><b id="xai-base"></b><span>average score</span></div>
+                                        <div class="col-4 stat-box"><b id="xai-pred"></b><span>this case</span></div>
+                                        <div class="col-4 stat-box"><b id="xai-obs"></b><span>experts' assessment</span></div>
                                     </div>
-                                    <div id="xai-bars"></div>
-                                    <p id="xai-sum" class="tool-note mb-0"></p>
+                                    <canvas id="xai-waterfall" class="tool-canvas" role="img" aria-label="SHAP waterfall for the selected case"></canvas>
+                                </div>
+                                <div class="col-lg-6">
+                                    <canvas id="xai-swarm" class="tool-canvas" role="img" aria-label="SHAP summary across 500 cases"></canvas>
+                                    <p class="tool-note mt-1 mb-0"><span class="legend-swatch" style="background:#38bdf8"></span>low value <span class="legend-swatch" style="background:#f43f5e"></span>high value of the predictor. Dots right of the line push the model towards flagging the hazard.</p>
                                 </div>
                             </div>
-                            <p class="tool-note mt-3 mb-0">Toy model with invented coefficients, including a hot-and-dry interaction. Shapley values are computed exactly over all combinations of the three conditions, against average conditions as the reference; with real models SHAP approximates the same quantity.</p>
+                            <p class="tool-note mt-3 mb-0">Shown: 25 of the 1,000 ensemble members per hazard (<a href="https://github.com/artessen/AOC_detection" target="_blank" rel="noopener">AOC_detection</a>), sample data from the same repository (2012&ndash;2021). Exact TreeSHAP values averaged across members on the log-odds scale, so the bars add up exactly to the score shown. The models were trained with class weights, so scores rank cases but are not calibrated probabilities.</p>
                         </div>
 
                     </div>
@@ -550,34 +732,6 @@
                             <span class="skill-badge">Spanish (B2)</span>
                             <span class="skill-badge">University Lecturing</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="education" class="py-5">
-        <div class="container">
-            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Education</h2></div>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="glass-card" data-aos="fade-up">
-                        <ul class="list-unstyled mb-0">
-                            <li class="mb-4 border-bottom border-secondary pb-3">
-                                <h3 class="h5 text-white mb-1">Ph.D. in Science and Management of Climate Change (2014 &ndash; 2017)</h3>
-                                <p class="text-info mb-1">Ca' Foscari University of Venice, Italy</p>
-                                <small class="text-gray">Thesis: &ldquo;Climate Change &amp; Watershed Planning: Understanding Related Impacts &amp; Risks&rdquo;.</small>
-                            </li>
-                            <li class="mb-4 border-bottom border-secondary pb-3">
-                                <h3 class="h5 text-white mb-1">Postgraduate Specialisation in Environmental Science and Sustainable Development (2010)</h3>
-                                <p class="text-info mb-0">Funda&ccedil;&atilde;o Get&uacute;lio Vargas (FGV), Brazil</p>
-                            </li>
-                            <li>
-                                <h3 class="h5 text-white mb-1">B.Sc. in Environmental Engineering (2005 &ndash; 2010)</h3>
-                                <p class="text-info mb-1">Federal University of Paran&aacute; (UFPR), Brazil</p>
-                                <small class="text-gray">Thesis: &ldquo;Short-term Forecast of a River Flow using Artificial Neural Networks&rdquo;.</small>
-                            </li>
-                        </ul>
                     </div>
                 </div>
             </div>
