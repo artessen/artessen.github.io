@@ -57,8 +57,10 @@
         const IMG = 'img/globe/';
         const tip = document.createElement('div'); tip.className = 'globe-tip globe-tip-float'; tip.hidden = true;
         const world = new Globe(globeEl)
-            .globeImageUrl(IMG + 'earth-blue-marble.jpg')
-            .bumpImageUrl(IMG + 'earth-topology.png')
+            // Self-hosted tiles from NASA Blue Marble Next Generation (public domain): levels 0-5 worldwide,
+            // 500 m levels 6-8 around Europe, the Caribbean and southern Brazil (see scripts/build_globe_tiles.py)
+            .globeTileEngineUrl((x, y, l) => `${IMG}tiles/${l}/${x}/${y}.jpg`)
+            .globeTileEngineMaxLevel(5)
             .backgroundImageUrl(IMG + 'night-sky.png')
             .htmlElementsData(PLACES)
             .htmlLat('lat').htmlLng('lng').htmlAltitude(0.01)
@@ -78,22 +80,42 @@
                 const hide = () => { tip.hidden = true; world.controls().autoRotate = !reduceMotion; };
                 el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
                 el.addEventListener('mouseleave', hide); el.addEventListener('blur', hide);
-                el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { hide(); world.controls().autoRotate = false; world.pointOfView({ lat: 45.0, lng: 10.9, altitude: 0.16 }, 1500); } else show(); });
+                el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { hide(); world.controls().autoRotate = false; flyUntil = Date.now() + 1800; world.controls().minDistance = R * (1 + ALT_MIN); world.pointOfView({ lat: 45.0, lng: 10.9, altitude: 0.16 }, 1500); setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 1600); } else show(); });
                 return el;
             });
         world.controls().autoRotate = !reduceMotion;
         world.controls().autoRotateSpeed = 0.45;
-        world.controls().enableZoom = false;              // the wheel scrolls the page
-        world.pointOfView({ lat: 30, lng: 0, altitude: 2.4 });
+        // Wheel zooms the globe; at full zoom-out a further scroll down passes through and scrolls the page
+        const R = world.getGlobeRadius(), ALT_MIN = 0.06, ALT_MAX = 2.6;
+        world.controls().enableZoom = true;
+        world.controls().minDistance = R * (1 + ALT_MIN);
+        world.controls().maxDistance = R * (1 + ALT_MAX);
+        world.controls().zoomSpeed = 0.8;
+        globeEl.addEventListener('wheel', (ev) => {
+            if (ev.deltaY > 0 && world.pointOfView().altitude >= ALT_MAX - 0.02) ev.stopPropagation();
+        }, { capture: true });
+        globeEl.addEventListener('wheel', () => { world.controls().autoRotate = false; }, { passive: true });
+        world.pointOfView({ lat: 30, lng: 0, altitude: 2.6 });
         // Show the Italian pins individually only when zoomed in; otherwise one cluster pin
         const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'globe-reset'; resetBtn.hidden = true;
         resetBtn.innerHTML = '<i class="fas fa-earth-europe me-1" aria-hidden="true"></i>Back to the world';
-        resetBtn.addEventListener('click', () => { world.pointOfView({ lat: 30, lng: 0, altitude: 2.4 }, 1500); setTimeout(() => { world.controls().autoRotate = !reduceMotion; }, 1600); });
+        resetBtn.addEventListener('click', () => { flyUntil = Date.now() + 1800; world.pointOfView({ lat: 30, lng: 0, altitude: 2.6 }, 1500); setTimeout(() => { world.controls().dispatchEvent({ type: 'change' }); world.controls().autoRotate = !reduceMotion; }, 1600); });
         globeEl.appendChild(resetBtn);
         document.body.appendChild(tip);
         window.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+        // 500 m tiles exist only in these boxes (lon0, lon1, lat0, lat1); elsewhere stay at level 5 to avoid holes
+        const HIRES = [[-25, 45, 25, 70], [-90, -60, 5, 28], [-65, -35, -40, -12]];
+        let tileMax = 5, flyUntil = 0;
+        const syncTiles = () => {
+            const { lat, lng, altitude } = world.pointOfView(), m = 3 + altitude * 30;   // margin grows with the view
+            const inside = HIRES.some(([a, b, c, d]) => lng > a + m && lng < b - m && lat > c + m * 0.7 && lat < d - m * 0.7);
+            const want = inside ? 7 : 5;
+            if (want !== tileMax) { tileMax = want; world.globeTileEngineMaxLevel(want); }
+            if (Date.now() > flyUntil) world.controls().minDistance = R * (1 + (inside ? ALT_MIN : 0.3));     // outside the 500 m boxes, stop before the imagery blurs
+        };
         const syncZoom = () => {
-            const near = world.pointOfView().altitude < 1.0;
+            syncTiles();
+            const near = world.pointOfView().altitude < 0.9;
             globeEl.classList.toggle('zoomed', near); resetBtn.hidden = !near;
         };
         world.controls().addEventListener('change', syncZoom); syncZoom();

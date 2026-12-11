@@ -164,6 +164,9 @@
     const IMPACTS_2022 = [
         { t: 8, lon: 10.5, lat: 45.0, place: 'Po river, Italy', text: 'Sections of the Po already in extreme hydrological drought after a dry winter.', src: 'https://publications.jrc.ec.europa.eu/repository/handle/JRC128974', srcName: 'GDO report, March 2022' },
         { t: 17, lon: 8.6, lat: 45.3, place: 'Po valley rice district, Italy', text: 'Rice paddies drying up as irrigation water runs short.', src: 'https://www.bloomberg.com/news/articles/2022-06-29/rice-fields-dry-up-as-italy-s-drought-lingers-on', srcName: 'Bloomberg, 29 June 2022' },
+        { t: 19, lon: 21.6, lat: 47.3, place: 'Eastern Hungary', text: 'Soils dry out and vegetation comes under widespread stress, cutting crop prospects.', src: 'https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/droughts-europe-july-2022-almost-half-eu-uk-territory-risk-2022-07-18_en', srcName: 'JRC news, 18 July 2022' },
+        { t: 19, lon: 22.53, lat: 44.67, place: 'Romania and Bulgaria', text: 'Hydropower reservoir levels falling, and reduced crop yields expected in Romania.', src: 'https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/droughts-europe-july-2022-almost-half-eu-uk-territory-risk-2022-07-18_en', srcName: 'JRC news, 18 July 2022' },
+        { t: 20, lon: 25.37, lat: 43.65, place: 'Lower Danube, Romania', text: 'Navigation completely closed for 41 days in July and August at km 565. Near Zimnicea the river stays below the lowest navigable level on 116 days of 2022.', src: 'https://www.danubecommission.org/uploads/doc/2023/EM_HYDRO/Georgel_Negrea_-_Difficulties_encountered_in_2022_in_the_transport_of_goods_on_the_Danube.pdf', srcName: 'Danube Commission, 2023' },
         { t: 21, lon: 7.76, lat: 50.08, place: 'Rhine, Germany and the Netherlands', text: 'Very rare low flows. Ships carry reduced loads, hitting coal and oil transport, and the Netherlands report dike-stability and salt-intrusion concerns.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
         { t: 21, lon: 0.85, lat: 44.1, place: 'Garonne, France', text: 'High river temperatures force the nuclear operator to cut output at a plant in south-western France.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
         { t: 21, lon: 2.5, lat: 46.6, place: 'France', text: 'More than 100 municipalities have drinking water delivered by truck, and 66 departments reach the highest "crisis" warning level.', src: 'https://doi.org/10.2760/264241', srcName: 'GDO report, August 2022' },
@@ -184,7 +187,7 @@
     function initD22() {
         const cv = document.getElementById('d22-canvas');
         if (!cv) return;
-        let D = null, acc = null, t = 0, layer = 'spi', running = false, timer = null, area = [];
+        let D = null, acc = null, t = 0, layer = 'acc', running = false, timer = null, area = [];
         const slider = document.getElementById('d22-t'), playBtn = document.getElementById('d22-play');
         const legend = document.getElementById('d22-legend');
         const setLegend = () => {
@@ -204,7 +207,7 @@
                 }
                 acc.push(a); area.push(100 * dry / land);
             }
-            setLegend(); draw();
+            t = 23; slider.value = t; setLegend(); draw();
         }).catch(() => { cv.replaceWith(Object.assign(document.createElement('p'), { className: 'tool-note', textContent: 'The 2022 data could not be loaded.' })); });
 
         function draw() {
@@ -249,7 +252,8 @@
         }
         const go = (k) => { t = Math.max(0, Math.min(35, k)); slider.value = t; draw(); };
         const setPlay = (on) => { running = on; playBtn.textContent = on ? 'Pause' : 'Play'; clearInterval(timer); if (on) timer = setInterval(() => { if (t >= 35) setPlay(false); else go(t + 1); }, 650); };
-        playBtn.addEventListener('click', () => { if (!running && t >= 35) go(0); setPlay(!running); });
+        let played = false;
+        playBtn.addEventListener('click', () => { if (!running && (t >= 35 || !played)) go(0); played = true; setPlay(!running); });
         document.getElementById('d22-reset').addEventListener('click', () => { setPlay(false); go(0); });
         slider.addEventListener('input', () => { setPlay(false); go(parseInt(slider.value, 10)); });
         document.querySelectorAll('[data-d22-layer]').forEach(b => b.addEventListener('click', () => {
@@ -304,27 +308,36 @@
                 if (k < rows.length - 1) { ctx.strokeStyle = 'rgba(148,163,184,0.5)'; ctx.beginPath(); ctx.moveTo(x(z1), y + rowH - 5); ctx.lineTo(x(z1), y + rowH + 5); ctx.stroke(); }
                 z0 = z1;
             });
-            ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left'; ctx.fillText('average score', x(c.base) + 3, padT - 9);
+            ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left'; ctx.fillText('baseline', x(c.base) + 3, padT - 9);
             ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(x(c.base), padT - 4); ctx.lineTo(x(c.base), padT + 4); ctx.stroke(); ctx.setLineDash([]);
             swarm();
         }
         function swarm() {
             const sc = document.getElementById('xai-swarm'), M = X.models[model], S = M.swarm, F = M.features;
-            const rowH = 30, padT = 10, padB = 26, labW = Math.min(170, (sc.clientWidth || 500) * 0.36);
+            const rowH = 36, padT = 10, padB = 26, labW = Math.min(170, (sc.clientWidth || 500) * 0.36);
             const { ctx, w, h } = prepCanvas(sc, padT + S.features.length * rowH + padB);
             const all = S.shap.flat(), lo = Math.min(...all), hi = Math.max(...all);
             const X0 = labW + 8, W = w - X0 - 10, x = z => X0 + (z - lo) / (hi - lo) * W;
             ctx.clearRect(0, 0, w, h); ctx.font = '11px Outfit, sans-serif';
             ctx.strokeStyle = 'rgba(148,163,184,0.6)'; ctx.beginPath(); ctx.moveTo(x(0), padT); ctx.lineTo(x(0), h - padB); ctx.stroke();
-            const rnd = mulberry32(3);
+            // Beeswarm: dots stacked symmetrically within value bins, so the width follows the density (violin-like)
+            const NB = 70, bw = (hi - lo) / NB;
             S.features.forEach((fi, k) => {
                 const y = padT + k * rowH + rowH / 2;
                 ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'right'; ctx.fillText(F[fi].label, labW, y + 4);
-                S.shap[k].forEach((v, j) => {
-                    const r = S.rank[k][j]; ctx.fillStyle = `rgb(${Math.round(56 + r * (244 - 56))},${Math.round(189 - r * (189 - 63))},${Math.round(248 - r * (248 - 94))})`;
-                    ctx.globalAlpha = 0.75; ctx.fillRect(x(v) - 1.5, y - 1.5 + (rnd() - 0.5) * (rowH - 12), 3, 3);
+                const bins = new Map();
+                S.shap[k].forEach((v, j) => { const b = Math.min(NB - 1, Math.floor((v - lo) / bw)); if (!bins.has(b)) bins.set(b, []); bins.get(b).push(j); });
+                const maxN = Math.max(...[...bins.values()].map(a => a.length));
+                const step = Math.min(2.2, (rowH / 2 - 3) / Math.max(1, maxN / 2));
+                bins.forEach(js => {
+                    js.sort((a, b) => S.rank[k][a] - S.rank[k][b]);
+                    js.forEach((j, n) => {
+                        const off = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * step;
+                        const r = S.rank[k][j];
+                        ctx.fillStyle = `rgb(${Math.round(56 + r * (244 - 56))},${Math.round(189 - r * (189 - 63))},${Math.round(248 - r * (248 - 94))})`;
+                        ctx.beginPath(); ctx.arc(x(S.shap[k][j]), y + off, 1.5, 0, 2 * Math.PI); ctx.fill();
+                    });
                 });
-                ctx.globalAlpha = 1;
             });
             ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.fillText('SHAP value (log-odds): left lowers, right raises the score', X0 + W / 2, h - 8);
         }

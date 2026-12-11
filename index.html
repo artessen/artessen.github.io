@@ -511,6 +511,36 @@
     <section id="software" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Software &amp; Data</h2></div>
+            <div class="row g-3 mb-4">
+                <div class="col-lg-4" data-aos="fade-up">
+                    <article class="glass-card repo-card repo-highlight h-100 position-relative">
+                        <span class="repo-flag">Highlight</span>
+                        <h3 class="h5 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>CCDR-tools <small class="text-gray">(World Bank, GFDRR)</small></h3>
+                        <p class="small text-gray mb-2">Geoanalytics for climate and disaster risk screening, developed alongside the World Bank's Country Climate and Development Reports (CCDR): flood, tropical cyclone and climate-index analytics, and bivariate risk-poverty maps. Member of the core team, responsible for code optimisation and parallelisation, climate data processing and bivariate maps.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook &middot; GPL-3.0</span>
+                        <p class="small mb-0 mt-2 position-relative" style="z-index:2"><a href="https://gfdrr.github.io/CCDR-tools/docs/team.html" target="_blank" rel="noopener">Documentation and team</a></p>
+                        <a href="https://github.com/GFDRR/CCDR-tools" target="_blank" rel="noopener" class="stretched-link" aria-label="CCDR-tools on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <article class="glass-card repo-card repo-highlight h-100 position-relative">
+                        <span class="repo-flag">Highlight</span>
+                        <h3 class="h5 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>xnc-drought</h3>
+                        <p class="small text-gray mb-2">Fast, multi-core standardised drought indices (SPI, SPEI, SSMI, SQI) and potential evapotranspiration for xarray and NetCDF, with parameter files for operational reuse and tiling for global runs.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                        <a href="https://github.com/artessen/xnc-drought" target="_blank" rel="noopener" class="stretched-link" aria-label="xnc-drought on GitHub"></a>
+                    </article>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <article class="glass-card repo-card repo-highlight h-100 position-relative">
+                        <span class="repo-flag">Highlight</span>
+                        <h3 class="h5 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>rgeoproc</h3>
+                        <p class="small text-gray mb-2">Geoprocessing utilities for large raster, vector and NetCDF files in R, built on GDAL, terra, sf and GRASS GIS.</p>
+                        <span class="repo-lang"><span class="lang-dot" style="background:#198CE7"></span>R</span>
+                        <a href="https://github.com/artessen/rgeoproc" target="_blank" rel="noopener" class="stretched-link" aria-label="rgeoproc on GitHub"></a>
+                    </article>
+                </div>
+            </div>
             <div class="row g-3">
                 <div class="col-md-6 col-lg-4" data-aos="fade-up">
                     <article class="glass-card repo-card h-100 position-relative">
@@ -518,22 +548,6 @@
                         <p class="small text-gray mb-2">Analysis-ready NetCDF for xarray: read, harmonise, aggregate (including dekads), write, grid utilities, station extraction, zonal statistics and maps.</p>
                         <span class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
                         <a href="https://github.com/artessen/xnc-tools" target="_blank" rel="noopener" class="stretched-link" aria-label="xnc-tools on GitHub"></a>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="glass-card repo-card h-100 position-relative">
-                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>xnc-drought</h3>
-                        <p class="small text-gray mb-2">Fast, multi-core standardised drought indices (SPI, SPEI, SSMI, SQI) and potential evapotranspiration for xarray and NetCDF.</p>
-                        <span class="repo-lang"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
-                        <a href="https://github.com/artessen/xnc-drought" target="_blank" rel="noopener" class="stretched-link" aria-label="xnc-drought on GitHub"></a>
-                    </article>
-                </div>
-                <div class="col-md-6 col-lg-4" data-aos="fade-up">
-                    <article class="glass-card repo-card h-100 position-relative">
-                        <h3 class="h6 text-white mb-2"><i class="fab fa-github me-2" aria-hidden="true"></i>rgeoproc</h3>
-                        <p class="small text-gray mb-2">Geoprocessing utilities for large raster, vector and NetCDF files in R, built on GDAL, terra, sf and GRASS GIS.</p>
-                        <span class="repo-lang"><span class="lang-dot" style="background:#198CE7"></span>R</span>
-                        <a href="https://github.com/artessen/rgeoproc" target="_blank" rel="noopener" class="stretched-link" aria-label="rgeoproc on GitHub"></a>
                     </article>
                 </div>
                 <div class="col-md-6 col-lg-4" data-aos="fade-up">
@@ -628,11 +642,11 @@
 
                         <div class="tab-pane" id="tool-cont" role="tabpanel">
                             <h3 class="h5 text-white">Europe 2022: a drought as a continuum</h3>
-                            <p class="text-gray small">The 2022 drought built up over months. Each frame is one ten-day period (dekad) of the Global Drought Observatory's SPI-3. Switch to <em>Accumulated deficit</em> to see how intensity piles up wherever dryness persists, even when single dekads look only moderately dry. Reported impacts appear on the map as they occurred.</p>
+                            <p class="text-gray small">The 2022 drought built up over months. Each frame is one ten-day period (dekad) of the Global Drought Observatory's SPI-3. The <em>Accumulated deficit</em> view shows how intensity piles up wherever dryness persists, even when single dekads look only moderately dry. Switch to <em>SPI-3 this dekad</em> for the conditions of each ten-day period. Reported impacts appear on the map as they occurred.</p>
                             <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
                                 <div class="btn-group btn-group-sm" role="group" aria-label="Map layer">
-                                    <button type="button" class="btn btn-outline-glow active" data-d22-layer="spi">SPI-3 this dekad</button>
-                                    <button type="button" class="btn btn-outline-glow" data-d22-layer="acc">Accumulated deficit</button>
+                                    <button type="button" class="btn btn-outline-glow active" data-d22-layer="acc">Accumulated deficit</button>
+                                    <button type="button" class="btn btn-outline-glow" data-d22-layer="spi">SPI-3 this dekad</button>
                                 </div>
                                 <span class="ms-auto stat-box text-end"><b id="d22-date" style="font-size:1.1rem">&nbsp;</b></span>
                             </div>
@@ -652,12 +666,12 @@
                                 <div class="col-md-8"><label for="d22-t" class="visually-hidden">Dekad</label><input id="d22-t" type="range" class="form-range" min="0" max="35" step="1" value="0"></div>
                             </div>
                             <p id="d22-legend" class="tool-note mt-1 mb-1"></p>
-                            <p class="tool-note mb-0">Data: GDO SPI-3 from ERA5 (version 2.0.0, dekadal, 1991&ndash;2020 baseline), Copernicus Emergency Management Service, CC BY 4.0, regridded to 0.5&deg;. Accumulated deficit is the running sum of &minus;(SPI-3 + 1) over dekads with SPI-3 below &minus;1, a simple illustration of persistence, not an operational indicator. Impacts are from the GDO analytical reports of March and August 2022 and from press reports, linked in each item. Coastline and rivers: Natural Earth.</p>
+                            <p class="tool-note mb-0">Data: GDO SPI-3 from ERA5 (version 2.0.0, dekadal, 1991&ndash;2020 baseline), Copernicus Emergency Management Service, CC BY 4.0, regridded to 0.5&deg;. Accumulated deficit is the running sum of &minus;(SPI-3 + 1) over dekads with SPI-3 below &minus;1, a simple illustration of persistence, not an operational indicator. Impacts are from the GDO analytical reports of March and August 2022, a JRC news release, the Danube Commission and press reports, linked in each item. Coastline and rivers: Natural Earth.</p>
                         </div>
 
                         <div class="tab-pane" id="tool-xai" role="tabpanel">
                             <h3 class="h5 text-white">Why did the model flag a drought? Real SHAP explanations</h3>
-                            <p class="text-gray small">These are the actual XGBoost ensembles from my article in <a href="https://doi.org/10.1038/s43247-024-01987-3" target="_blank" rel="noopener">Communications Earth &amp; Environment (2025)</a>, which learned from experts' assessments of areas of concern for agriculture in Europe, run here on real monthly ERA5 and CEMS data. Pick a hazard and a case: the waterfall shows how each predictor moved the model's score away from its average, and the swarm shows how the same predictors act across 500 cases.</p>
+                            <p class="text-gray small">These are the actual XGBoost ensembles from my article in <a href="https://doi.org/10.1038/s43247-024-01987-3" target="_blank" rel="noopener">Communications Earth &amp; Environment (2025)</a>, which learned from experts' assessments of areas of concern for agriculture in Europe, run here on real monthly ERA5 and CEMS data. Pick a hazard and a case: the waterfall shows how each predictor moved the model's score away from its baseline, and the swarm shows how the same predictors act across 500 cases.</p>
                             <div class="d-flex flex-wrap gap-2 mb-3">
                                 <div class="btn-group btn-group-sm" role="group" aria-label="Hazard">
                                     <button type="button" class="btn btn-outline-glow active" data-xai-model="Drought">Drought</button>
@@ -669,7 +683,7 @@
                             <div class="row g-4">
                                 <div class="col-lg-6">
                                     <div class="row text-center g-2 mb-2">
-                                        <div class="col-4 stat-box"><b id="xai-base"></b><span>average score</span></div>
+                                        <div class="col-4 stat-box"><b id="xai-base"></b><span>model baseline</span></div>
                                         <div class="col-4 stat-box"><b id="xai-pred"></b><span>this case</span></div>
                                         <div class="col-4 stat-box"><b id="xai-obs"></b><span>experts' assessment</span></div>
                                     </div>
@@ -680,7 +694,7 @@
                                     <p class="tool-note mt-1 mb-0"><span class="legend-swatch" style="background:#38bdf8"></span>low value <span class="legend-swatch" style="background:#f43f5e"></span>high value of the predictor. Dots right of the line push the model towards flagging the hazard.</p>
                                 </div>
                             </div>
-                            <p class="tool-note mt-3 mb-0">Shown: 25 of the 1,000 ensemble members per hazard (<a href="https://github.com/artessen/AOC_detection" target="_blank" rel="noopener">AOC_detection</a>), sample data from the same repository (2012&ndash;2021). Exact TreeSHAP values averaged across members on the log-odds scale, so the bars add up exactly to the score shown. The models were trained with class weights, so scores rank cases but are not calibrated probabilities.</p>
+                            <p class="tool-note mt-3 mb-0">Shown: 25 of the 1,000 ensemble members per hazard (<a href="https://github.com/artessen/AOC_detection" target="_blank" rel="noopener">AOC_detection</a>), sample data from the same repository (2012&ndash;2021). Exact TreeSHAP values averaged across members on the log-odds scale, so the bars add up exactly to the score shown. The baseline is TreeSHAP&rsquo;s expected value, weighted by the training data, so it is not the average score across all cases. The models were trained with class weights, so scores rank cases but are not calibrated probabilities.</p>
                         </div>
 
                     </div>
@@ -751,6 +765,7 @@
             </div>
             <p class="print-only small">linkedin.com/in/arthur-hrast-essenfelder-157785178 | orcid.org/0000-0001-9396-6928 | arthur.essenfelder@gmail.com | artessen.github.io</p>
             <p class="small text-gray">&copy; <span id="year">2026</span> Arthur Hrast Essenfelder, Ph.D.</p>
+            <p class="small text-gray mb-0" style="font-size:0.72rem">Globe imagery: NASA Earth Observatory, Blue Marble Next Generation (2004). Drought data: Copernicus Emergency Management Service, GDO.</p>
         </div>
     </footer>
 
