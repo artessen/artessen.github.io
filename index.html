@@ -3,8 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arthur H. Essenfelder, Ph.D. | AI & DRR Expert</title>
-    
+    <title>Arthur Hrast Essenfelder, Ph.D. | Drought Risk &amp; Explainable AI</title>
+    <meta name="description" content="Arthur Hrast Essenfelder, Scientific Project Officer at the European Commission Joint Research Centre: drought hazard and risk indicators for the Copernicus Emergency Management Service, explainable AI, and disaster risk reduction.">
+    <meta name="author" content="Arthur Hrast Essenfelder">
+    <link rel="canonical" href="https://artessen.github.io/">
+    <!-- Link previews (LinkedIn, email, messaging) -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Arthur Hrast Essenfelder, Ph.D.">
+    <meta property="og:description" content="Scientific Project Officer at the European Commission Joint Research Centre. Drought hazard and risk indicators, explainable AI and disaster risk reduction.">
+    <meta property="og:url" content="https://artessen.github.io/">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2306b6d4' text-anchor='middle'%3EAE%3C/text%3E%3C/svg%3E">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Arthur Hrast Essenfelder","jobTitle":"Scientific Project Officer","worksFor":{"@type":"Organization","name":"European Commission, Joint Research Centre"},"url":"https://artessen.github.io/","sameAs":["https://orcid.org/0000-0001-9396-6928","https://www.linkedin.com/in/arthur-hrast-essenfelder-157785178/","https://www.researchgate.net/profile/Arthur-Hrast-Essenfelder-2","https://scholar.google.com/citations?user=_kZiRt8AAAAJ"]}
+    </script>
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- FontAwesome Icons -->
@@ -12,7 +25,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
 
     <style>
         :root {
@@ -250,9 +263,47 @@
             border-radius: 2px;
         }
 
+        footer#contact { background: var(--bg-darker); border-top: 1px solid var(--glass-border); }
+        .contact-links a:hover { color: var(--accent-cyan) !important; }
+        .text-gray { color: var(--text-gray); }
+        .print-only { display: none; }
+        .print-cv { padding: 4px 14px; white-space: nowrap; }
+        .nav-link { white-space: nowrap; }
+        .hero-content h2, .hero-subtitle { text-shadow: 0 1px 8px rgba(2, 6, 23, 0.9); }
+
+        /* Reduced motion: no bouncing arrow, no card lift */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .scroll-indicator { animation: none; }
+            .glass-card, .glass-card:hover, .btn-glow:hover { transition: none; transform: none; }
+        }
+
+        /* Print / save as PDF: a plain one-column CV */
+        @media print {
+            @page { margin: 15mm; }
+            body { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
+            .navbar, #globe-viz, .scroll-indicator, .btn, .contact-links, .stretched-link { display: none !important; }
+            .hero-section { min-height: 0; background: none !important; padding: 0 0 6mm; }
+            .hero-title { -webkit-text-fill-color: #111; background: none; font-size: 22pt; }
+            .hero-subtitle { border-left-color: #888; }
+            section { padding: 4mm 0 !important; break-inside: auto; }
+            .glass-card { background: none !important; border: 1px solid #ccc !important; box-shadow: none !important; padding: 3mm 4mm !important; backdrop-filter: none !important; break-inside: avoid; }
+            .timeline-item { border-left-color: #888; margin-bottom: 4mm; padding-left: 5mm; }
+            .timeline-item::before { background: #888; box-shadow: none; }
+            .section-title { margin-bottom: 4mm; } .section-title::after { background: #888; }
+            h1, h2, h3, h4, h5, h6, .text-white, .text-info, .text-gray, .timeline-date, .lead, p, small, strong { color: #111 !important; }
+            .skill-badge, .badge { border: 1px solid #999 !important; color: #111 !important; background: none !important; }
+            .print-only { display: block; color: #111; }
+            * { text-shadow: none !important; }
+            [data-aos] { opacity: 1 !important; transform: none !important; }
+        }
+
         /* Mobile Adjustments */
         @media (max-width: 991px) {
             #globe-viz { opacity: 0.4; right: 0; }
+        }
+        @media (max-width: 767px) {
+            #globe-viz { display: none; }
             .hero-title { font-size: 2.5rem; }
         }
     </style>
@@ -260,19 +311,21 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
         <div class="container">
-            <a class="navbar-brand text-white fw-bold" href="#">Arthur H. Essenfelder, Ph.D.</a>
-            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <a class="navbar-brand text-white fw-bold" href="#">Arthur Hrast Essenfelder, Ph.D.</a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="#about">Bio</a></li>
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reports">Reports</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
                     <li class="nav-item"><a class="nav-link" href="#skills">Expertise</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#publications">Research</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button type="button" class="btn btn-sm btn-outline-glow print-cv" onclick="window.print()"><i class="fas fa-file-pdf me-1" aria-hidden="true"></i>CV (PDF)</button></li>
                 </ul>
             </div>
         </div>
@@ -280,18 +333,17 @@
 
     <!-- Hero Section with 3D Globe -->
     <section class="hero-section">
-        <!-- 3D Globe Container -->
-        <div id="globe-viz"></div>
+        <div id="globe-viz" aria-hidden="true"></div>
 
         <div class="container hero-content">
             <div class="row">
                 <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1200">
-                    <h1 class="hero-title mb-3">Arthur H. Essenfelder, Ph.D.</h1>
-                    <h2 class="text-white mb-4">Scientific Project Officer at EC-JRC</h2>
+                    <h1 class="hero-title mb-3">Arthur Hrast Essenfelder, Ph.D.</h1>
+                    <h2 class="text-white mb-4">Scientific Project Officer, European Commission Joint Research Centre</h2>
                     <p class="hero-subtitle mb-4">
-                        Bridging Artificial Intelligence, Complex Systems, and Disaster Risk Reduction to address global climate challenges.
+                        Drought hazard and risk indicators for the Copernicus Emergency Management Service, built with explainable artificial intelligence.
                     </p>
-                    <div class="d-flex gap-3">
+                    <div class="d-flex flex-wrap gap-3">
                         <a href="#contact" class="btn btn-glow">Get in Touch</a>
                         <a href="#publications" class="btn btn-outline-glow">View Research</a>
                     </div>
@@ -299,116 +351,104 @@
             </div>
         </div>
 
-        <!-- Scroll Down Arrow (Added Here) -->
         <div class="scroll-indicator">
-            <a href="#about" aria-label="Scroll Down">
-                <i class="fas fa-chevron-down"></i>
-            </a>
+            <a href="#about" aria-label="Scroll down"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
         </div>
     </section>
 
-    <!-- Bio / Executive Summary -->
+    <!-- About -->
     <section id="about" class="py-5">
         <div class="container">
             <div class="text-center" data-aos="fade-up">
-                <h2 class="section-title">About me</h2>
+                <h2 class="section-title">About</h2>
             </div>
-            
+
             <div class="row justify-content-center">
                 <div class="col-lg-10">
                     <div class="glass-card" data-aos="fade-up">
                         <p class="lead text-center mb-4 text-white">
-                            I am a Data Scientist and Disaster Risk Reduction expert with over a decade of experience developing ML solutions for environmental policy.
+                            Disaster risk reduction and machine-learning expert, with more than a decade of experience developing machine-learning solutions for environmental and climate risk.
                         </p>
-                        
                         <div class="row g-4 mt-2">
                             <div class="col-md-6 border-end border-secondary">
                                 <div class="p-3">
-                                    <h4 class="text-info"><i class="fas fa-landmark me-2"></i>Policy Alignment</h4>
-                                    <p class="text-gray">Direct support for the <strong>EU AI Act</strong>, <strong>European Green Deal</strong>, and <strong>Sendai Framework</strong>. I translate complex data into strategic foresight for EU institutions.</p>
+                                    <h3 class="h4 text-info"><i class="fas fa-landmark me-2" aria-hidden="true"></i>Science for Policy</h3>
+                                    <p class="text-gray">Editor of the <strong>CIS Report on Drought Indicators (2026)</strong>, endorsed by the EU Water Directors. Translates complex data into evidence for EU institutions, in support of the <strong>European Green Deal</strong>, the <strong>EU AI Act</strong> and the <strong>Sendai Framework</strong>.</p>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="p-3">
-                                    <h4 class="text-info"><i class="fas fa-network-wired me-2"></i>Technical Mastery</h4>
-                                    <p class="text-gray">Proficient in <strong>Python & R</strong>. I build deep neural networks for drought hazard detection and risk assessment within the Copernicus Emergency Management Service (CEMS).</p>
+                                    <h3 class="h4 text-info"><i class="fas fa-network-wired me-2" aria-hidden="true"></i>Explainable AI</h3>
+                                    <p class="text-gray">Proficient in <strong>Python &amp; R</strong>. Builds deep neural networks and explainable machine-learning models for drought hazard detection and risk assessment within the Copernicus Emergency Management Service (CEMS).</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Short Bio Text -->
                     <div class="mt-5 text-gray" data-aos="fade-up">
                         <h3 class="text-white mb-3">Professional Bio</h3>
-                        <p>
-                            Dr. Arthur H. Essenfelder is a disaster risk reduction and machine-learning expert working as a scientific project officer at the European Commission - Joint Research Centre (EC-JRC) within the Copernicus Emergency Management Service (CEMS). He is responsible for developing indicators related to drought hazard and risk detection and monitoring, focusing on incorporating machine-learning methods.
-                        </p>
-                        <p>
-                            Previously, he acted as Lead Researcher on Performance Assessment of Disaster Risk Reduction Strategies at the Euro-Mediterranean Centre on Climate Change (CMCC) and as a lecturer at Ca’Foscari University of Venice. His research focuses on the development and application of AI/ML methods for disaster risk reduction, compound and cascading risk assessments, and crisis management under seasonal to decadal time horizons.
-                        </p>
-                        <p>
-                            Dr. Essenfelder has also contributed as an expert to the European Environmental Agency’s European Topic Centre on Climate change impacts, vulnerability and adaptation (ETC-CCA) and as a task leader on disaster impact modelling of the project SaferPLACES (EIT Climate-KIC). His main research interests are on development and application of AI/ML methods for disaster risk reduction, on compound and cascading risk assessments, and on crisis management and disaster risk modelling under a perspective of seasonal to decadal time horizons. He has participated in various scientific conferences and has over 20 scientific publications in international peer reviewed journals.
-                        </p>
+                        <p>Dr. Arthur Hrast Essenfelder is a disaster risk reduction and machine-learning expert working as a Scientific Project Officer at the European Commission's Joint Research Centre (EC-JRC), in the Disaster Risk Management Unit and within the Copernicus Emergency Management Service (CEMS). He develops indicators for detecting and monitoring drought hazard and risk for the European and Global Drought Observatories (EDO and GDO), with a focus on artificial intelligence and explainable machine learning, and he led the JRC exploratory research project AI-enhanced Agro-Climate Service (AIACS).</p>
+                        <p>His research treats drought as a continuum, using spatiotemporal clustering to track drought events as connected objects in space and time, from flash droughts to multi-year events. He also works on multi-hazard early warning, compound and cascading hazards, climate services and anticipatory action.</p>
+                        <p>He is the editor of the CIS Report on Drought Indicators (2026), the technical report on drought indices and indicators prepared by the JRC for the EU Common Implementation Strategy for the Water Framework Directive and endorsed by the EU Water Directors. Previously, he was Lead Researcher on the Performance Assessment of Disaster Risk Reduction Strategies at the Euro-Mediterranean Centre on Climate Change (CMCC), where he led the pluvial, riverine and coastal flood modelling chain, and a lecturer at Ca' Foscari University of Venice. He has also contributed as an expert to the European Environment Agency's European Topic Centre on Climate Change Impacts, Vulnerability and Adaptation (ETC-CCA) and worked as a consultant to the World Bank Group.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Experience Section -->
+    <!-- Experience -->
     <section id="experience" class="py-5">
         <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">Professional Experience</h2>
-            
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Professional Experience</h2></div>
+
             <div class="row justify-content-center">
                 <div class="col-lg-9">
-                    
-                    <!-- Entry 1 -->
+
                     <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
-                            <span class="timeline-date">Jun 2022 - Present</span>
-                            <h4 class="text-white mt-2">Scientific Project Officer</h4>
-                            <h5 class="text-info">European Commission - Joint Research Centre (JRC)</h5>
-                            <p class="small text-gray fst-italic">Ispra, Italy | Copernicus Emergency Management Service</p>
-                            <p class="text-gray mt-3">
-                                Leading the "AI-enhanced Agro-Climate Service" (AIACS). Developing Farm Digital Twins and ML models to predict climate extremes, directly supporting the European Drought Observatory.
-                            </p>
+                            <span class="timeline-date">Jun 2022 &ndash; Present</span>
+                            <h3 class="h4 text-white mt-2">Scientific Project Officer</h3>
+                            <p class="h5 text-info">European Commission &ndash; Joint Research Centre (JRC)</p>
+                            <p class="small text-gray fst-italic">Ispra, Italy | Disaster Risk Management Unit | Copernicus Emergency Management Service</p>
+                            <p class="text-gray mt-3">Develops drought hazard and risk indicators for the European and Global Drought Observatories (EDO and GDO), with explainable machine-learning methods and spatiotemporal tracking of drought events. Editor of the <strong>CIS Report on Drought Indicators (2026)</strong>. Led the exploratory research project <strong>AI-enhanced Agro-Climate Service (AIACS)</strong>, developing farm digital twins and machine-learning models to predict climate extremes in support of the European Drought Observatory.</p>
                         </div>
                     </div>
 
-                    <!-- Entry 2 -->
-                    <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+                    <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
-                            <span class="timeline-date">Apr 2017 - May 2022</span>
-                            <h4 class="text-white mt-2">Lead Researcher (DRR Strategies)</h4>
-                            <h5 class="text-info">Euro-Mediterranean Centre on Climate Change (CMCC)</h5>
-                            <p class="text-gray mt-3">
-                                Task Leader for H2020 projects (RECEIPT, CLARA). Developed the <strong>SaferPLACES</strong> ML flood model. Contributed to the <strong>INFORM Global Risk Index</strong>.
-                            </p>
+                            <span class="timeline-date">Apr 2017 &ndash; May 2022</span>
+                            <h3 class="h4 text-white mt-2">Lead Researcher, Performance Assessment of DRR Strategies</h3>
+                            <p class="h5 text-info">Euro-Mediterranean Centre on Climate Change (CMCC)</p>
+                            <p class="small text-gray fst-italic">Venice, Italy | Risk Assessment and Adaptation Strategies (RAAS) division</p>
+                            <p class="text-gray mt-3">Led the pluvial, riverine and coastal flood modelling chain. Task leader on climate data for flood hazard and scientific co-leader on damage modelling in <strong>SaferPLACES</strong> (EIT Climate-KIC), and task leader in the H2020 projects RECEIPT and CLARA. Expert of the European Environment Agency's European Topic Centre on Climate Change Impacts, Vulnerability and Adaptation (<strong>ETC-CCA</strong>), and member of the <strong>INFORM Global Risk Index</strong> consortium.</p>
                         </div>
                     </div>
 
-                    <!-- Entry 3 -->
-                    <div class="timeline-item" data-aos="fade-left" data-aos-delay="100">
+                    <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
-                            <span class="timeline-date">May 2020 - May 2022</span>
-                            <h4 class="text-white mt-2">Disaster Risk Reduction Consultant</h4>
-                            <h5 class="text-info">The World Bank</h5>
-                            <p class="text-gray mt-3">
-                                Developed compound risk estimates for floods/droughts during the COVID-19 pandemic. Created innovative methodologies for high-resolution capital stock spatialisation in the Philippines, Jamaica, and Morocco.
-                            </p>
+                            <span class="timeline-date">Sep 2018 &ndash; Dec 2023</span>
+                            <h3 class="h4 text-white mt-2">Lecturer</h3>
+                            <p class="h5 text-info">Ca' Foscari University of Venice</p>
+                            <p class="small text-gray fst-italic">Venice, Italy | Ph.D. in Science and Management of Climate Change</p>
+                            <p class="text-gray mt-3">Taught Climate Damage Modelling and Assessment, and Decision Theory and Multi-Criteria Analysis, in the Ph.D. programme, and Review of Calculus in the M.Sc. in Environmental Sciences.</p>
                         </div>
                     </div>
-                    
-                    <!-- Entry 4 -->
-                    <div class="timeline-item" data-aos="fade-left" data-aos-delay="300">
+
+                    <div class="timeline-item" data-aos="fade-left">
                         <div class="glass-card p-4">
-                            <span class="timeline-date">Feb 2019 - Feb 2020</span>
-                            <h4 class="text-white mt-2">Data Scientist Consultant</h4>
-                            <h5 class="text-info">ClimateAI (Silicon Valley)</h5>
-                            <p class="text-gray mt-3">
-                                Developed Deep Learning models for sub-daily temperature forecasts and crop chilling requirements in California.
-                            </p>
+                            <span class="timeline-date">May 2020 &ndash; May 2022</span>
+                            <h3 class="h4 text-white mt-2">Disaster Risk Reduction Consultant</h3>
+                            <p class="h5 text-info">The World Bank</p>
+                            <p class="text-gray mt-3">Developed compound risk estimates for floods and droughts during the COVID-19 pandemic, and methodologies for high-resolution capital stock spatialisation in the Philippines, Jamaica and Morocco.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="glass-card p-4">
+                            <span class="timeline-date">Feb 2019 &ndash; Feb 2020</span>
+                            <h3 class="h4 text-white mt-2">Data Scientist Consultant</h3>
+                            <p class="h5 text-info">ClimateAI (Silicon Valley)</p>
+                            <p class="text-gray mt-3">Developed deep-learning models for sub-daily temperature forecasts and crop chilling requirements in California.</p>
                         </div>
                     </div>
 
@@ -417,34 +457,171 @@
         </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- Policy & Reports -->
+    <section id="reports" class="py-5">
+        <div class="container">
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Policy &amp; Reports</h2></div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-6" data-aos="fade-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2026</span>
+                        <span class="badge bg-secondary mb-2 ms-1">Editor</span>
+                        <h3 class="text-white h6">CIS Report on Drought Indicators: A Technical Report on Drought Indices and Indicators</h3>
+                        <p class="small text-gray mb-1">European Commission, Common Implementation Strategy for the Water Framework Directive. Publications Office of the EU. Endorsed by the EU Water Directors.</p>
+                        <p class="small text-gray">Edited by <strong>A. Hrast Essenfelder</strong> (JRC), with A. Toreti and D. Volpi (JRC).</p>
+                        <a href="https://doi.org/10.2779/3099638" target="_blank" rel="noopener" class="stretched-link" aria-label="CIS Report on Drought Indicators (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-lg-6" data-aos="fade-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2022</span>
+                        <h3 class="text-white h6">Drought in Europe August 2022</h3>
+                        <p class="small text-gray mb-1">JRC Technical Report, Publications Office of the EU.</p>
+                        <p class="small text-gray">A. Toreti, D. Bavera, J. Acosta Navarro, &hellip;, <strong>A. Hrast Essenfelder</strong>, &hellip; (13 authors)</p>
+                        <a href="https://doi.org/10.2760/264241" target="_blank" rel="noopener" class="stretched-link" aria-label="Drought in Europe August 2022 (DOI)"></a>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="py-5">
+        <div class="container">
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Selected Publications</h2></div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2026</span>
+                        <h3 class="text-white h6">Assessing structural uncertainty in water-human systems: A multi-model ensemble approach for agricultural water management</h3>
+                        <p class="small text-info mb-1">Agricultural Water Management</p>
+                        <p class="small text-gray">H. Gonz&aacute;lez-L&oacute;pez, <strong>A. Hrast Essenfelder</strong>, F. Sapino, D. Rivas-Tabares, et al.</p>
+                        <a href="https://doi.org/10.1016/j.agwat.2026.110582" target="_blank" rel="noopener" class="stretched-link" aria-label="Assessing structural uncertainty in water-human systems: A m (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2025</span> <span class="badge bg-secondary mb-2 ms-1">First author</span>
+                        <h3 class="text-white h6">Expert-driven explainable artificial intelligence models can detect multiple climate hazards relevant for agriculture</h3>
+                        <p class="small text-info mb-1">Communications Earth &amp; Environment</p>
+                        <p class="small text-gray"><strong>A. Hrast Essenfelder</strong>, A. Toreti, L. Seguini</p>
+                        <a href="https://doi.org/10.1038/s43247-024-01987-3" target="_blank" rel="noopener" class="stretched-link" aria-label="Expert-driven explainable artificial intelligence models can (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2025</span>
+                        <h3 class="text-white h6">Explainability can foster trust in artificial intelligence in geoscience</h3>
+                        <p class="small text-info mb-1">Nature Geoscience</p>
+                        <p class="small text-gray">J. Dramsch, M. Kuglitsch, M. Fern&aacute;ndez-Torres, A. Toreti, &hellip;, <strong>A. Hrast Essenfelder</strong> (14 authors)</p>
+                        <a href="https://doi.org/10.1038/s41561-025-01639-x" target="_blank" rel="noopener" class="stretched-link" aria-label="Explainability can foster trust in artificial intelligence i (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2025</span>
+                        <h3 class="text-white h6">A dataset for monitoring agricultural drought in Europe</h3>
+                        <p class="small text-info mb-1">Scientific Data</p>
+                        <p class="small text-gray">G. Fioravanti, A. Toreti, C. Cammalleri, &hellip;, <strong>A. Hrast Essenfelder</strong>, &hellip; (13 authors)</p>
+                        <a href="https://doi.org/10.1038/s41597-024-04199-8" target="_blank" rel="noopener" class="stretched-link" aria-label="A dataset for monitoring agricultural drought in Europe (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2025</span>
+                        <h3 class="text-white h6">Seamless seasonal to multi-annual predictions of temperature and Standardized Precipitation Index by constraining transient climate model simulations</h3>
+                        <p class="small text-info mb-1">Earth System Dynamics</p>
+                        <p class="small text-gray">J. Acosta Navarro, A. Aranyossy, P. De Luca, M. Donat, <strong>A. Hrast Essenfelder</strong>, &hellip; (8 authors)</p>
+                        <a href="https://doi.org/10.5194/esd-16-1723-2025" target="_blank" rel="noopener" class="stretched-link" aria-label="Seamless seasonal to multi-annual predictions of temperature (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2025</span>
+                        <h3 class="text-white h6">Breaking the economy: How climate tail risk and financial conditions can shape loss persistence and economic recovery</h3>
+                        <p class="small text-info mb-1">Ecological Economics</p>
+                        <p class="small text-gray">A. Mazzocchetti, I. Monasterolo, N. Dunz, <strong>A. Hrast Essenfelder</strong></p>
+                        <a href="https://doi.org/10.1016/j.ecolecon.2025.108685" target="_blank" rel="noopener" class="stretched-link" aria-label="Breaking the economy: How climate tail risk and financial co (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2024</span>
+                        <h3 class="text-white h6">Connected urban green spaces for pluvial flood risk reduction in the Metropolitan area of Milan</h3>
+                        <p class="small text-info mb-1">Sustainable Cities and Society</p>
+                        <p class="small text-gray">A. Staccione, <strong>A. Hrast Essenfelder</strong>, S. Bagli, J. Mysiak</p>
+                        <a href="https://doi.org/10.1016/j.scs.2024.105288" target="_blank" rel="noopener" class="stretched-link" aria-label="Connected urban green spaces for pluvial flood risk reductio (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2024</span>
+                        <h3 class="text-white h6">Mapping the exposure of tourism to weather extremes: the need for a spatially-explicit gridded dataset for disaster risk reduction</h3>
+                        <p class="small text-info mb-1">Environmental Research Letters</p>
+                        <p class="small text-gray">N. Camatti, <strong>A. Hrast Essenfelder</strong>, S. Giove</p>
+                        <a href="https://doi.org/10.1088/1748-9326/ad3e91" target="_blank" rel="noopener" class="stretched-link" aria-label="Mapping the exposure of tourism to weather extremes: the nee (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2020</span>
+                        <h3 class="text-white h6">Irrigation Technology and Water Conservation: A Review of the Theory and Evidence</h3>
+                        <p class="small text-info mb-1">Review of Environmental Economics and Policy</p>
+                        <p class="small text-gray">C. P&eacute;rez-Blanco, <strong>A. Hrast Essenfelder</strong>, C. Perry</p>
+                        <a href="https://doi.org/10.1093/reep/reaa004" target="_blank" rel="noopener" class="stretched-link" aria-label="Irrigation Technology and Water Conservation: A Review of th (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2020</span> <span class="badge bg-secondary mb-2 ms-1">First author</span>
+                        <h3 class="text-white h6">A coupled hydrologic-machine learning modelling framework to support hydrologic modelling in river basins under Interbasin Water Transfer regimes</h3>
+                        <p class="small text-info mb-1">Environmental Modelling &amp; Software</p>
+                        <p class="small text-gray"><strong>A. Hrast Essenfelder</strong>, C. Giupponi</p>
+                        <a href="https://doi.org/10.1016/j.envsoft.2020.104779" target="_blank" rel="noopener" class="stretched-link" aria-label="A coupled hydrologic-machine learning modelling framework to (DOI)"></a>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="flip-up">
+                    <article class="glass-card h-100 position-relative">
+                        <span class="badge bg-info text-dark mb-2">2018</span> <span class="badge bg-secondary mb-2 ms-1">First author</span>
+                        <h3 class="text-white h6">Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Complex Human-Water Systems</h3>
+                        <p class="small text-info mb-1">Earth's Future</p>
+                        <p class="small text-gray"><strong>A. Hrast Essenfelder</strong>, C. P&eacute;rez-Blanco, A. Mayer</p>
+                        <a href="https://doi.org/10.1029/2018EF000826" target="_blank" rel="noopener" class="stretched-link" aria-label="Rationalizing Systems Analysis for the Evaluation of Adaptat (DOI)"></a>
+                    </article>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="https://scholar.google.com/citations?user=_kZiRt8AAAAJ&amp;hl=en" target="_blank" rel="noopener" class="btn btn-outline-glow">Full List on Google Scholar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
     <section id="skills" class="py-5">
         <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">Technical Expertise</h2>
-            
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Technical Expertise</h2></div>
             <div class="row g-4">
-                <!-- Card 1 -->
                 <div class="col-md-4" data-aos="zoom-in">
                     <div class="glass-card h-100 text-center">
-                        <i class="fas fa-brain fa-3x text-info mb-3"></i>
-                        <h4 class="text-white">AI & Machine Learning</h4>
+                        <i class="fas fa-brain fa-3x text-info mb-3" aria-hidden="true"></i>
+                        <h3 class="h4 text-white">AI &amp; Machine Learning</h3>
                         <div class="mt-4">
                             <span class="skill-badge">Deep Learning</span>
-                            <span class="skill-badge">Neural Networks</span>
+                            <span class="skill-badge">Explainable AI (SHAP)</span>
+                            <span class="skill-badge">Spatiotemporal Clustering</span>
                             <span class="skill-badge">Python (Advanced)</span>
                             <span class="skill-badge">R Programming</span>
                             <span class="skill-badge">Big Data</span>
                         </div>
                     </div>
                 </div>
-
-                <!-- Card 2 -->
-                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                <div class="col-md-4" data-aos="zoom-in">
                     <div class="glass-card h-100 text-center">
-                        <i class="fas fa-globe-americas fa-3x text-info mb-3"></i>
-                        <h4 class="text-white">Geospatial & DRR</h4>
+                        <i class="fas fa-globe-americas fa-3x text-info mb-3" aria-hidden="true"></i>
+                        <h3 class="h4 text-white">Geospatial &amp; DRR</h3>
                         <div class="mt-4">
                             <span class="skill-badge">Drought Monitoring</span>
+                            <span class="skill-badge">Drought Indices</span>
                             <span class="skill-badge">Flood Modelling</span>
                             <span class="skill-badge">Copernicus (CEMS)</span>
                             <span class="skill-badge">Spatial Analysis (GIS)</span>
@@ -452,12 +629,10 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Card 3 -->
-                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="col-md-4" data-aos="zoom-in">
                     <div class="glass-card h-100 text-center">
-                        <i class="fas fa-comments fa-3x text-info mb-3"></i>
-                        <h4 class="text-white">Communication</h4>
+                        <i class="fas fa-comments fa-3x text-info mb-3" aria-hidden="true"></i>
+                        <h3 class="h4 text-white">Communication</h3>
                         <div class="mt-4">
                             <span class="skill-badge">English (C2)</span>
                             <span class="skill-badge">Italian (C2)</span>
@@ -471,26 +646,27 @@
         </div>
     </section>
 
-    <!-- Education (Compact) -->
-    <section class="py-5">
+    <!-- Education -->
+    <section id="education" class="py-5">
         <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">Education</h2>
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Education</h2></div>
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     <div class="glass-card" data-aos="fade-up">
                         <ul class="list-unstyled mb-0">
                             <li class="mb-4 border-bottom border-secondary pb-3">
-                                <h5 class="text-white mb-1">Ph.D. Science and Management of Climate Change (2017)</h5>
-                                <p class="text-info mb-1">Ca’ Foscari University of Venice, Italy</p>
-                                <small class="text-gray">Thesis on Climate Change and Watershed Planning.</small>
+                                <h3 class="h5 text-white mb-1">Ph.D. in Science and Management of Climate Change (2014 &ndash; 2017)</h3>
+                                <p class="text-info mb-1">Ca' Foscari University of Venice, Italy</p>
+                                <small class="text-gray">Thesis: &ldquo;Climate Change &amp; Watershed Planning: Understanding Related Impacts &amp; Risks&rdquo;.</small>
                             </li>
                             <li class="mb-4 border-bottom border-secondary pb-3">
-                                <h5 class="text-white mb-1">MSc Environmental Science (2010)</h5>
-                                <p class="text-info mb-0">Fundação Getúlio Vargas, Brazil</p>
+                                <h3 class="h5 text-white mb-1">Postgraduate Specialisation in Environmental Science and Sustainable Development (2010)</h3>
+                                <p class="text-info mb-0">Funda&ccedil;&atilde;o Get&uacute;lio Vargas (FGV), Brazil</p>
                             </li>
                             <li>
-                                <h5 class="text-white mb-1">BSc Environmental Engineering (2010)</h5>
-                                <p class="text-info mb-0">Federal University of Paraná, Brazil</p>
+                                <h3 class="h5 text-white mb-1">B.Sc. in Environmental Engineering (2005 &ndash; 2010)</h3>
+                                <p class="text-info mb-1">Federal University of Paran&aacute; (UFPR), Brazil</p>
+                                <small class="text-gray">Thesis: &ldquo;Short-term Forecast of a River Flow using Artificial Neural Networks&rdquo;.</small>
                             </li>
                         </ul>
                     </div>
@@ -499,150 +675,74 @@
         </div>
     </section>
 
-    <!-- Publications Section -->
-    <section id="publications" class="py-5">
-        <div class="container">
-            <h2 class="section-title text-center" data-aos="fade-up">Selected Publications</h2>
-            <div class="row g-4">
-                
-                <!-- Pub 1 -->
-                <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <div class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2025</span>
-                        <h5 class="text-white h6">Explainability can foster trust in artificial intelligence in geoscience</h5>
-                        <p class="small text-gray">Nature Geoscience</p>
-                        <p class="small text-gray">Authors: JS Dramsch, A Toreti, <strong>A H Essenfelder</strong>, et al.</p>
-                        <a href="https://www.nature.com/articles/s41561-025-01639-x" target="_blank" class="stretched-link"></a>
-                    </div>
-                </div>
-
-                <!-- Pub 2 -->
-                <div class="col-md-6 col-lg-4" data-aos="flip-up" data-aos-delay="100">
-                    <div class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2022</span>
-                        <h5 class="text-white h6">Drought in Europe August 2022</h5>
-                        <p class="small text-gray">Publications Office of the EU</p>
-                        <p class="small text-gray">Authors: A Toreti, <strong>A H Essenfelder</strong>, et al.</p>
-                        <div class="mt-2"><span class="badge bg-secondary">Cited 150+ times</span></div>
-                        <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC130493" target="_blank" class="stretched-link"></a>
-                    </div>
-                </div>
-
-                <!-- Pub 3 -->
-                <div class="col-md-6 col-lg-4" data-aos="flip-up" data-aos-delay="200">
-                    <div class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2020</span>
-                        <h5 class="text-white h6">Irrigation technology and water conservation</h5>
-                        <p class="small text-gray">Rev. of Env. Economics and Policy</p>
-                        <p class="small text-gray">Authors: <strong>A H Essenfelder</strong>, et al.</p>
-                        <div class="mt-2"><span class="badge bg-secondary">Cited 160+ times</span></div>
-                        <a href="https://doi.org/10.1093/reep/reaa004" target="_blank" class="stretched-link"></a>
-                    </div>
-                </div>
-                
-                 <!-- Pub 4 -->
-                 <div class="col-md-6 col-lg-4" data-aos="flip-up">
-                    <div class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2025</span>
-                        <h5 class="text-white h6">Expert-driven XAI models can detect multiple climate hazards</h5>
-                        <p class="small text-gray">Communications Earth & Environment</p>
-                        <p class="small text-gray">Authors: <strong>A H Essenfelder</strong>, A Toreti, L Seguini</p>
-                        <a href="https://www.nature.com/articles/s43247-024-01987-3" target="_blank" class="stretched-link"></a>
-                    </div>
-                </div>
-
-                <!-- Pub 5 -->
-                <div class="col-md-6 col-lg-4" data-aos="flip-up" data-aos-delay="100">
-                    <div class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2020</span>
-                        <h5 class="text-white h6">A coupled hydrologic-machine learning modelling framework</h5>
-                        <p class="small text-gray">Env. Modelling & Software</p>
-                        <p class="small text-gray"><strong>A H Essenfelder</strong> & C Giupponi</p>
-                        <a href="https://doi.org/10.1016/j.envsoft.2020.104779" target="_blank" class="stretched-link"></a>
-                    </div>
-                </div>
-
-                <!-- Pub 6 -->
-                <div class="col-md-6 col-lg-4" data-aos="flip-up" data-aos-delay="200">
-                    <div class="glass-card h-100 position-relative">
-                        <span class="badge bg-info text-dark mb-2">2018</span>
-                        <h5 class="text-white h6">Rationalizing Systems Analysis for Adaptation Strategies</h5>
-                        <p class="small text-gray">Earth's Future</p>
-                        <p class="small text-gray"><strong>A H Essenfelder</strong>, et al.</p>
-                        <a href="https://doi.org/10.1029/2018EF000826" target="_blank" class="stretched-link"></a>
-                    </div>
-                </div>
-
-            </div>
-            <div class="text-center mt-5">
-                <a href="https://scholar.google.com/citations?user=_kZiRt8AAAAJ&hl=en" target="_blank" class="btn btn-outline-glow">Full List on Google Scholar</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contact" class="py-5" style="background: #020617; border-top: 1px solid var(--glass-border);">
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-5">
         <div class="container text-center">
             <h2 class="text-white mb-4">Let's Connect</h2>
             <p class="text-gray mb-4">Get in touch!</p>
-            <div class="d-flex justify-content-center gap-4 mb-4">
-                <a href="https://www.linkedin.com/in/arthur-hrast-essenfelder-157785178/" class="text-white fs-4 hover-cyan"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://orcid.org/0000-0001-9396-6928" class="text-white fs-4 hover-cyan"><i class="fab fa-orcid"></i></a>
-                <a href="https://www.researchgate.net/profile/Arthur-Hrast-Essenfelder-2?ev=hdr_xprf" class="text-white fs-4 hover-cyan"><i class="fab fa-researchgate"></i></a>
-                <a href="mailto:arthur.essenfelder@gmail.com" class="text-white fs-4 hover-cyan"><i class="fas fa-envelope"></i></a>
+            <div class="d-flex justify-content-center gap-4 mb-4 contact-links">
+                <a href="https://www.linkedin.com/in/arthur-hrast-essenfelder-157785178/" target="_blank" rel="noopener" class="text-white fs-4" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="https://orcid.org/0000-0001-9396-6928" target="_blank" rel="noopener" class="text-white fs-4" aria-label="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+                <a href="https://www.researchgate.net/profile/Arthur-Hrast-Essenfelder-2" target="_blank" rel="noopener" class="text-white fs-4" aria-label="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i></a>
+                <a href="https://scholar.google.com/citations?user=_kZiRt8AAAAJ&amp;hl=en" target="_blank" rel="noopener" class="text-white fs-4" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+                <a href="mailto:arthur.essenfelder@gmail.com" class="text-white fs-4" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
             </div>
-            <p class="small text-gray">&copy; 2025 Arthur H. Essenfelder, Ph.D.</p>
+            <p class="print-only small">linkedin.com/in/arthur-hrast-essenfelder-157785178 | orcid.org/0000-0001-9396-6928 | arthur.essenfelder@gmail.com | artessen.github.io</p>
+            <p class="small text-gray">&copy; <span id="year">2026</span> Arthur Hrast Essenfelder, Ph.D.</p>
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- 3D Globe Library (Globe.gl) -->
-    <script src="//unpkg.com/three"></script>
-    <script src="//unpkg.com/globe.gl"></script>
-    
+    <!-- Globe.gl: self-contained browser bundle (includes three.js). Versions pinned so a new release cannot break the page. -->
+    <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
     <!-- AOS Animation Library -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
     <script>
-        // Initialize Animations
-        AOS.init({
-            once: true, // Animations happen only once
-            offset: 100
-        });
+        document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Initialize 3D Globe
-        fetch('//unpkg.com/world-atlas/countries-110m.json').then(res => res.json()).then(countries => {
-            const world = Globe()
-            .globeImageUrl('//unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-            .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
-            .backgroundImageUrl('//unpkg.com/three-globe/example/img/night-sky.png')
-            .lineHoverPrecision(0)
-            .polygonsData(countries.objects.countries.geometries.filter(d => d.id !== 'ATA'))
-            .polygonAltitude(0.06)
-            .polygonCapColor(() => 'rgba(200, 200, 200, 0.3)')
-            .polygonSideColor(() => 'rgba(0, 100, 200, 0.15)')
-            .polygonStrokeColor(() => '#111')
-            .polygonLabel(({ properties: d }) => `
-                <div style="background: #333; padding: 5px; border-radius: 4px; color: white;">
-                    ${d.admin} (${d.iso_a3})
-                </div>
-            `)
-            .onPolygonHover(hoverD => world
-                .polygonAltitude(d => d === hoverD ? 0.12 : 0.06)
-                .polygonCapColor(d => d === hoverD ? 'rgba(6, 182, 212, 0.5)' : 'rgba(200, 200, 200, 0.3)')
-            )
-            .polygonsTransitionDuration(300)
-            (document.getElementById('globe-viz'));
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // Auto-rotate
-            world.controls().autoRotate = true;
-            world.controls().autoRotateSpeed = 0.5;
-            
-            // Set initial point of view (Focus on Europe)
-            world.pointOfView({ lat: 15.0, lng: 12.0, altitude: 2.5 });
-        });
+        AOS.init({ once: true, offset: 100, disable: reduceMotion });
+
+        // 3D globe: convert the TopoJSON to GeoJSON features before handing them to Globe.gl.
+        const IMG = 'https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/';
+        const globeEl = document.getElementById('globe-viz');
+        // Skip the globe on narrow screens: it would sit behind the text and costs ~2 MB plus textures on mobile.
+        const wideScreen = window.matchMedia('(min-width: 768px)').matches;
+        if (wideScreen && typeof Globe === 'function' && typeof topojson === 'object') {
+            fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')
+                .then(res => res.json())
+                .then(topo => {
+                    const countries = topojson.feature(topo, topo.objects.countries).features
+                        .filter(d => d.properties.name !== 'Antarctica');
+                    const world = new Globe(globeEl)
+                        .globeImageUrl(IMG + 'earth-blue-marble.jpg')
+                        .bumpImageUrl(IMG + 'earth-topology.png')
+                        .backgroundImageUrl(IMG + 'night-sky.png')
+                        .lineHoverPrecision(0)
+                        .polygonsData(countries)
+                        .polygonAltitude(0.06)
+                        .polygonCapColor(() => 'rgba(200, 200, 200, 0.3)')
+                        .polygonSideColor(() => 'rgba(0, 100, 200, 0.15)')
+                        .polygonStrokeColor(() => '#111')
+                        .polygonLabel(({ properties: d }) =>
+                            `<div style="background:#333;padding:5px;border-radius:4px;color:white;">${d.name}</div>`)
+                        .onPolygonHover(hoverD => world
+                            .polygonAltitude(d => d === hoverD ? 0.12 : 0.06)
+                            .polygonCapColor(d => d === hoverD ? 'rgba(6, 182, 212, 0.5)' : 'rgba(200, 200, 200, 0.3)'))
+                        .polygonsTransitionDuration(300);
+                    world.controls().autoRotate = !reduceMotion;
+                    world.controls().autoRotateSpeed = 0.5;
+                    world.pointOfView({ lat: 15.0, lng: 12.0, altitude: 2.5 });
+                    const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
+                    window.addEventListener('resize', resize);
+                    resize();
+                })
+                .catch(err => console.warn('Globe data could not be loaded:', err));
+        }
     </script>
 </body>
 </html>
