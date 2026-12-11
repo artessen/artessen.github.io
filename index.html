@@ -12,327 +12,26 @@
     <meta property="og:title" content="Arthur Hrast Essenfelder, Ph.D.">
     <meta property="og:description" content="Scientific Project Officer at the European Commission Joint Research Centre. Drought hazard and risk indicators, explainable AI and disaster risk reduction.">
     <meta property="og:url" content="https://artessen.github.io/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://artessen.github.io/img/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Arthur Hrast Essenfelder, Scientific Project Officer, European Commission Joint Research Centre">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://artessen.github.io/img/og-card.jpg">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2306b6d4' text-anchor='middle'%3EAE%3C/text%3E%3C/svg%3E">
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Arthur Hrast Essenfelder","jobTitle":"Scientific Project Officer","worksFor":{"@type":"Organization","name":"European Commission, Joint Research Centre"},"url":"https://artessen.github.io/","sameAs":["https://orcid.org/0000-0001-9396-6928","https://www.linkedin.com/in/arthur-hrast-essenfelder-157785178/","https://www.researchgate.net/profile/Arthur-Hrast-Essenfelder-2","https://scholar.google.com/citations?user=_kZiRt8AAAAJ"]}
+    {"@context":"https://schema.org","@type":"Person","name":"Arthur Hrast Essenfelder","jobTitle":"Scientific Project Officer","worksFor":{"@type":"Organization","name":"European Commission, Joint Research Centre"},"url":"https://artessen.github.io/","image":"https://artessen.github.io/img/headshot.jpg","sameAs":["https://orcid.org/0000-0001-9396-6928","https://www.linkedin.com/in/arthur-hrast-essenfelder-157785178/","https://www.researchgate.net/profile/Arthur-Hrast-Essenfelder-2","https://scholar.google.com/citations?user=_kZiRt8AAAAJ"]}
     </script>
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <!-- AOS Animation Library -->
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-
-    <style>
-        :root {
-            /* Modern Tech Palette */
-            --bg-dark: #0f172a;       /* Deep Navy */
-            --bg-darker: #020617;     /* Almost Black */
-            --accent-cyan: #06b6d4;   /* Data Science Cyan */
-            --accent-blue: #3b82f6;   /* EU Blue */
-            --text-light: #f8fafc;
-            --text-gray: #94a3b8;
-            --glass-bg: rgba(255, 255, 255, 0.05);
-            --glass-border: rgba(255, 255, 255, 0.1);
-        }
-
-        html {
-            scroll-behavior: smooth; /* Ensures smooth scrolling when clicking the arrow */
-        }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            overflow-x: hidden;
-            margin: 0;
-        }
-
-        h1, h2, h3, h4, h5 {
-            font-family: 'Space Grotesk', sans-serif; /* Tech-oriented font */
-            letter-spacing: -0.5px;
-        }
-
-        /* --- Navigation --- */
-        .navbar {
-            background-color: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--glass-border);
-            z-index: 1000;
-        }
-        .nav-link {
-            color: var(--text-light) !important;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        .nav-link:hover {
-            color: var(--accent-cyan) !important;
-        }
-
-        /* --- Hero Section & Globe --- */
-        .hero-section {
-            position: relative;
-            min-height: 100vh; /* Full screen */
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            background: radial-gradient(circle at top left, #1e293b, var(--bg-darker));
-        }
-        
-        #globe-viz {
-            position: absolute;
-            top: 0;
-            right: -20%; /* Offset globe to the right */
-            width: 100%;
-            height: 100%;
-            z-index: 0; 
-            opacity: 0.8;
-            cursor: move; 
-        }
-
-        /* --- INTERACTIVITY FIX --- */
-        .hero-content {
-            position: relative;
-            z-index: 10; 
-            pointer-events: none; /* Let clicks pass through to globe */
-        }
-
-        /* Re-enable clicks for content elements */
-        .hero-content h1, 
-        .hero-content h2, 
-        .hero-content p, 
-        .hero-content a, 
-        .hero-content button {
-            pointer-events: auto; 
-        }
-
-        .hero-title {
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1.1;
-            background: linear-gradient(to right, #fff, var(--accent-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-gray);
-            border-left: 3px solid var(--accent-cyan);
-            padding-left: 15px;
-        }
-
-        /* --- SCROLL DOWN ARROW --- */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 20; /* Above globe */
-            pointer-events: auto; /* Make clickable */
-            text-align: center;
-            animation: bounce 2s infinite;
-        }
-
-        .scroll-indicator a {
-            color: var(--accent-cyan);
-            font-size: 2rem;
-            text-decoration: none;
-            text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
-            transition: color 0.3s;
-        }
-
-        .scroll-indicator a:hover {
-            color: white;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
-            40% {transform: translateY(-10px) translateX(-50%);}
-            60% {transform: translateY(-5px) translateX(-50%);}
-        }
-
-        /* --- Glassmorphism Cards --- */
-        .glass-card {
-            background: rgba(30, 41, 59, 0.4);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        
-        .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.15); /* Cyan glow */
-            border-color: var(--accent-cyan);
-        }
-
-        /* --- Timeline Styling --- */
-        .timeline-item {
-            border-left: 2px solid var(--accent-blue);
-            padding-left: 30px;
-            position: relative;
-            margin-bottom: 50px;
-        }
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            left: -6px;
-            top: 5px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--accent-cyan);
-            box-shadow: 0 0 10px var(--accent-cyan);
-        }
-        .timeline-date {
-            color: var(--accent-cyan);
-            font-size: 0.9rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* --- Skills Badges --- */
-        .skill-badge {
-            background: rgba(6, 182, 212, 0.1);
-            color: var(--accent-cyan);
-            border: 1px solid rgba(6, 182, 212, 0.2);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-size: 0.9rem;
-            margin: 5px;
-            display: inline-block;
-            transition: all 0.3s;
-        }
-        .skill-badge:hover {
-            background: var(--accent-cyan);
-            color: var(--bg-darker);
-        }
-
-        /* --- Buttons --- */
-        .btn-glow {
-            background: linear-gradient(45deg, var(--accent-blue), var(--accent-cyan));
-            border: none;
-            color: white;
-            padding: 12px 30px;
-            border-radius: 50px;
-            font-weight: 600;
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
-            transition: all 0.3s;
-        }
-        .btn-glow:hover {
-            box-shadow: 0 0 25px rgba(6, 182, 212, 0.6);
-            transform: scale(1.05);
-            color: white;
-        }
-        .btn-outline-glow {
-            border: 2px solid var(--accent-cyan);
-            color: var(--accent-cyan);
-            border-radius: 50px;
-            padding: 10px 28px;
-            font-weight: 600;
-            background: transparent;
-            transition: all 0.3s;
-        }
-        .btn-outline-glow:hover {
-            background: var(--accent-cyan);
-            color: var(--bg-darker);
-        }
-
-        /* --- Section Titles --- */
-        .section-title {
-            color: white;
-            margin-bottom: 3rem;
-            position: relative;
-            display: inline-block;
-        }
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 50%;
-            height: 3px;
-            background: var(--accent-cyan);
-            margin: 10px auto 0;
-            border-radius: 2px;
-        }
-
-        footer#contact { background: var(--bg-darker); border-top: 1px solid var(--glass-border); }
-        .contact-links a:hover { color: var(--accent-cyan) !important; }
-        .text-gray { color: var(--text-gray); }
-        .print-only { display: none; }
-        .print-cv { padding: 4px 14px; white-space: nowrap; }
-        .nav-link { white-space: nowrap; }
-        .hero-content h2, .hero-subtitle { text-shadow: 0 1px 8px rgba(2, 6, 23, 0.9); }
-
-        /* Reduced motion: no bouncing arrow, no card lift */
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .scroll-indicator { animation: none; }
-            .glass-card, .glass-card:hover, .btn-glow:hover { transition: none; transform: none; }
-        }
-
-        /* Print / save as PDF: a plain one-column CV */
-        @media print {
-            @page { margin: 15mm; }
-            body { background: #fff !important; color: #111 !important; font-size: 10.5pt; }
-            .navbar, #globe-viz, .scroll-indicator, .btn, .contact-links, .stretched-link { display: none !important; }
-            .hero-section { min-height: 0; background: none !important; padding: 0 0 6mm; }
-            .hero-title { -webkit-text-fill-color: #111; background: none; font-size: 22pt; }
-            .hero-subtitle { border-left-color: #888; }
-            section { padding: 4mm 0 !important; break-inside: auto; }
-            .glass-card { background: none !important; border: 1px solid #ccc !important; box-shadow: none !important; padding: 3mm 4mm !important; backdrop-filter: none !important; break-inside: avoid; }
-            .timeline-item { border-left-color: #888; margin-bottom: 4mm; padding-left: 5mm; }
-            .timeline-item::before { background: #888; box-shadow: none; }
-            .section-title { margin-bottom: 4mm; } .section-title::after { background: #888; }
-            h1, h2, h3, h4, h5, h6, .text-white, .text-info, .text-gray, .timeline-date, .lead, p, small, strong { color: #111 !important; }
-            .skill-badge, .badge { border: 1px solid #999 !important; color: #111 !important; background: none !important; }
-            .print-only { display: block; color: #111; }
-            .report-cover img { height: 110px; box-shadow: none; }
-            .journal-tile { color: #111 !important; background: none !important; box-shadow: inset 0 0 0 1px #999 !important; }
-            * { text-shadow: none !important; }
-            [data-aos] { opacity: 1 !important; transform: none !important; }
-        }
-
-        /* Report cards with covers */
-        .report-cover { margin: 0; text-align: center; }
-        .report-cover img { width: auto; max-width: 100%; height: 230px; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
-        .report-cover figcaption { font-size: 0.68rem; color: var(--text-gray); margin-top: 6px; }
-
-        /* Compact publication cards */
-        .pub-card { display: flex; gap: 14px; align-items: flex-start; padding: 1rem 1.1rem; }
-        .pub-body { min-width: 0; }
-        .pub-title { font-size: 0.9rem; line-height: 1.3; margin-bottom: 0.35rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        .pub-authors { font-size: 0.78rem; line-height: 1.35; }
-        .pub-card .badge { font-size: 0.62rem; vertical-align: middle; margin-left: 4px; }
-        .journal-tile { flex: 0 0 58px; height: 76px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #fff; line-height: 1.05; padding: 4px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
-        .journal-tile span { font-size: 0.82rem; }
-        .journal-tile small { font-size: 0.62rem; font-weight: 500; opacity: 0.85; margin-top: 4px; }
-        .jt-nat { background: linear-gradient(160deg, #0b6e8e, #0a3d55); }
-        .jt-els { background: linear-gradient(160deg, #c2581b, #7a3410); }
-        .jt-egu { background: linear-gradient(160deg, #2f6db5, #1b3f70); }
-        .jt-agu { background: linear-gradient(160deg, #2a8c5b, #175237); }
-        .jt-oup { background: linear-gradient(160deg, #6b4c9a, #3d2a5c); }
-
-        /* Mobile Adjustments */
-        @media (max-width: 991px) {
-            #globe-viz { opacity: 0.4; right: 0; }
-        }
-        @media (max-width: 767px) {
-            #globe-viz { display: none; }
-            .hero-title { font-size: 2.5rem; }
-        }
-    </style>
+    <!-- All styles, fonts and scripts are served from this site: no request goes to a third party. -->
+    <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="vendor/fontawesome/css/all.min.css" rel="stylesheet">
+    <link href="vendor/aos/aos.css" rel="stylesheet">
+    <link href="css/site.css" rel="stylesheet">
+    <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
 <body>
 
-    <!-- Navigation -->
     <nav class="navbar navbar-expand-lg fixed-top" aria-label="Main navigation">
         <div class="container">
             <a class="navbar-brand text-white fw-bold" href="#">Arthur Hrast Essenfelder, Ph.D.</a>
@@ -342,24 +41,26 @@
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav align-items-lg-center">
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
                     <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
                     <li class="nav-item"><a class="nav-link" href="#reports">Reports</a></li>
                     <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Expertise</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tools">Tools</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch theme"><i class="fas fa-sun" aria-hidden="true"></i></button></li>
                     <li class="nav-item ms-lg-2"><button type="button" class="btn btn-sm btn-outline-glow print-cv" onclick="window.print()"><i class="fas fa-file-pdf me-1" aria-hidden="true"></i>CV (PDF)</button></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section with 3D Globe -->
     <section class="hero-section">
         <div id="globe-viz" aria-hidden="true"></div>
 
         <div class="container hero-content">
             <div class="row">
                 <div class="col-lg-7" data-aos="fade-right" data-aos-duration="1200">
+                    <img src="img/headshot.jpg" alt="Portrait of Arthur Hrast Essenfelder" class="hero-photo mb-4" width="132" height="132">
                     <h1 class="hero-title mb-3">Arthur Hrast Essenfelder, Ph.D.</h1>
                     <h2 class="text-white mb-4">Scientific Project Officer, European Commission Joint Research Centre</h2>
                     <p class="hero-subtitle mb-4">
@@ -373,12 +74,24 @@
             </div>
         </div>
 
+        <p class="globe-hint d-none d-md-block"><i class="fas fa-location-dot me-1" aria-hidden="true"></i>Hover the markers: places I have worked and studied</p>
+
         <div class="scroll-indicator">
             <a href="#about" aria-label="Scroll down"><i class="fas fa-chevron-down" aria-hidden="true"></i></a>
         </div>
     </section>
 
-    <!-- About -->
+    <!-- News -->
+    <aside class="news-strip py-3" aria-label="Latest news">
+        <div class="container">
+            <ul>
+                <li><b>Dec 2026</b><a href="#reports">CIS Report on Drought Indicators</a> published, endorsed by the EU Water Directors</li>
+                <li><b>2026</b>EGU General Assembly: <em>Drought as a Continuum</em>, global spatiotemporal connectivity of drought events</li>
+                <li><b>2026</b>New article in <a href="https://doi.org/10.1016/j.agwat.2026.110582" target="_blank" rel="noopener">Agricultural Water Management</a></li>
+            </ul>
+        </div>
+    </aside>
+
     <section id="about" class="py-5">
         <div class="container">
             <div class="text-center" data-aos="fade-up">
@@ -418,7 +131,51 @@
         </div>
     </section>
 
-    <!-- Experience -->
+    <!-- Research themes -->
+    <section id="research" class="py-5">
+        <div class="container">
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Research Themes</h2></div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="glass-card theme-card h-100">
+                        <i class="fas fa-water mb-3" aria-hidden="true"></i>
+                        <h3 class="h5 text-white">Drought as a continuum</h3>
+                        <p class="text-gray small">Tracking drought events as connected objects in space and time, from flash droughts to multi-year events, rather than as isolated episodes.</p>
+                        <ul>
+                            <li><a href="#reports">CIS Report on Drought Indicators (2026)</a></li>
+                            <li><a href="#reports">World Drought Atlas (2024)</a></li>
+                            <li><a href="https://doi.org/10.1038/s41597-024-04199-8" target="_blank" rel="noopener">Agricultural drought dataset for Europe (2025)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card theme-card h-100">
+                        <i class="fas fa-brain mb-3" aria-hidden="true"></i>
+                        <h3 class="h5 text-white">Explainable AI for climate hazards</h3>
+                        <p class="text-gray small">Machine-learning models that detect and explain climate hazards, so that their outputs can be trusted and acted upon.</p>
+                        <ul>
+                            <li><a href="https://doi.org/10.1038/s43247-024-01987-3" target="_blank" rel="noopener">Expert-driven explainable AI for multiple hazards (2025)</a></li>
+                            <li><a href="https://doi.org/10.1038/s41561-025-01639-x" target="_blank" rel="noopener">Explainability and trust in geoscience AI (2025)</a></li>
+                            <li><a href="https://doi.org/10.1016/j.envsoft.2020.104779" target="_blank" rel="noopener">Coupled hydrologic and machine-learning modelling (2020)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card theme-card h-100">
+                        <i class="fas fa-shield-halved mb-3" aria-hidden="true"></i>
+                        <h3 class="h5 text-white">Multi-hazard risk and adaptation</h3>
+                        <p class="text-gray small">Compound and cascading risks, the human side of water systems, and the costs and benefits of reducing disaster risk.</p>
+                        <ul>
+                            <li><a href="https://doi.org/10.1016/j.scs.2024.105288" target="_blank" rel="noopener">Green spaces for pluvial flood risk in Milan (2024)</a></li>
+                            <li><a href="https://doi.org/10.1016/j.agwat.2026.110582" target="_blank" rel="noopener">Structural uncertainty in water-human systems (2026)</a></li>
+                            <li><a href="https://doi.org/10.1029/2018EF000826" target="_blank" rel="noopener">Adaptation in complex human-water systems (2018)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="experience" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Professional Experience</h2></div>
@@ -479,7 +236,6 @@
         </div>
     </section>
 
-    <!-- Policy & Reports -->
     <section id="reports" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Policy &amp; Reports</h2></div>
@@ -527,7 +283,6 @@
         </div>
     </section>
 
-    <!-- Publications -->
     <section id="publications" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Selected Publications</h2></div>
@@ -632,13 +387,126 @@
                     </article>
                 </div>
             </div>
+            <div class="row justify-content-center mt-5">
+                <div class="col-lg-10">
+                    <details class="glass-card">
+                        <summary class="text-white fw-bold" style="cursor:pointer">All publications (<span id="orcid-count">ORCID</span>), updated weekly from ORCID</summary>
+                        <div id="orcid-filter" class="orcid-filter d-flex flex-wrap gap-2 my-3" role="group" aria-label="Filter by type">
+                            <button type="button" class="btn btn-outline-glow active" data-type="All">All</button>
+                            <button type="button" class="btn btn-outline-glow" data-type="Article">Articles</button>
+                            <button type="button" class="btn btn-outline-glow" data-type="Preprint">Preprints</button>
+                            <button type="button" class="btn btn-outline-glow" data-type="Other">Other</button>
+                        </div>
+                        <ul id="orcid-list" class="orcid-list list-unstyled mb-0"><li>Loading&hellip;</li></ul>
+                    </details>
+                </div>
+            </div>
             <div class="text-center mt-5">
                 <a href="https://scholar.google.com/citations?user=_kZiRt8AAAAJ&amp;hl=en" target="_blank" rel="noopener" class="btn btn-outline-glow">Full List on Google Scholar</a>
             </div>
         </div>
     </section>
 
-    <!-- Skills -->
+    <!-- Software & data -->
+    <section id="software" class="py-5">
+        <div class="container">
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Software &amp; Data</h2></div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <article class="glass-card pub-card position-relative">
+                        <div class="journal-tile jt-egu" aria-hidden="true"><span>Zenodo</span><small>Model</small></div>
+                        <div class="pub-body">
+                            <p class="small text-info mb-1">Replication package, Zenodo, CC BY 4.0</p>
+                            <h3 class="pub-title text-white" style="-webkit-line-clamp:4">Model to simulate the future cost of climate change for humanitarian aid</h3>
+                            <p class="pub-authors text-gray mb-0">J.-P. J&auml;p&ouml;l&auml;, A. Berlin, C. Fabri, <strong>A. Hrast Essenfelder</strong>, S. Marzi</p>
+                        </div>
+                        <a href="https://doi.org/10.5281/zenodo.15336209" target="_blank" rel="noopener" class="stretched-link" aria-label="Humanitarian cost model replication package (Zenodo)"></a>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational tools -->
+    <section id="tools" class="py-5">
+        <div class="container">
+            <div class="text-center"><h2 class="section-title" data-aos="fade-up">Educational Tools</h2></div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <p class="text-gray text-center mb-4">I am a member of the Working Group on Educational Materials of the UN <a href="https://www.itu.int/en/ITU-T/extcoop/ai4resilience/Pages/Working-Groups.aspx" target="_blank" rel="noopener">Global Initiative on Resilience to Natural Hazards through AI Solutions</a>. In that spirit, the three small tools below let you explore, in your browser, ideas behind my work. They run entirely on this page and send no data anywhere.</p>
+                    <ul class="nav nav-pills justify-content-center tool-tabs" role="tablist">
+                        <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tool-spi" type="button" role="tab" aria-controls="tool-spi" aria-selected="true">SPI calculator</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tool-cont" type="button" role="tab" aria-controls="tool-cont" aria-selected="false">Drought as a continuum</button></li>
+                        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tool-xai" type="button" role="tab" aria-controls="tool-xai" aria-selected="false">Explainable AI</button></li>
+                    </ul>
+                    <div class="tab-content glass-card mt-2">
+
+                        <div class="tab-pane show active" id="tool-spi" role="tabpanel">
+                            <h3 class="h5 text-white">Standardized Precipitation Index (SPI)</h3>
+                            <p class="text-gray small">SPI expresses how unusual a period's rainfall is, in standard deviations from what is normal for that time of year. Paste monthly rainfall totals (mm, starting in January), choose an accumulation period, and see each month classified from extremely dry to extremely wet. A synthetic 40-year example is loaded to start with.</p>
+                            <div class="row g-3 align-items-end mb-3">
+                                <div class="col-12"><label for="spi-data" class="form-label small text-gray">Monthly rainfall (mm), separated by commas, spaces or new lines</label><textarea id="spi-data" class="form-control tool-input" rows="3"></textarea></div>
+                                <div class="col-6 col-md-3"><label for="spi-start" class="form-label small text-gray">First year (January)</label><input id="spi-start" type="number" class="form-control tool-input" value="1981"></div>
+                                <div class="col-6 col-md-3"><label for="spi-k" class="form-label small text-gray">Accumulation</label><select id="spi-k" class="form-select tool-select"><option value="1">SPI-1 (1 month)</option><option value="3" selected>SPI-3 (3 months)</option><option value="6">SPI-6 (6 months)</option><option value="12">SPI-12 (12 months)</option></select></div>
+                                <div class="col-md-6 d-flex gap-2"><button id="spi-run" type="button" class="btn btn-glow btn-sm">Compute SPI</button><button id="spi-example" type="button" class="btn btn-outline-glow btn-sm">Load synthetic example</button></div>
+                            </div>
+                            <canvas id="spi-canvas" class="tool-canvas" role="img" aria-label="SPI time series chart"></canvas>
+                            <p id="spi-legend" class="tool-note mt-2 mb-1"></p>
+                            <p id="spi-msg" class="tool-note mb-1"></p>
+                            <p class="tool-note mb-0">Method: rainfall summed over the chosen number of months, a gamma distribution fitted separately for each calendar month (Thom's maximum-likelihood estimate, with dry months as a separate probability), then transformed to a standard normal value, following McKee et al. (1993). Classes follow the usual seven-level scale. An educational implementation, not an operational product.</p>
+                        </div>
+
+                        <div class="tab-pane" id="tool-cont" role="tabpanel">
+                            <h3 class="h5 text-white">Drought as a continuum</h3>
+                            <p class="text-gray small">Dry patches appear, grow, drift, merge, split and fade. Seen frame by frame they look like many unrelated events. Tracked through time, each colour keeps its identity, and the same drought can be followed as it evolves. Untick <em>Track through time</em> to see the difference.</p>
+                            <canvas id="cont-canvas" class="tool-canvas mb-3" role="img" aria-label="Animated map of dry patches"></canvas>
+                            <div class="row g-3 align-items-center">
+                                <div class="col-md-5 d-flex gap-2 flex-wrap"><button id="cont-play" type="button" class="btn btn-glow btn-sm">Pause</button><button id="cont-step" type="button" class="btn btn-outline-glow btn-sm">Step</button><button id="cont-reset" type="button" class="btn btn-outline-glow btn-sm">Reset</button></div>
+                                <div class="col-md-4"><label for="cont-thr" class="form-label small text-gray mb-0">Dryness threshold</label><input id="cont-thr" type="range" class="form-range" min="0.3" max="0.9" step="0.01" value="0.55"></div>
+                                <div class="col-md-3"><div class="form-check"><input id="cont-track" class="form-check-input" type="checkbox" checked><label for="cont-track" class="form-check-label small text-gray">Track through time</label></div></div>
+                            </div>
+                            <div class="row text-center mt-3 g-2">
+                                <div class="col-3 stat-box"><b id="cont-active">0</b><span>active</span></div>
+                                <div class="col-3 stat-box"><b id="cont-total">0</b><span>events tracked</span></div>
+                                <div class="col-3 stat-box"><b id="cont-merges">0</b><span>merges</span></div>
+                                <div class="col-3 stat-box"><b id="cont-splits">0</b><span>splits</span></div>
+                            </div>
+                            <p class="tool-note mt-3 mb-0">Illustrative only: a synthetic dryness field, with patches linked from one frame to the next by their overlap. Operational drought tracking uses standardised indices and spatiotemporal clustering instead.</p>
+                        </div>
+
+                        <div class="tab-pane" id="tool-xai" role="tabpanel">
+                            <h3 class="h5 text-white">Explaining a model's prediction</h3>
+                            <p class="text-gray small">A toy model estimates the risk of drought impacts from three conditions. Move the sliders: the bars show how much each condition pushes the estimate up or down from average conditions, using Shapley values, the idea behind SHAP. The contributions always add up exactly to the prediction.</p>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="xai-spi" class="form-label small text-gray mb-0 d-flex justify-content-between">Rainfall anomaly (SPI-3)<b id="xai-spi-v"></b></label><input id="xai-spi" type="range" class="form-range" min="-3" max="3" step="0.1" value="0">
+                                    <label for="xai-tmp" class="form-label small text-gray mb-0 d-flex justify-content-between">Temperature anomaly<b id="xai-tmp-v"></b></label><input id="xai-tmp" type="range" class="form-range" min="-2" max="5" step="0.1" value="0">
+                                    <label for="xai-sma" class="form-label small text-gray mb-0 d-flex justify-content-between">Soil moisture anomaly<b id="xai-sma-v"></b></label><input id="xai-sma" type="range" class="form-range" min="-3" max="3" step="0.1" value="0">
+                                    <div class="d-flex flex-wrap gap-2 mt-2">
+                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="normal">Average</button>
+                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="hotdry">Hot and dry</button>
+                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="drywet">Dry spell, moist soil</button>
+                                        <button type="button" class="btn btn-outline-glow btn-sm" data-xai-preset="heat">Heat only</button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row text-center g-2 mb-3">
+                                        <div class="col-6 stat-box"><b id="xai-base"></b><span>average conditions</span></div>
+                                        <div class="col-6 stat-box"><b id="xai-pred"></b><span>this situation</span></div>
+                                    </div>
+                                    <div id="xai-bars"></div>
+                                    <p id="xai-sum" class="tool-note mb-0"></p>
+                                </div>
+                            </div>
+                            <p class="tool-note mt-3 mb-0">Toy model with invented coefficients, including a hot-and-dry interaction. Shapley values are computed exactly over all combinations of the three conditions, against average conditions as the reference; with real models SHAP approximates the same quantity.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="skills" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Technical Expertise</h2></div>
@@ -688,7 +556,6 @@
         </div>
     </section>
 
-    <!-- Education -->
     <section id="education" class="py-5">
         <div class="container">
             <div class="text-center"><h2 class="section-title" data-aos="fade-up">Education</h2></div>
@@ -717,7 +584,6 @@
         </div>
     </section>
 
-    <!-- Footer / Contact -->
     <footer id="contact" class="py-5">
         <div class="container text-center">
             <h2 class="text-white mb-4">Let's Connect</h2>
@@ -734,39 +600,10 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Globe.gl: self-contained browser bundle (includes three.js), version pinned so a new release cannot break the page. -->
-    <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-    <!-- AOS Animation Library -->
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        AOS.init({ once: true, offset: 100, disable: reduceMotion });
-
-        // 3D globe: Earth imagery only. No country borders or labels are drawn,
-        // so the page takes no position on disputed boundaries.
-        const IMG = 'https://cdn.jsdelivr.net/npm/three-globe@2.45.7/example/img/';
-        const globeEl = document.getElementById('globe-viz');
-        // Skip the globe on narrow screens: ~2 MB of library plus textures on mobile.
-        const wideScreen = window.matchMedia('(min-width: 768px)').matches;
-        if (wideScreen && typeof Globe === 'function') {
-            const world = new Globe(globeEl)
-                .globeImageUrl(IMG + 'earth-blue-marble.jpg')
-                .bumpImageUrl(IMG + 'earth-topology.png')
-                .backgroundImageUrl(IMG + 'night-sky.png');
-            world.controls().autoRotate = !reduceMotion;
-            world.controls().autoRotateSpeed = 0.5;
-            world.controls().enableZoom = false;
-            world.pointOfView({ lat: 15.0, lng: 12.0, altitude: 2.5 });
-            const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
-            window.addEventListener('resize', resize);
-            resize();
-        }
-    </script>
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="vendor/globe/globe.gl.min.js"></script>
+    <script src="vendor/aos/aos.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/tools.js"></script>
 </body>
 </html>

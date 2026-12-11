@@ -1,0 +1,286 @@
+{
+ "source": "https://orcid.org/0000-0001-9396-6928",
+ "count": 35,
+ "works": [
+  {
+   "title": "Supplementary material to \"Seamless seasonal to multi-annual predictions of temperature and standardized precipitation index by constraining transient climate model simulations\"",
+   "year": 2025,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.5194/egusphere-2025-319-supplement",
+   "url": "https://doi.org/10.5194/egusphere-2025-319-supplement"
+  },
+  {
+   "title": "Seamless seasonal to multi-annual predictions of temperature and standardized precipitation index by constraining transient climate model simulations",
+   "year": 2025,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.5194/egusphere-2025-319",
+   "url": "https://doi.org/10.5194/egusphere-2025-319"
+  },
+  {
+   "title": "Seamless seasonal to multi-annual predictions of temperature and Standardized Precipitation Index by constraining transient climate model simulations",
+   "year": 2025,
+   "venue": "Earth System Dynamics",
+   "type": "Article",
+   "doi": "10.5194/esd-16-1723-2025",
+   "url": "https://doi.org/10.5194/esd-16-1723-2025"
+  },
+  {
+   "title": "Expert-driven explainable artificial intelligence models can detect multiple climate hazards relevant for agriculture",
+   "year": 2025,
+   "venue": "Communications Earth & Environment",
+   "type": "Article",
+   "doi": "10.1038/s43247-024-01987-3",
+   "url": "https://doi.org/10.1038/s43247-024-01987-3"
+  },
+  {
+   "title": "A dataset for monitoring agricultural drought in Europe",
+   "year": 2025,
+   "venue": "Scientific Data",
+   "type": "Article",
+   "doi": "10.1038/s41597-024-04199-8",
+   "url": "https://doi.org/10.1038/s41597-024-04199-8"
+  },
+  {
+   "title": "Mapping the exposure of tourism to weather extremes: the need for a spatially-explicit gridded dataset for disaster risk reduction",
+   "year": 2024,
+   "venue": "Environmental Research Letters",
+   "type": "Article",
+   "doi": "10.1088/1748-9326/ad3e91",
+   "url": "https://doi.org/10.1088/1748-9326/ad3e91"
+  },
+  {
+   "title": "The impacts of coastal flooding and sea level rise on critical infrastructure: a novel storyline approach",
+   "year": 2023,
+   "venue": "Sustainable and Resilient Infrastructure",
+   "type": "Article",
+   "doi": "10.1080/23789689.2022.2142741",
+   "url": "https://doi.org/10.1080/23789689.2022.2142741"
+  },
+  {
+   "title": "From flood forecast to direct damage prediction: Supporting early action with an Impact-based Forecasting system",
+   "year": 2023,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.5194/egusphere-egu23-16024",
+   "url": "https://doi.org/10.5194/egusphere-egu23-16024"
+  },
+  {
+   "title": "Exploring the effects of protected area networks on the European land system.",
+   "year": 2023,
+   "venue": "Journal of environmental management",
+   "type": "Article",
+   "doi": "10.1016/j.jenvman.2023.117741",
+   "url": "https://doi.org/10.1016/j.jenvman.2023.117741"
+  },
+  {
+   "title": "Integrated modelling of social-ecological systems for climate change adaptation",
+   "year": 2022,
+   "venue": null,
+   "type": "Article",
+   "doi": "10.18174/sesmo.18161",
+   "url": "https://doi.org/10.18174/sesmo.18161"
+  },
+  {
+   "title": "Impact-based Forecasting: Bridging the gap between forecast and post flood impact&#160;with remote sensing",
+   "year": 2022,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.5194/egusphere-egu22-12046",
+   "url": "https://doi.org/10.5194/egusphere-egu22-12046"
+  },
+  {
+   "title": "Cost–benefit analysis of coastal flood defence measures in the North Adriatic Sea",
+   "year": 2022,
+   "venue": "Natural Hazards and Earth System Sciences",
+   "type": "Article",
+   "doi": "10.5194/nhess-22-265-2022",
+   "url": "https://doi.org/10.5194/nhess-22-265-2022"
+  },
+  {
+   "title": "Assessing farmers' adaptation responses to water conservation policies through modular recursive hydro-micro-macro-economic modeling",
+   "year": 2022,
+   "venue": "Journal of Cleaner Production",
+   "type": "Article",
+   "doi": "10.1016/j.jclepro.2022.132208",
+   "url": "https://doi.org/10.1016/j.jclepro.2022.132208"
+  },
+  {
+   "title": "SaferPLACES platform: a cloud-based climate service addressing urban flooding hazard and risk.",
+   "year": 2021,
+   "venue": null,
+   "type": "Other",
+   "doi": "10.5194/egusphere-egu21-8435",
+   "url": "https://doi.org/10.5194/egusphere-egu21-8435"
+  },
+  {
+   "title": "Macroeconomic and Financial Impacts of Compounding Pandemics and Climate Risks",
+   "year": 2021,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.2139/ssrn.3827853",
+   "url": "https://doi.org/10.2139/ssrn.3827853"
+  },
+  {
+   "title": "Cost-benefit analysis of coastal flood defence measures in the North Adriatic Sea",
+   "year": 2021,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.5194/nhess-2020-414",
+   "url": "https://doi.org/10.5194/nhess-2020-414"
+  },
+  {
+   "title": "Compounding COVID-19 and climate risks: The interplay of banks’ lending and government's policy in the shock recovery",
+   "year": 2021,
+   "venue": null,
+   "type": "Article",
+   "doi": "10.1016/j.jbankfin.2021.106306",
+   "url": "https://doi.org/10.1016/j.jbankfin.2021.106306"
+  },
+  {
+   "title": "Beyond piecewise methods: Modular integrated hydroeconomic modeling to assess the impacts of adaptation policies in irrigated agriculture",
+   "year": 2021,
+   "venue": "Environmental Modelling and Software",
+   "type": "Article",
+   "doi": "10.1016/j.envsoft.2020.104943",
+   "url": "https://doi.org/10.1016/j.envsoft.2020.104943"
+  },
+  {
+   "title": "Assessing future vulnerability and risk of humanitarian crises using climate change and population projections within the INFORM framework",
+   "year": 2021,
+   "venue": null,
+   "type": "Article",
+   "doi": "10.1016/j.gloenvcha.2021.102393",
+   "url": "https://doi.org/10.1016/j.gloenvcha.2021.102393"
+  },
+  {
+   "title": "Smart Climate Hydropower Tool: A Machine-Learning Seasonal Forecasting Climate Service to Support Cost–Benefit Analysis of Reservoir Management",
+   "year": 2020,
+   "venue": "Atmosphere",
+   "type": "Article",
+   "doi": "10.3390/atmos11121305",
+   "url": "https://doi.org/10.3390/atmos11121305"
+  },
+  {
+   "title": "Safer_RAIN: A DEM-Based Hierarchical Filling-&-Spilling Algorithm for Pluvial Flood Hazard Assessment and Mapping across Large Urban Areas",
+   "year": 2020,
+   "venue": "Water",
+   "type": "Article",
+   "doi": "10.3390/w12061514",
+   "url": "https://doi.org/10.3390/w12061514"
+  },
+  {
+   "title": "Irrigation technology and water conservation: A review of the theory and evidence",
+   "year": 2020,
+   "venue": "Review of Environmental Economics and Policy",
+   "type": "Article",
+   "doi": "10.1093/reep/reaa004",
+   "url": "https://doi.org/10.1093/reep/reaa004"
+  },
+  {
+   "title": "Coastal inundation hazard in the North Adriatic Sea under Climate Change",
+   "year": 2020,
+   "venue": null,
+   "type": "Other",
+   "doi": "10.5194/egusphere-egu2020-8981",
+   "url": "https://doi.org/10.5194/egusphere-egu2020-8981"
+  },
+  {
+   "title": "A tale of two rivers: Integrated hydro-economic modeling for the evaluation of trading opportunities and return flow externalities in inter-basin agricultural water markets",
+   "year": 2020,
+   "venue": "Journal of Hydrology",
+   "type": "Article",
+   "doi": "10.1016/j.jhydrol.2020.124676",
+   "url": "https://doi.org/10.1016/j.jhydrol.2020.124676"
+  },
+  {
+   "title": "A coupled hydrologic-machine learning modelling framework to support hydrologic modelling in river basins under Interbasin Water Transfer regimes",
+   "year": 2020,
+   "venue": "Environmental Modelling and Software",
+   "type": "Article",
+   "doi": "10.1016/j.envsoft.2020.104779",
+   "url": "https://doi.org/10.1016/j.envsoft.2020.104779"
+  },
+  {
+   "title": "Testing empirical and synthetic flood damage models: the case of Italy",
+   "year": 2019,
+   "venue": "Natural Hazards and Earth System Sciences",
+   "type": "Article",
+   "doi": "10.5194/nhess-19-661-2019",
+   "url": "https://doi.org/10.5194/nhess-19-661-2019"
+  },
+  {
+   "title": "Smart Climate Hydropower Tool: artificial intelligence for effective hydropower production forecast and management",
+   "year": 2019,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.1002/essoar.10501359.1",
+   "url": "https://doi.org/10.1002/essoar.10501359.1"
+  },
+  {
+   "title": "Constructing a comprehensive disaster resilience index: The case of Italy",
+   "year": 2019,
+   "venue": "PLoS ONE",
+   "type": "Article",
+   "doi": "10.1371/journal.pone.0221585",
+   "url": "https://doi.org/10.1371/journal.pone.0221585"
+  },
+  {
+   "title": "Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Complex Human‐Water Systems",
+   "year": 2018,
+   "venue": "Earth's Future",
+   "type": "Article",
+   "doi": "10.1029/2018ef000826",
+   "url": "https://doi.org/10.1029/2018ef000826"
+  },
+  {
+   "title": "Rationalizing Systems Analysis for the Evaluation of Adaptation Strategies in Complex Human-Water Systems",
+   "year": 2018,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.1002/essoar.10500201.1",
+   "url": "https://doi.org/10.1002/essoar.10500201.1"
+  },
+  {
+   "title": "Estimating flood damage in Italy: empirical vs expert-based modelling approach",
+   "year": 2018,
+   "venue": null,
+   "type": "Preprint",
+   "doi": "10.5194/nhess-2018-324",
+   "url": "https://doi.org/10.5194/nhess-2018-324"
+  },
+  {
+   "title": "Climate Change and Watershed Planning: Understanding the Related Impacts and Risks",
+   "year": 2017,
+   "venue": "Universita’ Ca’ Foscari Venezia",
+   "type": "Thesis",
+   "doi": "10.13140/rg.2.2.28937.90729",
+   "url": "https://doi.org/10.13140/rg.2.2.28937.90729"
+  },
+  {
+   "title": "SWAT Weather Database",
+   "year": 2016,
+   "venue": null,
+   "type": "Software",
+   "doi": "10.13140/rg.2.1.4329.1927",
+   "url": "https://doi.org/10.13140/rg.2.1.4329.1927"
+  },
+  {
+   "title": "Identifying the Factors Influencing the Total External Hydraulic Loads to the Dese-Zero Watershed",
+   "year": 2016,
+   "venue": "Proceedings of the 8th International Congress on Environmental Modelling and Software",
+   "type": "Conference",
+   "doi": null,
+   "url": null
+  },
+  {
+   "title": "Short-term Forecast of a River Flow using Artificial Neural Networks",
+   "year": 2009,
+   "venue": "Universidade Federal do Paraná",
+   "type": "Thesis",
+   "doi": "10.13140/rg.2.2.23695.02720",
+   "url": "https://doi.org/10.13140/rg.2.2.23695.02720"
+  }
+ ]
+}
