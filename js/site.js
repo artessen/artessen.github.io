@@ -86,7 +86,7 @@
                     tip.style.left = Math.min(window.innerWidth - 290, e.right + 8) + 'px'; tip.style.top = Math.max(60, e.top - 8) + 'px';
                     world.controls().autoRotate = false;
                 };
-                const hide = () => { tip.hidden = true; world.controls().autoRotate = !reduceMotion; };
+                const hide = () => { tip.hidden = true; world.controls().autoRotate = !reduceMotion && world.pointOfView().altitude >= 0.9; };
                 el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
                 el.addEventListener('mouseleave', hide); el.addEventListener('blur', hide);
                 el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { hide(); world.controls().autoRotate = false; flyUntil = Date.now() + 1800; world.controls().minDistance = R * (1 + ALT_MIN); world.pointOfView({ lat: 45.0, lng: 10.9, altitude: 0.16 }, 1500); setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 1600); } else show(); });
@@ -128,6 +128,15 @@
             globeEl.classList.toggle('zoomed', near); resetBtn.hidden = !near;
         };
         world.controls().addEventListener('change', syncZoom); syncZoom();
+        // Opening view: start on the whole Earth, then settle over Europe with Ispra (JRC) in view
+        const HOME = { lat: 49.5, lng: 8, altitude: 0.68 };
+        world.controls().autoRotate = false;
+        if (reduceMotion) { world.pointOfView(HOME); world.controls().dispatchEvent({ type: 'change' }); }
+        else setTimeout(() => {
+            flyUntil = Date.now() + 3200;
+            world.pointOfView(HOME, 3000);
+            setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 3100);
+        }, 900);
         const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
         window.addEventListener('resize', resize);
         resize();
