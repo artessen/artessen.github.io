@@ -35,7 +35,7 @@
         { lat: 45.44, lng: 12.33, kind: 'work', icon: 'building-columns', name: 'Venice, Italy', group: 'it', what: 'CMCC, Lead Researcher (2017 &ndash; 2022)<br>Ca&#39; Foscari University: Ph.D. (2017) and lecturer (2018 &ndash; 2023)<br>FEEM, Ph.D. researcher (2016 &ndash; 2017)' },
         { lat: 50.98, lng: 13.58, kind: 'study', icon: 'graduation-cap', name: 'Tharandt, Germany', what: 'TU Dresden, visiting Ph.D. researcher (2015)<br>SWAT modelling, retention basins and nutrient balances' },
         { lat: -25.45, lng: -49.23, kind: 'study', icon: 'graduation-cap', name: 'Curitiba, Brazil', what: 'Federal University of Paran&aacute;: B.Sc. Environmental Engineering<br>LACTEC-CEHPAR: reservoir water-quality research' },
-        { lat: 36.60, lng: -119.60, kind: 'work', icon: 'temperature-high', name: 'California, USA', what: 'ClimateAI (2019 &ndash; 2020)<br>Deep learning for sub-daily temperature and crop chilling requirements' },
+        { lat: 36.60, lng: -119.60, kind: 'work', icon: 'temperature-high', name: 'California, USA', what: 'ClimateAi (2019 &ndash; 2020)<br>Deep learning for sub-daily temperature and crop chilling requirements' },
         { lat: 14.60, lng: 120.98, kind: 'work', icon: 'city', name: 'The Philippines', what: 'World Bank (2020 &ndash; 2022)<br>High-resolution capital stock spatialisation for disaster risk' },
         { lat: 17.97, lng: -76.79, kind: 'work', icon: 'city', name: 'Jamaica', what: 'World Bank (2020 &ndash; 2022)<br>High-resolution capital stock spatialisation for disaster risk' },
         { lat: 34.02, lng: -6.84, kind: 'work', icon: 'city', name: 'Morocco', what: 'World Bank (2020 &ndash; 2022)<br>High-resolution capital stock spatialisation for disaster risk' },
