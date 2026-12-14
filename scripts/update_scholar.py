@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Refresh data/scholar.json from the public Google Scholar profile.
 
-Standard library only, so the GitHub Action needs no dependencies. Scholar has
+Standard library only. Runs weekly from the workstation (Claude Code scheduled
+task "ecv-scholar-metrics"), because Scholar returns 403 to GitHub Actions. Scholar has
 no API and sometimes answers cloud IPs with a CAPTCHA page: on any error or
 unparseable page the script exits non-zero and leaves the existing JSON (and
 its date) untouched, so the page keeps showing the last good figures.
