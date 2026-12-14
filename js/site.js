@@ -160,6 +160,29 @@
         }
     }).catch(() => { /* static fallback stays */ });
 
+    // ---------- Citation metrics, from data/scholar.json (refreshed weekly from Google Scholar) ----------
+    const gs = document.getElementById('gs-chart');
+    if (gs) fetch('data/scholar.json')
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(S => {
+            const fmt = n => Number(n).toLocaleString('en-GB');
+            document.getElementById('gs-cit').textContent = fmt(S.citations.all);
+            document.getElementById('gs-h').textContent = S.h_index.all;
+            document.getElementById('gs-i10').textContent = S.i10_index.all;
+            document.getElementById('gs-date').textContent = new Date(S.updated + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            const Y = S.per_year || [], max = Math.max(1, ...Y.map(d => d.citations));
+            const W = 34, H = 70, top = 14;
+            const bars = Y.map((d, i) => {
+                const h = Math.max(1, Math.round(d.citations / max * H));
+                return `<g><title>${d.year}: ${fmt(d.citations)} citations</title>` +
+                    `<rect x="${i * W + 5}" y="${top + H - h}" width="${W - 10}" height="${h}" rx="2"/>` +
+                    `<text class="v" x="${i * W + W / 2}" y="${top + H - h - 3}">${d.citations}</text>` +
+                    `<text x="${i * W + W / 2}" y="${top + H + 13}">${String(d.year).slice(2)}</text></g>`;
+            }).join('');
+            gs.innerHTML = `<svg viewBox="0 0 ${Y.length * W} ${top + H + 17}" preserveAspectRatio="xMidYMid meet">${bars}</svg>`;
+            gs.setAttribute('aria-label', 'Citations per year: ' + Y.map(d => `${d.year} ${d.citations}`).join(', '));
+        }).catch(() => { /* static figures in the HTML stay */ });
+
     // ---------- All publications, from data/publications.json (refreshed weekly from ORCID) ----------
     const list = document.getElementById('orcid-list');
     const filters = document.getElementById('orcid-filter');

@@ -1,0 +1,51 @@
+{
+ "source": "https://scholar.google.com/citations?user=_kZiRt8AAAAJ&hl=en",
+ "updated": "2026-12-14",
+ "since": 2021,
+ "citations": {
+  "all": 2069,
+  "since": 1987
+ },
+ "h_index": {
+  "all": 23,
+  "since": 22
+ },
+ "i10_index": {
+  "all": 37,
+  "since": 37
+ },
+ "per_year": [
+  {
+   "year": 2019,
+   "citations": 7
+  },
+  {
+   "year": 2020,
+   "citations": 51
+  },
+  {
+   "year": 2021,
+   "citations": 89
+  },
+  {
+   "year": 2022,
+   "citations": 191
+  },
+  {
+   "year": 2023,
+   "citations": 304
+  },
+  {
+   "year": 2024,
+   "citations": 332
+  },
+  {
+   "year": 2025,
+   "citations": 504
+  },
+  {
+   "year": 2026,
+   "citations": 550
+  }
+ ]
+}
