@@ -76,6 +76,11 @@
     if (globeEl && wideScreen && typeof Globe === 'function') {
         const IMG = 'img/globe/';
         const tip = document.createElement('div'); tip.className = 'globe-tip globe-tip-float'; tip.hidden = true;
+        // Slow rotation after the opening glide: stops while the pointer is over the globe or a pin, or on click,
+        // and resumes 6 s after the pointer leaves or the last click/wheel
+        const rot = { on: false, over: false, timer: 0 };
+        const rotPause = () => { clearTimeout(rot.timer); world.controls().autoRotate = false; };
+        const rotLater = () => { clearTimeout(rot.timer); rot.timer = setTimeout(() => { if (rot.on && !rot.over) world.controls().autoRotate = true; }, 6000); };
         const world = new Globe(globeEl)
             // Self-hosted tiles from NASA Blue Marble Next Generation (public domain): levels 0-5 worldwide,
             // 500 m levels 6-8 around Europe, the Caribbean and southern Brazil (see scripts/build_globe_tiles.py)
@@ -95,16 +100,19 @@
                     tip.innerHTML = `<b>${d.name}</b><br>${d.what}`; tip.hidden = false;
                     const e = el.getBoundingClientRect();
                     tip.style.left = Math.min(window.innerWidth - 290, e.right + 8) + 'px'; tip.style.top = Math.max(60, e.top - 8) + 'px';
-                    world.controls().autoRotate = false;
+                    rotPause();
                 };
-                const hide = () => { tip.hidden = true; world.controls().autoRotate = !reduceMotion && world.pointOfView().altitude >= 0.9; };
+                const hide = () => { tip.hidden = true; rotLater(); };
                 el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
                 el.addEventListener('mouseleave', hide); el.addEventListener('blur', hide);
-                el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { hide(); world.controls().autoRotate = false; flyUntil = Date.now() + 1800; world.controls().minDistance = R * (1 + ALT_MIN); world.pointOfView(d.fly, 1500); setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 1600); } else show(); });
+                el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { tip.hidden = true; rotPause(); rotLater(); flyUntil = Date.now() + 1800; world.controls().minDistance = R * (1 + ALT_MIN); world.pointOfView(d.fly, 1500); setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 1600); } else { show(); rotLater(); } });
                 return el;
             });
-        world.controls().autoRotate = !reduceMotion;
-        world.controls().autoRotateSpeed = 0.45;
+        world.controls().autoRotate = false;
+        world.controls().autoRotateSpeed = 0.3;
+        globeEl.addEventListener('mouseenter', () => { rot.over = true; rotPause(); });
+        globeEl.addEventListener('mouseleave', () => { rot.over = false; rotLater(); });
+        globeEl.addEventListener('pointerdown', () => { rotPause(); rotLater(); });
         // Wheel zooms the globe; at full zoom-out a further scroll down passes through and scrolls the page
         const R = world.getGlobeRadius(), ALT_MIN = 0.06, ALT_MAX = 2.6;
         world.controls().enableZoom = true;
@@ -114,12 +122,12 @@
         globeEl.addEventListener('wheel', (ev) => {
             if (ev.deltaY > 0 && world.pointOfView().altitude >= ALT_MAX - 0.02) ev.stopPropagation();
         }, { capture: true });
-        globeEl.addEventListener('wheel', () => { world.controls().autoRotate = false; }, { passive: true });
+        globeEl.addEventListener('wheel', () => { rotPause(); rotLater(); }, { passive: true });
         world.pointOfView({ lat: 30, lng: 0, altitude: 2.6 });
         // Show the Italian and Spanish pins individually only when zoomed in; otherwise one cluster pin per country
         const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'globe-reset'; resetBtn.hidden = true;
         resetBtn.innerHTML = '<i class="fas fa-earth-europe me-1" aria-hidden="true"></i>Back to the world';
-        resetBtn.addEventListener('click', () => { flyUntil = Date.now() + 1800; world.pointOfView({ lat: 30, lng: 0, altitude: 2.6 }, 1500); setTimeout(() => { world.controls().dispatchEvent({ type: 'change' }); world.controls().autoRotate = !reduceMotion; }, 1600); });
+        resetBtn.addEventListener('click', () => { flyUntil = Date.now() + 1800; world.pointOfView({ lat: 30, lng: 0, altitude: 2.6 }, 1500); setTimeout(() => { world.controls().dispatchEvent({ type: 'change' }); rotLater(); }, 1600); });
         globeEl.appendChild(resetBtn);
         document.body.appendChild(tip);
         window.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
@@ -159,7 +167,7 @@
                 let done = 0, last = performance.now();
                 flyUntil = Infinity;
                 const step = (now) => {
-                    if (stop) { flyUntil = 0; world.controls().dispatchEvent({ type: 'change' }); return; }
+                    if (stop) { flyUntil = 0; world.controls().dispatchEvent({ type: 'change' }); rot.on = true; rotLater(); return; }
                     done += Math.min(40, now - last); last = now;
                     const t = Math.min(1, done / DUR), e = ease(t);
                     world.pointOfView({
@@ -167,7 +175,7 @@
                         lng: A.lng + (HOME.lng - A.lng) * e,
                         altitude: Math.exp(Math.log(A.altitude) + (Math.log(HOME.altitude) - Math.log(A.altitude)) * e)
                     }, 0);
-                    if (t < 1) requestAnimationFrame(step); else { flyUntil = 0; world.controls().dispatchEvent({ type: 'change' }); }
+                    if (t < 1) requestAnimationFrame(step); else { flyUntil = 0; world.controls().dispatchEvent({ type: 'change' }); rot.on = true; if (!rot.over) world.controls().autoRotate = true; }
                 };
                 requestAnimationFrame(step);
             };
