@@ -503,3 +503,8 @@ html, body { overflow-x: hidden; }
 .repo-highlight h3 { padding-right: 70px; }
 .repo-highlight a:not(.stretched-link) { color: var(--accent-cyan); }
 [data-theme="light"] .repo-flag, [data-theme="light"] .repo-highlight a:not(.stretched-link) { color: #0e7490; }
+
+/* Software & Data topic groups */
+.repo-group { color: var(--accent-cyan); letter-spacing: 0.08em; font-size: 0.8rem; margin-bottom: 0.9rem; font-family: 'Space Grotesk', sans-serif; }
+[data-theme="light"] .repo-group { color: #0e7490; }
+@media print { .repo-group { color: #111 !important; break-after: avoid; } }
