@@ -143,28 +143,39 @@
         const HOME = { lat: 49.5, lng: 8, altitude: 0.68 };
         world.controls().autoRotate = false;
         if (reduceMotion) { world.pointOfView(HOME); world.controls().dispatchEvent({ type: 'change' }); }
-        else setTimeout(() => {
-            // Own slow glide instead of the built-in tween, which packs most of the motion into its middle second:
-            // gentle sine easing over 10 s, altitude interpolated in log space so the zoom rate feels even
-            const DUR = 10000, A = world.pointOfView(), t0 = performance.now();
-            const ease = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
-            let stop = false;
+        else {
+            // Own slow glide instead of the built-in tween, which packs most of the motion into its middle second.
+            // Progress advances by frame time capped at 40 ms, so a tab opened in the background, a slow first
+            // render or tile decoding pauses the glide instead of skipping it; it starts only once the page is
+            // loaded and visible. Sine easing over 12 s, altitude interpolated in log space for an even zoom rate.
+            const DUR = 12000, ease = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
+            let stop = false, started = false;
             const cancel = () => { stop = true; };
-            globeEl.addEventListener('pointerdown', cancel, { once: true });
-            globeEl.addEventListener('wheel', cancel, { once: true, passive: true });
-            flyUntil = Date.now() + DUR + 200;
-            const step = (now) => {
-                if (stop) { flyUntil = 0; world.controls().dispatchEvent({ type: 'change' }); return; }
-                const t = Math.min(1, (now - t0) / DUR), e = ease(t);
-                world.pointOfView({
-                    lat: A.lat + (HOME.lat - A.lat) * e,
-                    lng: A.lng + (HOME.lng - A.lng) * e,
-                    altitude: Math.exp(Math.log(A.altitude) + (Math.log(HOME.altitude) - Math.log(A.altitude)) * e)
-                }, 0);
-                if (t < 1) requestAnimationFrame(step); else world.controls().dispatchEvent({ type: 'change' });
+            const begin = () => {
+                if (started || document.hidden) return;
+                started = true;
+                globeEl.addEventListener('pointerdown', cancel, { once: true });
+                globeEl.addEventListener('wheel', cancel, { once: true, passive: true });
+                const A = world.pointOfView();
+                let done = 0, last = performance.now();
+                flyUntil = Infinity;
+                const step = (now) => {
+                    if (stop) { flyUntil = 0; world.controls().dispatchEvent({ type: 'change' }); return; }
+                    done += Math.min(40, now - last); last = now;
+                    const t = Math.min(1, done / DUR), e = ease(t);
+                    world.pointOfView({
+                        lat: A.lat + (HOME.lat - A.lat) * e,
+                        lng: A.lng + (HOME.lng - A.lng) * e,
+                        altitude: Math.exp(Math.log(A.altitude) + (Math.log(HOME.altitude) - Math.log(A.altitude)) * e)
+                    }, 0);
+                    if (t < 1) requestAnimationFrame(step); else { flyUntil = 0; world.controls().dispatchEvent({ type: 'change' }); }
+                };
+                requestAnimationFrame(step);
             };
-            requestAnimationFrame(step);
-        }, 1200);
+            const arm = () => setTimeout(begin, 1500);
+            if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm, { once: true });
+            document.addEventListener('visibilitychange', () => { if (!document.hidden && !started) arm(); });
+        }
         const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
         window.addEventListener('resize', resize);
         resize();
