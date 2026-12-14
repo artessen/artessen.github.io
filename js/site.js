@@ -46,7 +46,7 @@
         { lat: -1.95, lng: 29.9, kind: 'case', icon: 'map-location-dot', name: 'Rwanda', what: 'World Bank, CCDR-tools (2023)<br>River, surface-water and urban flood risk by sector' },
         { lat: 46.8, lng: 103.0, kind: 'case', icon: 'map-location-dot', name: 'Mongolia', what: 'World Bank, CCDR-tools (2023)<br>Drought indices (SPEI, scPDSI) and vegetation anomalies' },
         { lat: 35.0, lng: 38.5, kind: 'case', icon: 'map-location-dot', name: 'Syria', what: 'World Bank, CCDR-tools (2023)<br>Population and settlement mapping' },
-        { lat: 30.0, lng: 69.5, kind: 'case', icon: 'map-location-dot', name: 'Pakistan', what: 'World Bank, CCDR-tools (2024)<br>Air pollution and hazard maps<br>Impact-based forecasting of the 2022 floods (EGU, 2023)' },
+        { lat: 30.0, lng: 69.5, kind: 'case', icon: 'map-location-dot', name: 'Pakistan', what: 'World Bank, CCDR-tools (2024)<br>Air pollution and hazard maps' },
         { lat: 32.5, lng: 54.0, kind: 'case', icon: 'map-location-dot', name: 'Iran', what: 'World Bank, CCDR-tools (2023 &ndash; 2025)<br>Country Climate and Development Report: machine learning for poverty under climate change' },
         { lat: 44.06, lng: 12.57, kind: 'case', icon: 'house-flood-water', name: 'Rimini, Italy', group: 'it', what: 'SaferPLACES (EIT Climate-KIC)<br>Pluvial, river and coastal flood hazard and damage' },
         { lat: 44.85, lng: 11.25, kind: 'case', icon: 'house-flood-water', name: 'Burana reclamation district, Italy', group: 'it', what: 'CLARA (H2020), FLOODMAGE service<br>Economic assessment of flood risk' },
@@ -61,12 +61,13 @@
         { lat: 40.85, lng: -5.75, kind: 'case', icon: 'wheat-awn', name: 'Douro River Basin (Tormes), Spain', group: 'es', what: 'Water charging and farmers&#39; adaptation, hydro-micro-macro-economic modelling (J. Clean. Prod., 2022)<br>Multi-model ensemble for agricultural water management (Agric. Water Manag., 2026)' },
         { lat: 54.3, lng: 8.9, kind: 'case', icon: 'house-tsunami', name: 'North Sea coast, Germany', what: 'Storm Xaver (2013) storyline: coastal flooding, sea-level rise and critical infrastructure (Sustain. Resilient Infrastruct., 2023)' },
         { lat: 46.2, lng: -1.2, kind: 'case', icon: 'house-tsunami', name: 'Atlantic coast, France', what: 'Storm Xynthia (2010) storyline: coastal flooding, sea-level rise and critical infrastructure (Sustain. Resilient Infrastruct., 2023)' },
-        { lat: 5.0, lng: -75.3, kind: 'case', icon: 'bolt', name: 'Colombia', what: 'Smart Climate Hydropower Tool (Atmosphere, 2020)<br>Machine-learning seasonal forecasts of reservoir inflows in two hydropower catchments' },
-        { lat: -19.8, lng: 34.85, kind: 'case', icon: 'hurricane', name: 'Mozambique', what: 'Impact-based flood forecasting (EGU, 2022 and 2023)<br>Tropical Cyclone Idai floods, 2019' },
+        { lat: 2.68, lng: -75.43, kind: 'case', icon: 'bolt', name: 'Betania hydropower plant, Colombia', group: 'co', what: 'Smart Climate Hydropower Tool (Atmosphere, 2020)<br>Machine-learning seasonal forecasts of reservoir inflows, R&iacute;o Magdalena (540 MW)' },
+        { lat: 4.70, lng: -73.85, kind: 'case', icon: 'bolt', name: 'Guavio hydropower plant, Colombia', group: 'co', what: 'Smart Climate Hydropower Tool (Atmosphere, 2020)<br>Machine-learning seasonal forecasts of reservoir inflows (1250 MW)' },
         { lat: 39.0, lng: 22.5, kind: 'case', icon: 'water', name: 'Greece', what: 'SAVEMEDCOASTS (DG ECHO)<br>Economic impacts of coastal flooding and sea-level rise' }
     ];
     PLACES.push({ lat: 45.1, lng: 10.6, kind: 'cluster', icon: 'magnifying-glass-plus', name: 'Northern Italy: 9 places', what: 'JRC Ispra, Venice (CMCC, Ca&#39; Foscari, FEEM) and seven project and article case studies.<br>Click to zoom in.', cluster: true, fly: { lat: 45.0, lng: 10.9, altitude: 0.16 } });
     PLACES.push({ lat: 39.9, lng: -3.4, kind: 'cluster', icon: 'magnifying-glass-plus', name: 'Spain: 3 river basins', what: 'Tagus, Segura and Douro: hydro-economic modelling of irrigated agriculture.<br>Click to zoom in.', cluster: true, fly: { lat: 39.9, lng: -3.6, altitude: 0.3 } });
+    PLACES.push({ lat: 3.7, lng: -74.6, kind: 'cluster', icon: 'magnifying-glass-plus', name: 'Colombia: 2 hydropower plants', what: 'Betania and Guavio: machine-learning seasonal forecasts of reservoir inflows.<br>Click to zoom in.', cluster: true, fly: { lat: 3.7, lng: -76.5, altitude: 0.3 } });
     const KIND_COL = { work: '#06b6d4', study: '#a78bfa', case: '#f59e0b', cluster: '#f8fafc' };
     const decode = s => { const x = document.createElement('textarea'); x.innerHTML = s; return x.value; };
 
