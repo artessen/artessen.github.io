@@ -142,8 +142,7 @@
         // Opening view: start on the whole Earth, then settle over Europe with Ispra (JRC) in view
         const HOME = { lat: 49.5, lng: 8, altitude: 0.68 };
         world.controls().autoRotate = false;
-        if (reduceMotion) { world.pointOfView(HOME); world.controls().dispatchEvent({ type: 'change' }); }
-        else {
+        {   // played for every visitor, including those with reduced motion (the user's choice): it is a slow, even glide
             // Own slow glide instead of the built-in tween, which packs most of the motion into its middle second.
             // Progress advances by frame time capped at 40 ms, so a tab opened in the background, a slow first
             // render or tile decoding pauses the glide instead of skipping it; it starts only once the page is
