@@ -46,17 +46,27 @@
         { lat: -1.95, lng: 29.9, kind: 'case', icon: 'map-location-dot', name: 'Rwanda', what: 'World Bank, CCDR-tools (2023)<br>River, surface-water and urban flood risk by sector' },
         { lat: 46.8, lng: 103.0, kind: 'case', icon: 'map-location-dot', name: 'Mongolia', what: 'World Bank, CCDR-tools (2023)<br>Drought indices (SPEI, scPDSI) and vegetation anomalies' },
         { lat: 35.0, lng: 38.5, kind: 'case', icon: 'map-location-dot', name: 'Syria', what: 'World Bank, CCDR-tools (2023)<br>Population and settlement mapping' },
-        { lat: 30.0, lng: 69.5, kind: 'case', icon: 'map-location-dot', name: 'Pakistan', what: 'World Bank, CCDR-tools (2024)<br>Air pollution and hazard maps' },
+        { lat: 30.0, lng: 69.5, kind: 'case', icon: 'map-location-dot', name: 'Pakistan', what: 'World Bank, CCDR-tools (2024)<br>Air pollution and hazard maps<br>Impact-based forecasting of the 2022 floods (EGU, 2023)' },
         { lat: 32.5, lng: 54.0, kind: 'case', icon: 'map-location-dot', name: 'Iran', what: 'World Bank, CCDR-tools (2023 &ndash; 2025)<br>Country Climate and Development Report: machine learning for poverty under climate change' },
         { lat: 44.06, lng: 12.57, kind: 'case', icon: 'house-flood-water', name: 'Rimini, Italy', group: 'it', what: 'SaferPLACES (EIT Climate-KIC)<br>Pluvial, river and coastal flood hazard and damage' },
         { lat: 44.85, lng: 11.25, kind: 'case', icon: 'house-flood-water', name: 'Burana reclamation district, Italy', group: 'it', what: 'CLARA (H2020), FLOODMAGE service<br>Economic assessment of flood risk' },
         { lat: 45.46, lng: 9.19, kind: 'case', icon: 'tree-city', name: 'Milan, Italy', group: 'it', what: 'Connected urban green spaces for pluvial flood risk reduction' },
-        { lat: 45.36, lng: 12.42, kind: 'case', icon: 'water', name: 'Venice Lido, Italy', group: 'it', what: 'SAVEMEDCOASTS-2 (DG ECHO) and Venezia 2021<br>Sea-level rise and coastal flood impacts' },
-        { lat: 45.58, lng: 12.05, kind: 'case', icon: 'droplet', name: 'Venice Lagoon Watershed, Italy', group: 'it', what: 'Ph.D. case study<br>Climate change impacts on watershed hydrology (SWAT and neural networks)' },
+        { lat: 45.36, lng: 12.42, kind: 'case', icon: 'water', name: 'Venice Lido, Italy', group: 'it', what: 'SAVEMEDCOASTS-2 (DG ECHO) and Venezia 2021<br>Sea-level rise and coastal flood impacts<br>Cost&ndash;benefit analysis of coastal flood defences in the North Adriatic Sea (NHESS, 2022)' },
+        { lat: 45.58, lng: 12.05, kind: 'case', icon: 'droplet', name: 'Venice Lagoon Watershed, Italy', group: 'it', what: 'Ph.D. case study<br>Climate change impacts on watershed hydrology (SWAT and neural networks)<br>Dese-Zero River Basin: coupled hydrologic and machine-learning model of interbasin water transfers (Environ. Model. Softw., 2020)' },
         { lat: -26.92, lng: -49.07, kind: 'case', icon: 'house-flood-water', name: 'Itaja&iacute; River Watershed, Brazil', what: 'Ph.D. case study<br>River flood risk under climate change' },
+        { lat: 44.45, lng: 12.28, kind: 'case', icon: 'house-tsunami', name: 'Emilia-Romagna coast, Italy', group: 'it', what: 'Storm-surge storyline: coastal flooding, sea-level rise and critical infrastructure (Sustain. Resilient Infrastruct., 2023)' },
+        { lat: 45.55, lng: 11.55, kind: 'case', icon: 'house-flood-water', name: 'Adda, Bacchiglione and Secchia floods, Italy', group: 'it', what: 'Floods of 2002, 2010 and 2014: testing empirical and synthetic flood damage models (NHESS, 2019)' },
+        { lat: 40.55, lng: -2.65, kind: 'case', icon: 'wheat-awn', name: 'Upper Tagus River Basin, Spain', group: 'es', what: 'Modular hydro-economic modelling of adaptation policies in irrigated agriculture (Environ. Model. Softw., 2021)<br>Tagus-Segura inter-basin water markets and return flows (J. Hydrol., 2020)' },
+        { lat: 38.45, lng: -2.0, kind: 'case', icon: 'wheat-awn', name: 'Segura River Basin (R&iacute;o Mundo), Spain', group: 'es', what: 'Irrigation restriction policies, SWAT coupled with a farmer-behaviour model (Earth&#39;s Future, 2018)<br>Tagus-Segura inter-basin water markets and return flows (J. Hydrol., 2020)' },
+        { lat: 40.85, lng: -5.75, kind: 'case', icon: 'wheat-awn', name: 'Douro River Basin (Tormes), Spain', group: 'es', what: 'Water charging and farmers&#39; adaptation, hydro-micro-macro-economic modelling (J. Clean. Prod., 2022)<br>Multi-model ensemble for agricultural water management (Agric. Water Manag., 2026)' },
+        { lat: 54.3, lng: 8.9, kind: 'case', icon: 'house-tsunami', name: 'North Sea coast, Germany', what: 'Storm Xaver (2013) storyline: coastal flooding, sea-level rise and critical infrastructure (Sustain. Resilient Infrastruct., 2023)' },
+        { lat: 46.2, lng: -1.2, kind: 'case', icon: 'house-tsunami', name: 'Atlantic coast, France', what: 'Storm Xynthia (2010) storyline: coastal flooding, sea-level rise and critical infrastructure (Sustain. Resilient Infrastruct., 2023)' },
+        { lat: 5.0, lng: -75.3, kind: 'case', icon: 'bolt', name: 'Colombia', what: 'Smart Climate Hydropower Tool (Atmosphere, 2020)<br>Machine-learning seasonal forecasts of reservoir inflows in two hydropower catchments' },
+        { lat: -19.8, lng: 34.85, kind: 'case', icon: 'hurricane', name: 'Mozambique', what: 'Impact-based flood forecasting (EGU, 2022 and 2023)<br>Tropical Cyclone Idai floods, 2019' },
         { lat: 39.0, lng: 22.5, kind: 'case', icon: 'water', name: 'Greece', what: 'SAVEMEDCOASTS (DG ECHO)<br>Economic impacts of coastal flooding and sea-level rise' }
     ];
-    PLACES.push({ lat: 45.1, lng: 10.6, kind: 'cluster', icon: 'magnifying-glass-plus', name: 'Northern Italy: 7 places', what: 'JRC Ispra, Venice (CMCC, Ca&#39; Foscari, FEEM) and five project case studies.<br>Click to zoom in.', cluster: true });
+    PLACES.push({ lat: 45.1, lng: 10.6, kind: 'cluster', icon: 'magnifying-glass-plus', name: 'Northern Italy: 9 places', what: 'JRC Ispra, Venice (CMCC, Ca&#39; Foscari, FEEM) and seven project and article case studies.<br>Click to zoom in.', cluster: true, fly: { lat: 45.0, lng: 10.9, altitude: 0.16 } });
+    PLACES.push({ lat: 39.9, lng: -3.4, kind: 'cluster', icon: 'magnifying-glass-plus', name: 'Spain: 3 river basins', what: 'Tagus, Segura and Douro: hydro-economic modelling of irrigated agriculture.<br>Click to zoom in.', cluster: true, fly: { lat: 39.9, lng: -3.6, altitude: 0.3 } });
     const KIND_COL = { work: '#06b6d4', study: '#a78bfa', case: '#f59e0b', cluster: '#f8fafc' };
     const decode = s => { const x = document.createElement('textarea'); x.innerHTML = s; return x.value; };
 
@@ -89,7 +99,7 @@
                 const hide = () => { tip.hidden = true; world.controls().autoRotate = !reduceMotion && world.pointOfView().altitude >= 0.9; };
                 el.addEventListener('mouseenter', show); el.addEventListener('focus', show);
                 el.addEventListener('mouseleave', hide); el.addEventListener('blur', hide);
-                el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { hide(); world.controls().autoRotate = false; flyUntil = Date.now() + 1800; world.controls().minDistance = R * (1 + ALT_MIN); world.pointOfView({ lat: 45.0, lng: 10.9, altitude: 0.16 }, 1500); setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 1600); } else show(); });
+                el.addEventListener('click', (ev) => { ev.stopPropagation(); if (d.cluster) { hide(); world.controls().autoRotate = false; flyUntil = Date.now() + 1800; world.controls().minDistance = R * (1 + ALT_MIN); world.pointOfView(d.fly, 1500); setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 1600); } else show(); });
                 return el;
             });
         world.controls().autoRotate = !reduceMotion;
@@ -105,7 +115,7 @@
         }, { capture: true });
         globeEl.addEventListener('wheel', () => { world.controls().autoRotate = false; }, { passive: true });
         world.pointOfView({ lat: 30, lng: 0, altitude: 2.6 });
-        // Show the Italian pins individually only when zoomed in; otherwise one cluster pin
+        // Show the Italian and Spanish pins individually only when zoomed in; otherwise one cluster pin per country
         const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'globe-reset'; resetBtn.hidden = true;
         resetBtn.innerHTML = '<i class="fas fa-earth-europe me-1" aria-hidden="true"></i>Back to the world';
         resetBtn.addEventListener('click', () => { flyUntil = Date.now() + 1800; world.pointOfView({ lat: 30, lng: 0, altitude: 2.6 }, 1500); setTimeout(() => { world.controls().dispatchEvent({ type: 'change' }); world.controls().autoRotate = !reduceMotion; }, 1600); });
@@ -133,10 +143,10 @@
         world.controls().autoRotate = false;
         if (reduceMotion) { world.pointOfView(HOME); world.controls().dispatchEvent({ type: 'change' }); }
         else setTimeout(() => {
-            flyUntil = Date.now() + 3200;
-            world.pointOfView(HOME, 3000);
-            setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 3100);
-        }, 900);
+            flyUntil = Date.now() + 6700;
+            world.pointOfView(HOME, 6500);
+            setTimeout(() => world.controls().dispatchEvent({ type: 'change' }), 6600);
+        }, 1200);
         const resize = () => world.width(globeEl.clientWidth).height(globeEl.clientHeight);
         window.addEventListener('resize', resize);
         resize();
